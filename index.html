@@ -393,6 +393,33 @@ span.cam-ic{background:none}
 .hero .rec-line{margin-top:10px;font-size:15px;color:var(--ink)}
 .hero-skip{display:flex;align-items:center;flex-wrap:wrap;margin-top:2px;font-size:15px;color:var(--ink-2)}
 .hero-skip .link{padding:0 8px}
+/* suplementos */
+.row.sup{min-height:64px;padding:6px 0}
+.row .t i{font-style:normal;font-weight:400;color:var(--ink-2);margin-left:2px}
+.row.sup .chk{flex:none;width:44px;height:44px;margin-right:-4px}
+.row.sup .chk b{font:600 16px var(--text);color:var(--ink)}
+.row.sup:active .chk>span{transform:scale(.9)}
+.row.sup.done .chk>span{background:var(--ink);box-shadow:none}
+.row.sup.done .chk svg{color:var(--on-ink)}
+.row.sup.part .chk>span{box-shadow:inset 0 0 0 2px var(--ink)}
+.row.sup.off .main{opacity:.6}
+.row.sup.off .chk>span{box-shadow:inset 0 0 0 1.5px var(--line)}
+.row.sup.off .chk svg{opacity:0}
+.supdots{display:flex;gap:5px;margin-top:9px}
+.supdots i{flex:none;box-sizing:border-box;width:10px;height:10px;border-radius:50%;border:1.25px solid var(--line)}
+.supdots i.on{background:var(--ink);border-color:var(--ink)}
+.supdots i.half{border:3px solid var(--ink)}
+.supdots i.miss{border:1.25px dashed var(--ink-2)}
+.supdots i.due{border:1.5px solid var(--ink)}
+.supdots i.off{border:0;background:var(--line);transform:scale(.5)}
+.supdots i.na{visibility:hidden}
+.field .seg{margin-top:0}
+.wdpick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;gap:4px;margin-top:14px}
+.wdpick button{width:42px;height:42px;border-radius:50%;font-size:15px;font-weight:600;color:var(--ink-2);background:var(--field);transition:background-color 160ms ease,color 160ms ease,transform 160ms var(--ease-out)}
+.wdpick button[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
+.wdpick button:active{transform:scale(.94)}
+.field input[type=time]{min-height:52px}
+.field input[type=time]::-webkit-date-and-time-value{text-align:left}
 .rec-mini{flex:none;display:flex;flex-direction:column;align-items:center;margin:-6px -8px 0 0;border-radius:16px;transition:transform 160ms var(--ease-out)}
 .rec-fig{position:relative;display:block;width:96px;height:148px}
 .rec-cap{display:inline-flex;align-items:center;margin-top:2px;font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap}
@@ -632,7 +659,7 @@ const CATALOG=[
 ];
 const INCS=[0.5,1,1.25,2,2.5,5];
 const TABS=['hoy','historial','progreso','cuerpo'];
-const FULL=['workout','day','item','exedit','bodyedit','pick','measure','compare','camera','welcome','rec','photos','records'];
+const FULL=['supedit','workout','day','item','exedit','bodyedit','pick','measure','compare','camera','welcome','rec','photos','records'];
 const MEASURES=[['neck','Cuello'],['shoulders','Hombros'],['chest','Pecho'],['arm','Brazo'],['waist','Cintura'],['hip','Cadera'],['thigh','Muslo']];
 const MTIPS={weight:'Por la mañana, en ayunas y después de ir al baño.',neck:'Justo debajo de la nuez.',shoulders:'Por lo más ancho de los hombros, brazos relajados.',chest:'A la altura de los pezones, sin hinchar el pecho.',arm:'Bíceps flexionado, por lo más grueso.',waist:'A la altura del ombligo, en ayunas.',hip:'Por lo más saliente del glúteo.',thigh:'Justo debajo del glúteo, pierna relajada.'};
 const MHOW={
@@ -717,7 +744,7 @@ const I={
 const icon=(n,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 
 /* ───────── Estado (se guarda en este móvil) ───────── */
-const fresh=()=>({v:1,ex:{},days:[],sessions:[],body:[],draft:null,goal:4,backup:null,sample:false,skips:[],sex:'h',onb:false});
+const fresh=()=>({v:1,ex:{},days:[],sessions:[],body:[],draft:null,goal:4,backup:null,sample:false,skips:[],sex:'h',onb:false,sups:[],supLog:[]});
 let S=load();
 function load(){
   try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&d.v===1){const o=Object.assign(fresh(),d);if(d.onb==null&&(o.days.length||o.sessions.length||o.body.length))o.onb=true;return o}}}catch(e){}
@@ -842,7 +869,7 @@ function muscleSets(from,to){
 /* ───────── Navegación ───────── */
 let nav=[{v:'hoy'}];
 let calMonth=null,histMode='mes',calYear=new Date().getFullYear();
-const LABELS={hoy:'Hoy',historial:'Historial',progreso:'Progreso',cuerpo:'Cuerpo',workout:'Entreno',settings:'Ajustes',routine:'Rutina',exercises:'Ejercicios',session:'Entreno',exercise:'Ejercicio',pick:'Añadir'};
+const LABELS={sups:'Suplementos',hoy:'Hoy',historial:'Historial',progreso:'Progreso',cuerpo:'Cuerpo',workout:'Entreno',settings:'Ajustes',routine:'Rutina',exercises:'Ejercicios',session:'Entreno',exercise:'Ejercicio',pick:'Añadir'};
 function backLabel(){
   const p=nav[nav.length-2];if(!p)return 'Hoy';
   if(p.v==='exercise'&&S.ex[p.id]&&S.ex[p.id].name.length<=16)return S.ex[p.id].name;
@@ -907,6 +934,7 @@ function vHoy(){
     <div class="hero-acts"><button class="btn primary" data-act="start" data-id="${esc(nx.id)}">Empezar</button>${trainedToday?'':`<button class="btn text" data-act="skip" data-id="${esc(nx.id)}">Saltar hoy</button>`}</div></section>`;
     }
   }
+  h+=supSection(now);
   if(S.days.length||S.sessions.length){
     const ws=weekStart(now),done=trainedDays(ws,addDays(ws,7)),today=dayStart(now);
     const L=['L','M','X','J','V','S','D'],full=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
@@ -1337,6 +1365,7 @@ function vBody(){
 /* explicaciones, en una hoja aparte para no llenar la pantalla de texto */
 async function phCount(){const el=document.getElementById('phc');if(!el)return;const n=(await PH.all()).length;if(document.body.contains(el))el.textContent=n?String(n):''}
 const INFO={
+  sups:['Suplementos','Tócalo en Hoy cuando te lo tomes y se apunta la hora. Si te equivocas, vuelve a tocarlo para cambiar la hora o quitar la toma.',['Cada día: toca todos los días.','Día sí, día no: cuenta desde la última vez que lo tomaste. Si un día se te olvida, te toca al siguiente.','Algunos días: solo los días de la semana que elijas.']],
   rec:['Recuperación','Se calcula con lo que apuntas: las series de cada músculo y el tiempo que ha pasado. Un músculo grande tarda unos 3 días en recuperarse y uno pequeño, unos 2.',['Cuanto más resalta un músculo, más cansado está.','El press banca también cansa tríceps y hombro, y las dominadas, bíceps.','No sabe cómo has dormido ni si tienes agujetas: úsalo como guía.']],
   fig:['Tu figura','Se dibuja en 3D con tus medidas, tu % de grasa y tu nivel de músculo. Desliza a los lados para girarla y toca una zona para apuntar esa medida.',['Inicio: tu cuerpo con las primeras medidas que apuntaste.','Ahora: tus últimas medidas.','Objetivo: cómo se vería tu cuerpo con el % de grasa ideal, manteniendo el músculo.']],
   v:['Índice V','Tu contorno de hombros dividido entre tu cintura. Cuanto más alto, más forma de V tiene tu espalda.',['Menos de 1,35: normal.','De 1,5 a 1,7: la V ya se nota mucho.','Desde 1,7: el ideal de un físico en V.']],
@@ -2018,6 +2047,7 @@ function vSettings(){
   <ul class="list sec first">
     <li><button class="row" data-act="routine"><span class="main"><span class="t">Rutina</span><span class="s">${S.days.length?`${plural(S.days.length,'día','días')}, ${plural(nItems,'ejercicio','ejercicios')}`:'Aún sin crear'}</span></span>${icon('right','i chev')}</button></li>
     <li><button class="row" data-act="exercises"><span class="main"><span class="t">Ejercicios</span><span class="s">${nEx?plural(nEx,'ejercicio guardado','ejercicios guardados'):'Ninguno todavía'}</span></span>${icon('right','i chev')}</button></li>
+    <li><button class="row" data-act="sups"><span class="main"><span class="t">Suplementos</span><span class="s">${S.sups.length?plural(S.sups.length,'suplemento','suplementos'):'Opcional. Apunta cuándo te los tomas'}</span></span>${icon('right','i chev')}</button></li>
   </ul>
   <section class="sec"><h2 class="h">Perfil</h2>
     <div class="seg sx" role="group" aria-label="Sexo"><button data-act="sex" data-s="h" aria-pressed="${S.sex!=='m'}">Hombre</button><button data-act="sex" data-s="m" aria-pressed="${S.sex==='m'}">Mujer</button></div>
@@ -2030,7 +2060,7 @@ function vSettings(){
     <input type="file" id="import-file" class="vh" tabindex="-1"></section>
   ${S.sample?`<section class="sec"><h2 class="h">Datos de ejemplo</h2><p class="help">Ahora ves una rutina y unos entrenos inventados para probar la app.</p><div class="form-acts"><button class="btn soft danger" data-act="clear-sample">Borrar datos de ejemplo</button></div></section>`:''}
   <div class="form-acts sec"><button class="btn soft danger" data-act="wipe">Borrar todos los datos</button></div>
-  <p class="small foot">MCH 3.2. Funciona sin conexión y no envía tus datos a ningún sitio. Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D basada en MakeHuman (dominio público).</p>`;
+  <p class="small foot">MCH 3.3. Funciona sin conexión y no envía tus datos a ningún sitio. Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D basada en MakeHuman (dominio público).</p>`;
 }
 
 function vRoutine(){
@@ -2121,7 +2151,98 @@ function pickRows(q){
   return rows||`<li class="muted pad">No hay ejercicios con ese nombre.</li>`;
 }
 
-const VIEWS={rec:vRec,photos:vPhotos,records:vRecords,welcome:vWelcome,camera:vCamera,measure:vMeasure,compare:vCompare,hoy:vHoy,historial:vHist,progreso:vProg,cuerpo:vBody,workout:vWorkout,session:vSession,exercise:vExercise,settings:vSettings,routine:vRoutine,day:vDay,item:vItem,exercises:vExercises,exedit:vExEdit,pick:vPick,bodyedit:vBodyEdit};
+/* ───────── Suplementos (opcional) ─────────
+   Cada toma se apunta con su hora. "Día sí, día no" cuenta desde la última toma:
+   si un día se olvida, toca al siguiente. */
+const SUP_NAMES=['Creatina','Proteína en polvo','Vitamina D','Omega 3','Magnesio','Multivitamínico','Zinc','Vitamina C','Vitamina B12','Hierro','Colágeno','Cafeína','Electrolitos','Melatonina','Ashwagandha'];
+const WD1=['L','M','X','J','V','S','D'],WDN=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+const wdOf=t=>(new Date(t).getDay()+6)%7;
+const joinY=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+const supOf=id=>(S.sups||[]).find(x=>x.id===id);
+function supTakes(sp,t){const a=dayStart(t),b=addDays(a,1);return (S.supLog||[]).filter(x=>x.s===sp.id&&x.t>=a&&x.t<b).sort((x,y)=>x.t-y.t)}
+function supLast(sp,d){
+  const r=sp.reset?dateNum(sp.reset):null,useR=r!=null&&d>=r;let m=null;
+  for(const x of S.supLog||[])if(x.s===sp.id){const k=dayStart(x.t);if(k<d&&(!useR||k>=r)&&(m==null||k>m))m=k}
+  if(m==null&&useR&&sp.anchor)m=dateNum(sp.anchor);
+  return m;
+}
+function supDue(sp,t){
+  const d=dayStart(t);
+  if(sp.sched==='week')return (sp.wd||[]).includes(wdOf(d));
+  if(sp.sched==='alt'){const l=supLast(sp,d);return l==null||Math.round((d-l)/DAY)>=2}
+  return true;
+}
+/* el próximo día que toca, contando desde mañana */
+function supNext(sp,t){
+  const d=dayStart(t);
+  if(sp.sched==='alt'){const base=supTakes(sp,d).length?d:supLast(sp,d);return base==null?addDays(d,1):Math.max(addDays(d,1),addDays(base,2))}
+  if(sp.sched==='week'){for(let i=1;i<=7;i++){const x=addDays(d,i);if((sp.wd||[]).includes(wdOf(x)))return x}}
+  return addDays(d,1);
+}
+const whenTxt=t=>{const n=Math.round((dayStart(t)-dayStart(Date.now()))/DAY);return n<=0?'hoy':n===1?'mañana':n<7?`el ${WDN[wdOf(t)]}`:F.short.format(t)};
+function wdTxt(wd){
+  const a=[...(wd||[])].sort((x,y)=>x-y),k=a.join();
+  if(a.length===7)return 'Todos los días';if(k==='0,1,2,3,4')return 'De lunes a viernes';if(k==='5,6')return 'Sábados y domingos';
+  return cap(joinY(a.map(i=>WDN[i])));
+}
+function supSchedTxt(sp){
+  let t=sp.sched==='alt'?'Un día sí y otro no':sp.sched==='week'?wdTxt(sp.wd):'Todos los días';
+  if((sp.times||1)>1)t+=`, ${sp.times} veces`;
+  return t;
+}
+/* Hoy: una fila por suplemento; se toca para apuntar la toma */
+function supSection(now){
+  if(!(S.sups||[]).length)return '';
+  const rows=S.sups.map(sp=>{
+    const tk=supTakes(sp,now),need=sp.times||1,n=tk.length,due=supDue(sp,now),done=n>=need,tm=tk.map(x=>F.time.format(x.t));
+    const st=done?(n===1?`Hecho a las ${tm[0]}`:`Hecho: ${joinY(tm)}`):n?`${n} de ${need}, a las ${joinY(tm)}`:due?(need>1?`Toca hoy, ${need} veces`:'Toca hoy'):`Hoy no toca. ${cap(whenTxt(supNext(sp,now)))} sí.`;
+    return `<li><button class="row sup${done?' done':n?' part':!due?' off':''}" data-act="sup-take" data-id="${esc(sp.id)}"><span class="main"><span class="t">${esc(sp.name)}${sp.dose?` <i>${esc(sp.dose)}</i>`:''}</span><span class="s">${esc(st)}</span></span><span class="chk" aria-hidden="true"><span>${n&&!done?`<b>${n}</b>`:icon('check')}</span></span></button></li>`;
+  }).join('');
+  return `<section class="sec"><div class="sec-head"><h2 class="h">Suplementos</h2><button class="link" data-act="sups">Editar</button></div><ul class="list">${rows}</ul></section>`;
+}
+function vSups(){
+  const now=Date.now(),today=dayStart(now);
+  let h=`<div class="top">${backBtn()}${infoBtn('sups')}</div><h1 class="title">Suplementos</h1>`;
+  if(!S.sups.length)h+=`<p class="lead">Apunta la creatina, las vitaminas o lo que tomes. En Hoy verás cuáles te tocan y si ya te los has tomado.</p>`;
+  else{
+    h+=`<p class="sub">Así te ha ido los últimos 14 días.</p><ul class="list sec first">${S.sups.map(sp=>{
+      const start=Math.max(addDays(today,-13),sp.created?dateNum(sp.created):addDays(today,-13)),need=sp.times||1;
+      let dots='',ok=0,due=0;
+      for(let i=13;i>=0;i--){
+        const t=addDays(today,-i);if(t<start){dots+='<i class="na"></i>';continue}
+        const n=supTakes(sp,t).length,dd=supDue(sp,t);
+        if(dd&&t<today){due++;if(n>=need)ok++}
+        dots+=`<i class="${n>=need?'on':n?'half':dd?(t<today?'miss':'due'):'off'}${t===today?' now':''}"></i>`;
+      }
+      return `<li><button class="row" data-act="sup-edit" data-id="${esc(sp.id)}"><span class="main"><span class="t">${esc(sp.name)}${sp.dose?` <i class="dose">${esc(sp.dose)}</i>`:''}</span><span class="s">${esc(supSchedTxt(sp))}</span>${start<today?`<span class="supdots" aria-hidden="true">${dots}</span>`:''}${due?`<span class="vh">Hecho ${ok} de ${due} días que tocaba.</span>`:''}</span>${icon('right','i chev')}</button></li>`;
+    }).join('')}</ul>`;
+  }
+  h+=`<div class="w-end"><button class="btn ${S.sups.length?'soft':'primary'}" data-act="sup-new">${icon('plus')}Añadir suplemento</button></div>`;
+  return h;
+}
+function vSupEdit(c){
+  const sp=c.id?supOf(c.id):null;
+  if(c.id&&!sp)return `<div class="top">${backBtn()}</div><p class="lead">Este suplemento ya no existe.</p>`;
+  const sched=sp?sp.sched:'daily',wd=sp&&sp.wd&&sp.wd.length?sp.wd:[0,2,4],times=sp?sp.times||1:1,dueNow=sp&&sp.sched==='alt'?supDue(sp,Date.now()):true;
+  const names=[...new Set([...SUP_NAMES,...S.sups.map(x=>x.name)])];
+  return `<div class="top">${backBtn('Cancelar')}</div><h1 class="title">${sp?'Editar suplemento':'Nuevo suplemento'}</h1>
+  <form class="form" data-form="sup" novalidate>
+    <label class="field"><span>Nombre</span><input id="sp-name" list="sup-names" value="${esc(sp?sp.name:'')}" placeholder="Creatina" autocomplete="off" autocapitalize="sentences" maxlength="40"></label>
+    <datalist id="sup-names">${names.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>
+    <label class="field"><span>Cantidad <span class="opt">(opcional)</span></span><input id="sp-dose" value="${esc(sp?sp.dose||'':'')}" placeholder="5 g" autocomplete="off" maxlength="30"></label>
+    <div class="field"><span>Cuándo</span><div class="seg" id="sp-sched" role="group" aria-label="Cuándo">${[['daily','Cada día'],['alt','Día sí, día no'],['week','Algunos días']].map(([k,l])=>`<button type="button" data-act="sup-sched" data-s="${k}" aria-pressed="${sched===k}">${l}</button>`).join('')}</div></div>
+    <div class="wdpick" id="sp-wd" role="group" aria-label="Días de la semana"${sched==='week'?'':' hidden'}>${WD1.map((l,i)=>`<button type="button" data-act="sup-wd" data-d="${i}" aria-pressed="${wd.includes(i)}" aria-label="${WDN[i]}">${l}</button>`).join('')}</div>
+    <div id="sp-alt"${sched==='alt'?'':' hidden'}><div class="field"><span>¿Hoy te toca?</span><div class="seg" id="sp-today" role="group" aria-label="¿Hoy te toca?"><button type="button" data-act="sup-today" data-v="1" aria-pressed="${dueNow}">Sí</button><button type="button" data-act="sup-today" data-v="0" aria-pressed="${!dueNow}">No</button></div></div><p class="help">Cuenta desde la última vez que lo tomas: si un día se te olvida, te toca al día siguiente.</p></div>
+    <div class="field"><span>Veces al día</span><div class="stepper"><button class="ibtn sq" type="button" data-act="sup-times" data-d="-1" aria-label="Una vez menos"${times<=1?' disabled':''}>${icon('minus')}</button><output id="sp-times" data-v="${times}" aria-live="polite"><b>${times}</b>${times===1?'vez':'veces'}</output><button class="ibtn sq" type="button" data-act="sup-times" data-d="1" aria-label="Una vez más"${times>=4?' disabled':''}>${icon('plus')}</button></div></div>
+    <div class="form-acts"><button class="btn primary" type="submit">Guardar</button>${sp?`<button class="btn soft danger" type="button" data-act="sup-del" data-id="${esc(sp.id)}">Borrar suplemento</button>`:''}</div>
+  </form>`;
+}
+let supTakeEdit=null;
+function supTimeSheet(id){
+  const x=(S.supLog||[]).find(y=>y.id===id);if(!x)return;supTakeEdit=id;sheetActs=[];
+  openSheet(`<form data-form="suptime" novalidate><h2 class="sh-t">Cambiar la hora</h2><label class="field"><span>Hora de la toma</span><input type="time" id="sup-time" value="${esc(F.time.format(x.t))}"></label><div class="sh-acts"><button class="btn primary" type="submit">Guardar</button><button class="btn text" type="button" data-act="sheet-close">Cancelar</button></div></form>`);
+}
+const VIEWS={sups:vSups,supedit:vSupEdit,rec:vRec,photos:vPhotos,records:vRecords,welcome:vWelcome,camera:vCamera,measure:vMeasure,compare:vCompare,hoy:vHoy,historial:vHist,progreso:vProg,cuerpo:vBody,workout:vWorkout,session:vSession,exercise:vExercise,settings:vSettings,routine:vRoutine,day:vDay,item:vItem,exercises:vExercises,exedit:vExEdit,pick:vPick,bodyedit:vBodyEdit};
 
 /* ───────── Gráficas (SVG a tamaño real) ───────── */
 const charts=new Map();
@@ -2354,6 +2475,29 @@ const ACT={
   wipe:()=>confirmDel('¿Borrar todos los datos?','Se borran tu rutina, tus entrenos y tus registros de este móvil. Si quieres conservarlos, exporta antes una copia.','Borrar todo',()=>{S=fresh();save();nav=[{v:'hoy'}];render();scrollTo(0,0);toast('Datos borrados')}),
   export:()=>exportBackup(),
   goal:d=>{S.goal=Math.max(1,Math.min(7,S.goal+(+d.d)));save();renderKeep()},
+  sups:()=>go({v:'sups'}),
+  'sup-new':()=>go({v:'supedit',id:null}),
+  'sup-edit':d=>go({v:'supedit',id:d.id}),
+  'sup-sched':(d,el)=>{for(const b of el.parentNode.children)b.setAttribute('aria-pressed',String(b===el));$('#sp-wd').hidden=d.s!=='week';$('#sp-alt').hidden=d.s!=='alt'},
+  'sup-wd':(d,el)=>el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true')),
+  'sup-today':(d,el)=>{for(const b of el.parentNode.children)b.setAttribute('aria-pressed',String(b===el))},
+  'sup-times':d=>{const o=$('#sp-times');if(!o)return;const v=Math.max(1,Math.min(4,(+o.dataset.v||1)+(+d.d)));o.dataset.v=v;o.innerHTML=`<b>${v}</b>${v===1?'vez':'veces'}`;const bs=o.parentNode.querySelectorAll('button');bs[0].disabled=v<=1;bs[1].disabled=v>=4},
+  'sup-take':d=>{
+    const sp=supOf(d.id);if(!sp)return;
+    const now=Date.now(),tk=supTakes(sp,now),need=sp.times||1,due=supDue(sp,now);
+    const add=()=>{S.supLog.push({id:uid(),s:sp.id,t:Date.now()});haptic();save();renderKeep()};
+    if(!tk.length){
+      if(due)return add();
+      return actionSheet(`Hoy no toca ${sp.name}`,`Según tu pauta, te toca ${whenTxt(supNext(sp,now))}.`,[{label:'Apuntar igualmente',kind:'primary',run:add},{label:'Cancelar',kind:'text'}]);
+    }
+    const last=tk[tk.length-1],tm=tk.map(x=>F.time.format(x.t)),acts=[];
+    if(tk.length<need)acts.push({label:`Apuntar la toma ${tk.length+1} de ${need}`,kind:'primary',run:add});
+    acts.push({label:tk.length>1?'Cambiar la hora de la última':'Cambiar la hora',kind:'soft',run:()=>supTimeSheet(last.id)});
+    acts.push({label:tk.length>1?'Quitar la última toma':'Quitar la toma',kind:'soft danger',run:()=>{S.supLog=S.supLog.filter(x=>x.id!==last.id);save();renderKeep()}});
+    acts.push({label:'Cancelar',kind:'text'});
+    actionSheet(sp.name,tk.length<need?`${tk.length} de ${need}, a las ${joinY(tm)}.`:tk.length===1?`Hecho a las ${tm[0]}.`:`Hoy: ${joinY(tm)}.`,acts);
+  },
+  'sup-del':d=>{const sp=supOf(d.id);if(!sp)return;confirmDel(`¿Borrar ${sp.name}?`,'También se borran las tomas que tiene apuntadas.','Borrar suplemento',()=>{S.sups=S.sups.filter(x=>x.id!==sp.id);S.supLog=S.supLog.filter(x=>x.s!==sp.id);save();back();toast('Suplemento borrado')})},
   'day-sheet':d=>{
     const day=S.days.find(x=>x.id===d.id);if(!day)return;
     sheetActs=[];
@@ -2520,6 +2664,31 @@ function readSessionEdits(c,validate){
 
 /* ───────── Formularios ───────── */
 const FORMS={
+  sup(){
+    const c=cur(),name=$('#sp-name').value.trim(),dose=$('#sp-dose').value.trim();
+    if(!name){$('#sp-name').focus();return toast('Ponle un nombre.')}
+    const pb=$('#sp-sched [aria-pressed="true"]'),sched=pb?pb.dataset.s:'daily';
+    const wd=[...document.querySelectorAll('#sp-wd [aria-pressed="true"]')].map(b=>+b.dataset.d);
+    if(sched==='week'&&!wd.length)return toast('Elige al menos un día.');
+    const o=$('#sp-times'),times=Math.max(1,Math.min(4,+(o&&o.dataset.v)||1));
+    const tb=$('#sp-today [aria-pressed="true"]'),yes=!tb||tb.dataset.v!=='0';
+    let sp=c.id?supOf(c.id):null;const isNew=!sp,was=sp?sp.sched:null;
+    if(!sp){sp={id:uid(),created:isoT(Date.now())};S.sups.push(sp)}
+    const dueBefore=!isNew&&was==='alt'?supDue(sp,Date.now()):null;
+    Object.assign(sp,{name,dose,sched,wd:sched==='week'?wd.sort((a,b)=>a-b):[],times});
+    if(sched==='alt'){
+      /* si cambia la respuesta a "¿hoy te toca?", la pauta empieza de nuevo desde hoy */
+      if(isNew||was!=='alt'||dueBefore!==yes){const t=Date.now();sp.reset=isoT(t);sp.anchor=yes?null:isoT(addDays(dayStart(t),-1))}
+    }else{delete sp.reset;delete sp.anchor}
+    save();back();toast(isNew?'Suplemento añadido':'Cambios guardados');
+  },
+  suptime(){
+    const x=(S.supLog||[]).find(y=>y.id===supTakeEdit),v=($('#sup-time')||{}).value||'';
+    if(!x||!/^\d{1,2}:\d{2}$/.test(v)){closeSheet();return}
+    const [hh,mm]=v.split(':').map(Number),d=new Date(x.t);d.setHours(hh,mm,0,0);
+    if(d.getTime()>Date.now()+6e4)return toast('Esa hora todavía no ha llegado.');
+    x.t=d.getTime();save();closeSheet();renderKeep();
+  },
   onb(){
     const h=toNum($('#o-h').value),w=toNum($('#o-w').value);
     if($('#o-h').value.trim()){if(!Number.isFinite(h)||h<120||h>230){toast('Escribe tu altura en centímetros.');$('#o-h').focus();return}S.height=Math.round(h)}
@@ -2770,6 +2939,13 @@ function loadSample(){
     if(wk%2===0){e.shoulders=Math.round((118+wk*0.25)*2)/2;e.neck=Math.round((37.5+wk*0.06)*2)/2;e.hip=97;e.thigh=Math.round((56+wk*0.1)*2)/2}
     s.body.push(e);
   }
+  {const r2=mulberry(5),today2=dayStart(Date.now());
+   s.sups=[{id:'sp-cre',name:'Creatina',dose:'5 g',sched:'daily',wd:[],times:1,created:isoT(w0)},{id:'sp-vd',name:'Vitamina D',dose:'1 cápsula',sched:'alt',wd:[],times:1,created:isoT(w0),reset:isoT(w0),anchor:null}];
+   let lastVD=null;
+   for(let t=w0;t<today2;t=addDays(t,1)){
+     if(r2()<0.9){const d=new Date(t);d.setHours(8,30+Math.floor(r2()*60),0,0);s.supLog.push({id:uid(),s:'sp-cre',t:d.getTime()})}
+     if((lastVD==null||Math.round((t-lastVD)/DAY)>=2)&&r2()<0.9){const d=new Date(t);d.setHours(9,Math.floor(r2()*50),0,0);s.supLog.push({id:uid(),s:'sp-vd',t:d.getTime()});lastVD=t}
+   }}
   S=s;save();
 }
 
