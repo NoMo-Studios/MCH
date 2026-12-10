@@ -447,6 +447,7 @@ span.cam-ic{background:none}
 .rec-sel b{color:var(--ink);font-weight:600}
 .rec-dot{flex:none;width:14px;height:14px;border-radius:50%;margin:0 8px 0 2px;background:color-mix(in srgb,var(--ink) var(--p),var(--rf-mus))}
 .rec-note{margin-top:10px;color:var(--ink-2)}
+.ex-eff{margin:2px 0 0;font-size:14px;font-weight:600;color:var(--ink)}
 .rec-lb{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:13px;color:var(--ink-2);margin-top:2px}
 .heat-k{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;color:var(--ink-2)}
 .heat-k i{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--rf-mus),var(--ink))}
@@ -807,6 +808,25 @@ function lastEntry(exId,item){
   }
   return any;
 }
+/* Esfuerzo recomendado según el tipo de ejercicio. Los básicos pesados al fallo cansan mucho más y tardan
+   más en recuperarse (Morán-Navarro 2017, Vieira 2022); el aislamiento cansa poco. Si no se reconoce, decide la persona. */
+const EFF_TXT={nunca:'Nunca al fallo: deja 2 o 3 repeticiones',rir:'Deja 1–2 repeticiones en cada serie',ult:'Deja 1 repetición; la última serie, al fallo',fallo:'Al fallo o a 1 repetición'};
+function effAuto(name){
+  const n=norm(name||''),has=re=>re.test(n);
+  if(!n)return null;
+  if(has(/cuello|hiperextension|lumbar/))return 'nunca';
+  if(has(/peso muerto|buenos dias/)||(has(/sentadilla/)&&!has(/hack|maquina|smith/))||has(/press (banca|militar)/)&&has(/barra/)||has(/dominada|remo con barra|fondos en paralelas|zancada|bulgara|hip thrust/))return 'rir';
+  if(has(/prensa|hack|jalon|remo|press|fondos|smith|sentadilla/))return 'ult';
+  if(has(/curl|elevacion|extension|apertura|cruce|contractora|pec?k? ?deck|pajaro|face pull|encogimiento|crunch|patada|gemelo|talon|abductor|aductor|pullover|y-?raise|femoral|rueda|plancha|mariposa|flexion/))return 'fallo';
+  return null;
+}
+const effOf=ex=>effAuto(ex&&ex.name)||(ex&&ex.eff)||'rir';
+const effField=(id,name,cur)=>`<label class="field" id="${id}w"${effAuto(name)?' hidden':''}><span>Esfuerzo</span><span class="sel"><select id="${id}">${[['fallo','Al fallo o a 1 repetición'],['rir','Dejando 1–2 repeticiones']].map(([k,l])=>`<option value="${k}"${k===(cur||'rir')?' selected':''}>${l}</option>`).join('')}</select>${icon('chevDown')}</span></label>`;
+/* Para subir: llegar al máximo del rango en todas las series (doble progresión). Sin peso: añadir lastre. */
+function sugBW(item,last){
+  if(!item||!last)return false;const top=last.sets.slice(0,item.sets);
+  return top.length>=item.sets&&top.every(s=>s.w<=0&&s.r>=item.max);
+}
 function suggestion(item,ex,last){
   if(!item||!last||!ex)return null;
   const top=last.sets.slice(0,item.sets);
@@ -849,7 +869,7 @@ function makeEntry(exId,item){
     if(sug!=null&&p){hw=r4(p.w+inc);hr=item.min}
     sets.push({w:'',r:'',hw,hr,done:false,rec:null});
   }
-  return {ex:exId,item:item?item.id:null,min:item?item.min:null,max:item?item.max:null,target,sug,stall:stalled(exId),last:last?last.sets.map(s=>({w:s.w,r:s.r})):null,sets};
+  return {ex:exId,item:item?item.id:null,min:item?item.min:null,max:item?item.max:null,target,sug,bw:sug==null&&sugBW(item,last),stall:stalled(exId),last:last?last.sets.map(s=>({w:s.w,r:s.r})):null,sets};
 }
 const isoT=t=>isoDate(new Date(t));
 const skipsOn=t=>(S.skips||[]).filter(k=>k.date===isoT(t));
@@ -985,11 +1005,12 @@ function exBlock(en,i){
   const last=en.last?`<div class="last"><span>Última vez</span>${same?`<span class="tk">${esc(tok(en.last[0]))}</span><span>en las ${en.last.length} series</span>`:en.last.map(s=>`<span class="tk">${esc(tok(s))}</span>`).join('')}</div>`:`<div class="last"><span>Primera vez con este ejercicio</span></div>`;
   let hint='';
   if(en.sug!=null)hint=`<p class="hint up"><span class="plate">${icon('arrowUp')}</span><span>Sube a ${kg(en.sug)} kg. La última vez hiciste ${en.max} repeticiones en todas las series.</span></p>`;
+  else if(en.bw)hint=`<p class="hint up"><span class="plate">${icon('arrowUp')}</span><span>Añade lastre o pasa a una versión más difícil. La última vez hiciste ${en.max} repeticiones en todas las series.</span></p>`;
   else if(en.stall)hint=`<p class="hint flat"><span class="plate">${icon('flat')}</span><span>Sin mejora en las últimas 3 sesiones.</span></p>`;
   const note=ex.note?`<p class="ex-note"><b>Nota</b>${esc(ex.note)}</p>`:'';
   if(en.sets.length&&en.sets.every(x=>x.done)&&!en.open)return `<section class="ex closed" id="ex-${i}"><button class="ex-sum" data-act="ex-open" data-i="${i}" aria-expanded="false"><span class="ex-ok">${icon('check')}</span><span class="main"><span class="ex-name">${esc(ex.name)}</span><span class="toks">${en.sets.map(x=>`<span class="tk">${esc(tok({w:+x.w,r:+x.r}))}</span>`).join('')}</span></span>${icon('chevDown','i chev')}</button></section>`;
   return `<section class="ex" id="ex-${i}"><div class="ex-top"><h2 class="ex-name">${esc(ex.name)}</h2><button class="ibtn" data-act="ex-menu" data-i="${i}" aria-label="Opciones de ${esc(ex.name)}">${icon('more')}</button></div>
-  <p class="ex-meta">${esc(meta)}</p>${last}${hint}${note}
+  <p class="ex-meta">${esc(meta)}</p><p class="ex-eff">${esc(EFF_TXT[effOf(ex)])}</p>${last}${hint}${note}
   <div class="sets">${en.sets.length?`<div class="set-h" aria-hidden="true"><span></span><span>kg</span><span></span><span>reps</span><span></span></div>`:''}${en.sets.map((st,j)=>setRow(st,i,j)).join('')}</div>
   <div class="ex-acts"><button class="link" data-act="add-set" data-i="${i}">Añadir serie</button>${en.sets.length?`<button class="link quiet" data-act="del-set" data-i="${i}">Quitar serie</button>`:''}</div></section>`;
 }
@@ -1096,6 +1117,7 @@ function nextActions(){
     const ex=S.ex[it.ex];if(!ex||seen.has(ex.id))continue;
     const last=lastEntry(ex.id,it),w=suggestion(it,ex,last);
     if(w!=null){seen.add(ex.id);up.push({id:ex.id,day:d.name,w})}
+    else if(sugBW(it,last)){seen.add(ex.id);up.push({id:ex.id,day:d.name,w:null})}
   }
   const flat=[];
   for(const id of Object.keys(S.ex)){
@@ -1170,7 +1192,7 @@ function vProg(){
   const na=nextActions();
   if(na.up.length||na.flat.length){
     h+=`<section class="sec"><h2 class="h">Próximo entreno</h2><ul class="list acts">`;
-    h+=na.up.slice(0,4).map(x=>`<li><button class="row" data-act="open-ex" data-id="${esc(x.id)}"><span class="plate up">${icon('arrowUp')}</span><span class="main"><span class="t">${esc(exName(x.id))}</span><span class="s">Sube de peso</span></span><span class="num">${kg(x.w)} kg</span></button></li>`).join('');
+    h+=na.up.slice(0,4).map(x=>`<li><button class="row" data-act="open-ex" data-id="${esc(x.id)}"><span class="plate up">${icon('arrowUp')}</span><span class="main"><span class="t">${esc(exName(x.id))}</span><span class="s">${x.w==null?'Añade lastre':'Sube de peso'}</span></span>${x.w==null?icon('right','i chev'):`<span class="num">${kg(x.w)} kg</span>`}</button></li>`).join('');
     h+=na.flat.slice(0,3).map(x=>`<li><button class="row" data-act="open-ex" data-id="${esc(x.id)}"><span class="plate flat">${icon('flat')}</span><span class="main"><span class="t">${esc(exName(x.id))}</span><span class="s">Estancado</span></span>${icon('right','i chev')}</button></li>`).join('');
     h+=`</ul></section>`;
   }
@@ -2135,7 +2157,7 @@ function vSettings(){
     <input type="file" id="import-file" class="vh" tabindex="-1"></section>
   ${S.sample?`<section class="sec"><h2 class="h">Datos de ejemplo</h2><p class="help">Ahora ves una rutina y unos entrenos inventados para probar la app.</p><div class="form-acts"><button class="btn soft danger" data-act="clear-sample">Borrar datos de ejemplo</button></div></section>`:''}
   <div class="form-acts sec"><button class="btn soft danger" data-act="wipe">Borrar todos los datos</button></div>
-  <p class="small foot">MCH 3.4. Funciona sin conexión y no envía tus datos a ningún sitio. Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D basada en MakeHuman (dominio público).</p>`;
+  <p class="small foot">MCH 3.5. Funciona sin conexión y no envía tus datos a ningún sitio. Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D basada en MakeHuman (dominio público).</p>`;
 }
 
 function vRoutine(){
@@ -2176,6 +2198,7 @@ function vItem(c){
       <label class="field"><span>Hasta</span><input id="f-max" inputmode="numeric" autocomplete="off" value="${it?it.max:12}"></label>
     </div>
     <p class="help">Cuando llegues al máximo de repeticiones en todas las series, MCH te propondrá subir de peso.</p>
+    ${effField('f-eff',ex?ex.name:'',ex&&ex.eff)}
     <div class="pair">
       <label class="field"><span>Músculo</span><span class="sel"><select id="f-muscle" data-auto="${ex?'0':'1'}">${muscleOpts(muscle).map(x=>`<option${x===muscle?' selected':''}>${esc(x)}</option>`).join('')}</select>${icon('chevDown')}</span></label>
       <label class="field"><span>Subida de peso</span><span class="sel"><select id="f-inc">${INCS.map(v=>`<option value="${v}"${v===inc?' selected':''}>${kg(v)} kg</option>`).join('')}</select>${icon('chevDown')}</span></label>
@@ -2202,6 +2225,7 @@ function vExEdit(c){
       <label class="field"><span>Músculo</span><span class="sel"><select id="e-muscle">${muscleOpts(e.muscle).map(x=>`<option${x===e.muscle?' selected':''}>${esc(x)}</option>`).join('')}</select>${icon('chevDown')}</span></label>
       <label class="field"><span>Subida de peso</span><span class="sel"><select id="e-inc">${INCS.map(v=>`<option value="${v}"${v===e.inc?' selected':''}>${kg(v)} kg</option>`).join('')}</select>${icon('chevDown')}</span></label>
     </div>
+    ${effField('e-eff',e.name,e.eff)}
     <label class="field"><span>Nota <span class="opt">(opcional)</span></span><textarea id="e-note" rows="3" maxlength="200" placeholder="Ajustes de la máquina, técnica, molestias…">${esc(e.note||'')}</textarea></label>
     <p class="help">${n?`Tiene ${plural(n,'sesión','sesiones')} en tu historial`:'Aún no tiene sesiones'}${used?` y está en ${plural(used,'día','días')} de tu rutina`:''}.</p>
     <div class="form-acts"><button class="btn primary" type="submit">Guardar</button><button class="btn soft danger" type="button" data-act="del-ex" data-id="${esc(e.id)}">Borrar ejercicio</button></div>
@@ -2790,6 +2814,7 @@ const FORMS={
     let ex=findEx(name);
     if(!ex){ex={id:uid(),name:cap(name),muscle:'Otro',note:'',inc:2.5};S.ex[ex.id]=ex}
     ex.muscle=$('#f-muscle').value;ex.inc=toNum($('#f-inc').value)||2.5;ex.note=$('#f-note').value.trim();
+    if(!effAuto(ex.name))ex.eff=$('#f-eff').value;
     if(c.id){const it=day.items.find(x=>x.id===c.id);if(it)Object.assign(it,{ex:ex.id,sets,min,max})}
     else day.items.push({id:uid(),ex:ex.id,sets,min,max});
     save();back();toast(c.id?'Ejercicio guardado':`${ex.name} añadido a ${day.name}`);
@@ -2799,7 +2824,7 @@ const FORMS={
     const name=$('#e-name').value.trim().replace(/\s+/g,' ');
     if(!name){$('#e-name').focus();return toast('Escribe el nombre del ejercicio.')}
     const other=findEx(name);if(other&&other.id!==e.id){$('#e-name').focus();return toast('Ya tienes un ejercicio con ese nombre.')}
-    e.name=name;e.muscle=$('#e-muscle').value;e.inc=toNum($('#e-inc').value)||2.5;e.note=$('#e-note').value.trim();
+    e.name=name;if(!effAuto(name))e.eff=$('#e-eff').value;e.muscle=$('#e-muscle').value;e.inc=toNum($('#e-inc').value)||2.5;e.note=$('#e-note').value.trim();
     save();back();toast('Ejercicio guardado');
   },
   height:()=>{const v=Math.round(toNum($('#h-val').value));if(!(v>=120&&v<=230)){$('#h-val').focus();return toast('Escribe tu altura en centímetros.')}S.height=v;save();if(cur().v==='measure')back();else renderKeep();toast('Altura guardada')},
@@ -2842,7 +2867,8 @@ document.addEventListener('input',e=>{
     if(st.done){const v=toNum(t.value);if(Number.isFinite(v)&&(k==='w'?v>=0:v>=1))st[k]=k==='r'?Math.round(v):v}
     else st[k]=t.value.trim();
     saveSoon();
-  }else if(t.id==='f-name'){
+  }else if(t.id==='e-name'){const w=$('#e-effw');if(w)w.hidden=!!effAuto(t.value)
+  }else if(t.id==='f-name'){const w=$('#f-effw');if(w)w.hidden=!!effAuto(t.value);
     const sel=$('#f-muscle');if(sel&&sel.dataset.auto==='1'){const e2=findEx(t.value),m=e2?e2.muscle:catMuscle(t.value);if(m)sel.value=m}
   }else if(t.id==='pick-q'){cur().q=t.value;const ul=$('#pick-list');if(ul)ul.innerHTML=pickRows(t.value)}
 });
