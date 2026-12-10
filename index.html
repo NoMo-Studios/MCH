@@ -2157,7 +2157,7 @@ function vSettings(){
     <input type="file" id="import-file" class="vh" tabindex="-1"></section>
   ${S.sample?`<section class="sec"><h2 class="h">Datos de ejemplo</h2><p class="help">Ahora ves una rutina y unos entrenos inventados para probar la app.</p><div class="form-acts"><button class="btn soft danger" data-act="clear-sample">Borrar datos de ejemplo</button></div></section>`:''}
   <div class="form-acts sec"><button class="btn soft danger" data-act="wipe">Borrar todos los datos</button></div>
-  <p class="small foot">MCH 3.5. Funciona sin conexión y no envía tus datos a ningún sitio. Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D basada en MakeHuman (dominio público).</p>`;
+  <p class="small foot">MCH 3.6. Funciona sin conexión y no envía tus datos a ningún sitio. Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D basada en MakeHuman (dominio público).</p>`;
 }
 
 function vRoutine(){
@@ -2167,6 +2167,7 @@ function vRoutine(){
   ${d.items.length?`<ul class="list">${d.items.map((it,ii)=>`<li class="item-row"><button class="row" data-act="edit-item" data-day="${esc(d.id)}" data-id="${esc(it.id)}"><span class="main"><span class="t">${esc(exName(it.ex))}</span><span class="s nums">${it.sets} × ${repRange(it)}</span></span></button><span class="mv"><button class="ibtn" data-act="mv-item" data-day="${esc(d.id)}" data-id="${esc(it.id)}" data-d="-1" aria-label="Subir ${esc(exName(it.ex))}"${ii===0?' disabled':''}>${icon('chevUp')}</button><button class="ibtn" data-act="mv-item" data-day="${esc(d.id)}" data-id="${esc(it.id)}" data-d="1" aria-label="Bajar ${esc(exName(it.ex))}"${ii===d.items.length-1?' disabled':''}>${icon('chevDown')}</button></span></li>`).join('')}</ul>`:''}
   <button class="link" data-act="new-item" data-day="${esc(d.id)}">${icon('plus')}Añadir ejercicio</button></section>`).join('');
   h+=`<div class="w-end"><button class="btn ${S.days.length?'soft':'primary'}" data-act="new-day">${icon('plus')}Añadir día</button></div>`;
+  h+=`<section class="sec"><h2 class="h">Cambiar a una plantilla</h2><p class="small rec-note">Tu historial, tus kg y tus récords se mantienen.</p><ul class="tpls">${TEMPLATES.map(T=>`<li><button class="tpl" data-act="tpl" data-id="${T.id}"><span class="tpl-n">${T.days.filter(d=>d.name!=='Cuello').length}<i>días</i></span><span class="main"><span class="t">${esc(T.title)}</span><span class="s">${esc(T.sub)}</span></span>${icon('right','i chev')}</button></li>`).join('')}</ul></section>`;
   return h;
 }
 
@@ -2558,7 +2559,10 @@ const ACT={
   'sheet-close':()=>closeSheet(),
   'sheet-act':d=>{const a=sheetActs[+d.k];closeSheet();if(a&&a.run)a.run()},
   sample:()=>{loadSample();render();scrollTo(0,0);toast('Datos de ejemplo cargados')},
-  tpl:d=>{const T=TEMPLATES.find(x=>x.id===d.id);if(!T)return;loadTpl(T);S.onb=true;save();nav=[{v:'hoy'}];render();scrollTo(0,0);toast(`${T.title}, lista`)},
+  tpl:d=>{const T=TEMPLATES.find(x=>x.id===d.id);if(!T)return;
+    const go2=()=>{loadTpl(T);S.onb=true;save();nav=[{v:'hoy'}];render();scrollTo(0,0);toast(`${T.title}, lista`)};
+    if(S.days.length&&!S.sample&&S.onb)return actionSheet(`¿Cambiar a ${T.title}?`,'Se cambian los días de tu rutina. Tu historial, tus kg y tus récords se mantienen: los ejercicios que ya hacías siguen con su progreso.',[{label:'Cambiar de rutina',kind:'primary',run:go2},{label:'Cancelar',kind:'soft'}]);
+    loadTpl(T);S.onb=true;save();nav=[{v:'hoy'}];render();scrollTo(0,0);toast(`${T.title}, lista`)},
   info:d=>showInfo(d.k),
   rec:()=>go({v:'rec'}),
   recmus:d=>{const c=cur(),g=+d.r;c.sel=c.sel===g?0:g;renderKeep()},
@@ -2970,13 +2974,52 @@ const TPL_UL={id:'ul',title:'Torso y pierna',sub:'Equilibrada y fácil de seguir
   {name:'Pierna B',label:'Femoral y glúteo',items:[
     ['Peso muerto','Espalda',3,4,6,2.5,'Descanso 3 min.'],['Hip thrust','Glúteo',3,8,12,5,''],['Extensión de cuádriceps','Cuádriceps',3,10,15,2.5,''],['Curl femoral','Femoral',3,10,15,2.5,''],['Gemelos sentado','Gemelo',3,12,15,2.5,''],['Crunch en polea','Abdomen',3,10,15,2.5,'']]}
 ]};
-const TEMPLATES=[TPL_FULL,TPL_UL,TPL_V];
+const TPL_V2={id:'v2',title:'Físico en V 2',sub:'Dorsal y hombro lateral, 4 días',goal:4,days:[
+  {name:'Día 1',label:'Empuje A: pecho, hombro y tríceps',items:[
+    ['Press inclinado con mancuernas','Pecho',3,6,10,2,'RIR 1-2. Descanso 2-3 min.'],
+    [['Press de hombro en máquina','Press militar en máquina','Press de hombros en máquina'],'Deltoide anterior',3,6,10,2.5,'RIR 1-2. Descanso 2-3 min.'],
+    ['Aperturas en polea, sentado','Pecho',2,10,15,2.5,'RIR 0-1. Descanso 90 s.'],
+    ['Elevación lateral en polea, por detrás del cuerpo','Deltoide lateral',4,12,15,2.5,'La última serie, descendente: al fallo, baja el peso y sigue. Que no suba el trapecio: empuja hacia fuera. RIR 0-1. Descanso 90 s.'],
+    [['Pájaros en peck-deck inverso','Pájaros en peck deck inverso'],'Deltoide posterior',3,15,20,2.5,'RIR 0-1. Descanso 90 s.'],
+    [['Extensión de tríceps por encima de la cabeza en polea','Extensión de tríceps sobre la cabeza'],'Tríceps',3,10,15,2.5,'Con cuerda. RIR 0-1. Descanso 90 s.'],
+    ['Crunch en polea','Abdomen',3,10,15,2.5,'RIR 0-1. Descanso 90 s.']]},
+  {name:'Día 2',label:'Tirón A: dorsal, hombro lateral y bíceps',items:[
+    ['Dominadas','Espalda',3,6,10,2.5,'Con lastre si pasas de 10. Sin lastre, apunta 0 kg. RIR 1-2. Descanso 2-3 min.'],
+    ['Jalón al pecho, agarre ancho','Espalda',3,8,12,2.5,'RIR 1-2. Descanso 2 min.'],
+    ['Remo con pecho apoyado','Espalda',3,8,12,2.5,'En máquina o con mancuernas en banco inclinado. RIR 1-2. Descanso 2 min.'],
+    ['Pullover en polea alta con cuerda','Espalda',2,12,15,2.5,'Brazos rectos. RIR 0-1. Descanso 90 s.'],
+    [['Elevación lateral en máquina','Elevaciones laterales en máquina'],'Deltoide lateral',4,12,20,2.5,'La última serie, descendente. RIR 0-1. Descanso 90 s.'],
+    ['Curl inclinado con mancuernas','Bíceps',3,8,12,2,'RIR 0-1. Descanso 90 s.'],
+    ['Encogimientos con mancuernas','Trapecio',3,10,15,2,'RIR 0-1. Descanso 90 s.'],
+    NECK_FLEX,NECK_EXT,NECK_LAT]},
+  {name:'Día 3',label:'Empuje B: pecho, hombro y tríceps',items:[
+    ['Press de pecho en máquina','Pecho',3,6,10,2.5,'O press plano con mancuernas. RIR 1-2. Descanso 2-3 min.'],
+    ['Fondos en paralelas','Pecho',2,8,12,2.5,'Con lastre si pasas de 12. Sin lastre, apunta 0 kg. RIR 1-2. Descanso 2 min.'],
+    [['Elevación lateral con mancuernas','Elevaciones laterales con mancuernas'],'Deltoide lateral',4,12,20,2,'La última serie, descendente. RIR 0-1. Descanso 90 s.'],
+    ['Y-raise en banco inclinado','Trapecio',2,12,15,1,'RIR 1-2. Descanso 90 s.'],
+    [['Face pull en polea','Face pull en polea con cuerda'],'Deltoide posterior',3,12,15,2.5,'O tirón de deltoides posterior en polea a 45°. RIR 0-1. Descanso 90 s.'],
+    ['Extensión de tríceps por encima de la cabeza con mancuerna','Tríceps',3,10,15,2,'RIR 0-1. Descanso 90 s.'],
+    [['Crunch en máquina','Crunch en máquina con agarres','Crunch en máquina con almohadilla'],'Abdomen',3,10,15,2.5,'RIR 0-1. Descanso 90 s.'],
+    NECK_FLEX,NECK_EXT,NECK_LAT]},
+  {name:'Día 4',label:'Tirón B: dorsal, hombro lateral y bíceps',items:[
+    ['Jalón al pecho, agarre neutro','Espalda',3,8,12,2.5,'RIR 1-2. Descanso 2 min.'],
+    ['Jalón a una mano, arrodillado','Espalda',2,10,15,2.5,'Repeticiones por brazo; apunta el brazo que menos haga. RIR 0-1. Descanso 90 s.'],
+    [['Remo en polea baja, agarre ancho','Remo en polea baja, codos abiertos'],'Espalda',3,10,12,2.5,'RIR 1-2. Descanso 2 min.'],
+    ['Pullover en máquina','Espalda',3,10,15,2.5,'O en polea alta con cuerda. RIR 0-1. Descanso 90 s.'],
+    [['Elevación lateral en polea, cruzada por delante','Elevación lateral en polea, inclinado'],'Deltoide lateral',4,12,15,2.5,'La última serie, descendente. RIR 0-1. Descanso 90 s.'],
+    [['Curl Scott con barra Z','Curl en banco Scott con barra Z'],'Bíceps',3,8,12,2.5,'RIR 0-1. Descanso 90 s.'],
+    ['Encogimientos con mancuernas','Trapecio',3,10,15,2,'RIR 0-1. Descanso 90 s.'],
+    NECK_FLEX,NECK_EXT,NECK_LAT]}
+]};
+const TEMPLATES=[TPL_FULL,TPL_UL,TPL_V,TPL_V2];
 function loadTpl(T){
   S.sample=false;S.goal=T.goal;S.days=[];
   for(const d of T.days){
     const day={id:uid(),name:d.name,label:d.label,items:[]};
-    for(const [name,muscle,sets,min,max,inc,note] of d.items){
-      let ex=findEx(name);
+    for(const [nm,muscle,sets,min,max,inc,note] of d.items){
+      const names=Array.isArray(nm)?nm:[nm],name=names[0];
+      let ex=null;for(const n of names){ex=findEx(n);if(ex)break}
+      if(ex&&norm(ex.name)!==norm(name)&&!findEx(name))ex.name=name;
       if(!ex){ex={id:uid(),name,muscle,note:note||'',inc};S.ex[ex.id]=ex}
       else if(!ex.note&&note)ex.note=note;
       day.items.push({id:uid(),ex:ex.id,sets,min,max});
