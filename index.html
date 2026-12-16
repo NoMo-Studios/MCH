@@ -437,6 +437,59 @@ span.cam-ic{background:none}
 .sq-foot{margin:20px 0 0}
 @media (prefers-reduced-motion:reduce){.sq-sw,.sq-sw i,.sq-cta{transition:none}}
 
+/* ── movimiento y detalles ── */
+.tabs{view-transition-name:tabbar}
+.nb{view-transition-name:navbar}
+::view-transition-old(root),::view-transition-new(root){animation-duration:360ms;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+html[data-vt=push]::view-transition-new(root){animation-name:vt-in-r}
+html[data-vt=push]::view-transition-old(root){animation-name:vt-out-l}
+html[data-vt=pop]::view-transition-old(root){animation-name:vt-out-r;z-index:1}
+html[data-vt=pop]::view-transition-new(root){animation-name:vt-in-l}
+::view-transition-group(tabbar),::view-transition-group(navbar){animation-duration:220ms}
+@keyframes vt-in-r{from{transform:translateX(100%)}}
+@keyframes vt-out-l{to{transform:translateX(-28%);opacity:.7}}
+@keyframes vt-out-r{to{transform:translateX(100%)}}
+@keyframes vt-in-l{from{transform:translateX(-28%);opacity:.7}}
+.nb{position:fixed;left:0;right:0;top:0;z-index:25;padding-top:var(--st);opacity:0;pointer-events:none;transition:opacity 180ms ease}
+.nb::before{content:'';position:absolute;inset:0;background:var(--bg);background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 1px 0 var(--line)}
+.nb.on{opacity:1;pointer-events:auto}
+.nb-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:44px;max-width:560px;margin:0 auto;padding:0 10px}
+.nb-l{justify-self:start;min-width:0;display:flex}
+.nb-l .back{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.nb-t{font:600 17px/1.2 var(--text);color:var(--ink);max-width:min(56vw,300px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:6px 4px}
+.nb-r{justify-self:end;display:flex;gap:2px}
+html.nb-on .wprog{top:calc(var(--st) + 44px)}
+.tab .f{display:none}
+.tab[aria-current=page] .o{display:none}
+.tab[aria-current=page] .f{display:inline}
+.tab .fl{fill:currentColor;stroke:none}
+.tab .fl.soft{opacity:.22}
+.tab .inv{stroke:var(--bg)}
+.tab[aria-current=page] svg{animation:tabOn 240ms var(--ease-out)}
+@keyframes tabOn{from{transform:scale(.82)}}
+.hero-fig{display:grid;gap:10px;width:100%;margin-top:18px;border-radius:20px;color:var(--ink);text-align:left;transition:transform 160ms var(--ease-out)}
+.hero-fig:active{transform:scale(.98)}
+.hf-figs{display:flex;justify-content:center;gap:18px}
+.hf-figs .rf{width:min(32%,124px);height:auto;--rf-gap:.8px;--rf-olw:.9px}
+.hf-cap{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;padding-top:12px;border-top:1px solid var(--line)}
+.hf-t{color:var(--ink)}
+.hf-link{display:inline-flex;align-items:center;flex:none;font-weight:600;color:var(--ink-2)}
+.hf-link svg.i{width:16px;height:16px;stroke-width:2.2;margin-right:-4px}
+.first .chart .ln,.first .area .al{stroke-dasharray:1;stroke-dashoffset:1;animation:lnIn 900ms 120ms var(--ease-out) forwards}
+.first .chart .end{opacity:0;animation:fadeIn 260ms 880ms forwards}
+.first .area .ar{opacity:0;animation:fadeIn 500ms 500ms forwards}
+.first .ring .rf{animation:ringIn 900ms 120ms var(--ease-out) both}
+@keyframes lnIn{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes ringIn{from{stroke-dasharray:0 1000}}
+.set.just .chk>span{animation:pop 320ms var(--ease-out)}
+.set.just .chk path{stroke-dasharray:17;stroke-dashoffset:17;animation:chkDraw 260ms 70ms var(--ease-out) forwards}
+.set.just input{animation:setFill 340ms ease}
+@keyframes chkDraw{to{stroke-dashoffset:0}}
+@keyframes setFill{from{background:var(--field)}}
+.ex.closed.just .ex-sum{animation:exIn 380ms var(--ease-out)}
+@keyframes exIn{from{opacity:.4;transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.tab[aria-current=page] svg,.first .chart .ln,.first .area .al,.first .chart .end,.first .area .ar,.first .ring .rf,.set.just .chk>span,.set.just .chk path,.set.just input,.ex.closed.just .ex-sum{animation:none!important;stroke-dashoffset:0;opacity:1}}
 /* cambiar ejercicio */
 .qz-dayc li{align-items:center}
 .qz-dayc li .nm{flex:1;min-width:0}
@@ -775,13 +828,14 @@ svg.spark circle{fill:var(--blue)}
 </style>
 </head>
 <body>
+<div class="nb" id="nb" aria-hidden="true"><div class="nb-in"><span class="nb-l"></span><button class="nb-t" type="button" data-act="nb-top" tabindex="-1"></button><span class="nb-r"></span></div></div>
 <main id="app"></main>
 <nav class="tabs" id="tabs" aria-label="Secciones">
   <div class="in">
-    <button class="tab" data-act="tab" data-tab="hoy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h19M5.5 8.5v7M8.5 6.5v11M15.5 6.5v11M18.5 8.5v7"/></svg><span>Hoy</span></button>
-    <button class="tab" data-act="tab" data-tab="historial"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Historial</span></button>
-    <button class="tab" data-act="tab" data-tab="progreso"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17l5.5-5.5 3.5 3.5 8-8"/><path d="M15 7h5.5v5.5"/></svg><span>Progreso</span></button>
-    <button class="tab" data-act="tab" data-tab="cuerpo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M8.5 10.5a4.6 4.6 0 0 1 7 0M12 10.5l1.6-2.2"/></svg><span>Cuerpo</span></button>
+    <button class="tab" data-act="tab" data-tab="hoy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g class="o"><path d="M2.5 12h19M5.5 8.5v7M8.5 6.5v11M15.5 6.5v11M18.5 8.5v7"/></g><g class="f"><path d="M2.5 12h19"/><rect class="fl" x="4.2" y="7.8" width="2.6" height="8.4" rx="1.3"/><rect class="fl" x="7.2" y="5.8" width="2.6" height="12.4" rx="1.3"/><rect class="fl" x="14.2" y="5.8" width="2.6" height="12.4" rx="1.3"/><rect class="fl" x="17.2" y="7.8" width="2.6" height="8.4" rx="1.3"/></g></svg><span>Hoy</span></button>
+    <button class="tab" data-act="tab" data-tab="historial"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g class="o"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g><g class="f"><path class="fl" d="M7 5h10a3.5 3.5 0 0 1 3.5 3.5V10.5h-17V8.5A3.5 3.5 0 0 1 7 5z"/><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M8 3v4M16 3v4"/></g></svg><span>Historial</span></button>
+    <button class="tab" data-act="tab" data-tab="progreso"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g class="o"><path d="M3.5 17l5.5-5.5 3.5 3.5 8-8"/><path d="M15 7h5.5v5.5"/></g><g class="f"><path class="fl soft" d="M3.5 17l5.5-5.5 3.5 3.5 8-8V20.5h-17z"/><path d="M3.5 17l5.5-5.5 3.5 3.5 8-8"/><path d="M15 7h5.5v5.5"/></g></svg><span>Progreso</span></button>
+    <button class="tab" data-act="tab" data-tab="cuerpo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g class="o"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M8.5 10.5a4.6 4.6 0 0 1 7 0M12 10.5l1.6-2.2"/></g><g class="f"><rect class="fl" x="4" y="4" width="16" height="16" rx="4.5"/><path class="inv" d="M8.5 10.5a4.6 4.6 0 0 1 7 0M12 10.5l1.6-2.2"/></g></svg><span>Cuerpo</span></button>
   </div>
 </nav>
 <div class="scrim" id="scrim" hidden></div>
@@ -1114,16 +1168,47 @@ function render(){
   if(c.v==='photos')fillPhotos();
   if(c.v==='compare')fillCompare(c);
   if(c.v==='camera')camStart();else camStop();
+  /* la primera vez que abres una pantalla, las gráficas se dibujan y los anillos se llenan */
+  const first=!seenV.has(c.v)&&motionOK();seenV.add(c.v);app.classList.toggle('first',first);
+  clearTimeout(firstT);if(first)firstT=setTimeout(()=>app.classList.remove('first'),1700);
+  nbSetup();
 }
+const seenV=new Set();let firstT=0;
+/* título grande que, al bajar, pasa a una barra pequeña arriba (como en iOS) */
+const nbEl=document.getElementById('nb');let nbOn=false,nbH1=null,nbTick=false;
+function nbSetup(){
+  nbH1=app.querySelector('h1.title');
+  const L=nbEl.querySelector('.nb-l'),R=nbEl.querySelector('.nb-r'),T=nbEl.querySelector('.nb-t');
+  L.innerHTML='';R.innerHTML='';T.textContent='';
+  if(nbH1){T.textContent=nbH1.textContent;const top=app.querySelector('.top');
+    if(top){const b=top.querySelector('.back');if(b)L.appendChild(b.cloneNode(true));for(const x of top.querySelectorAll('.ibtn'))R.appendChild(x.cloneNode(true))}
+    for(const el of nbEl.querySelectorAll('[id]'))el.removeAttribute('id')}
+  nbEl.inert=!nbOn;nbCheck();
+}
+function nbCheck(){const on=!!nbH1&&nbH1.isConnected&&nbH1.getBoundingClientRect().bottom<nbEl.offsetHeight-6;if(on!==nbOn){nbOn=on;nbEl.classList.toggle('on',on);nbEl.setAttribute('aria-hidden',String(!on));nbEl.inert=!on;document.documentElement.classList.toggle('nb-on',on)}}
+addEventListener('scroll',()=>{if(nbTick)return;nbTick=true;requestAnimationFrame(()=>{nbTick=false;nbCheck()})},{passive:true});
 function renderKeep(){const y=scrollY;render();scrollTo(0,y)}
+/* Al entrar en una pantalla, la nueva llega desde la derecha y la anterior se aparta un poco, como en iOS;
+   al volver, al revés. Las pestañas cambian al momento, como en las apps de Apple. */
+const motionOK=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function navTo(dir,y){
+  const run=()=>{render();scrollTo(0,y||0)};
+  if(!dir||!motionOK()){run();return}
+  if(document.startViewTransition){
+    const de=document.documentElement;de.dataset.vt=dir;
+    try{const t=document.startViewTransition(run);t.finished.finally(()=>{if(de.dataset.vt===dir)delete de.dataset.vt})}catch(e){delete de.dataset.vt;run()}
+    return}
+  run();
+  if(app.animate)app.animate(dir==='push'?[{transform:'translateX(34%)',opacity:.3},{transform:'none',opacity:1}]:[{transform:'translateX(-24%)',opacity:.45},{transform:'none',opacity:1}],{duration:340,easing:'cubic-bezier(.32,.72,0,1)'});
+}
 function go(view){
-  cur().y=scrollY;
-  if(TABS.includes(view.v))nav=[view];else nav.push(view);
-  render();scrollTo(0,0);
+  cur().y=scrollY;const tab=TABS.includes(view.v);
+  if(tab)nav=[view];else nav.push(view);
+  navTo(tab?'':'push',0);
 }
 function back(){
-  if(nav.length<2){nav=[{v:'hoy'}];render();scrollTo(0,0);return}
-  nav.pop();render();scrollTo(0,cur().y||0);
+  if(nav.length<2){nav=[{v:'hoy'}];navTo('pop',0);return}
+  nav.pop();navTo('pop',cur().y||0);
 }
 
 /* ───────── Vistas ───────── */
@@ -1150,7 +1235,8 @@ function vHoy(){
       <div class="hero-acts"><button class="btn soft" data-act="train-anyway">Entrenar igualmente</button><button class="btn text" data-act="unskip" data-k="rest">Deshacer</button></div></section>`;
     }else{
     const rs=recState(now),mini=rs.any;
-    h+=`<section class="hero"><div class="hero-main"><div class="hero-txt"><p class="muted">Te toca</p><p class="hero-day">${esc(nx.name)}</p>${nx.label?`<p class="hero-label">${esc(nx.label)}</p>`:''}<p class="muted">${plural(nx.items.length,'ejercicio','ejercicios')}${lt?`. La última vez, ${ago(lt)}`:''}.</p>${adv.length?`<p class="hero-skip">Has saltado ${esc(adv.map(k=>k.dayName).join(' y '))}.<button class="link" data-act="unskip" data-k="adv">Deshacer</button></p>`:''}${mini?`<p class="rec-line">${esc(recLine(nx,rs))}</p>`:''}</div>${mini?`<button class="rec-mini" data-act="rec" aria-label="Ver la recuperación de tus músculos"><span class="rec-fig">${recFig('f',rs.T)}${recFig('b',rs.T)}</span><span class="rec-cap" aria-hidden="true">Recuperación${icon('right')}</span></button>`:''}</div>
+    h+=`<section class="hero"><div class="hero-main"><div class="hero-txt"><p class="muted">Te toca</p><p class="hero-day">${esc(nx.name)}</p>${nx.label?`<p class="hero-label">${esc(nx.label)}</p>`:''}<p class="muted">${plural(nx.items.length,'ejercicio','ejercicios')}${lt?`. La última vez, ${ago(lt)}`:''}.</p>${adv.length?`<p class="hero-skip">Has saltado ${esc(adv.map(k=>k.dayName).join(' y '))}.<button class="link" data-act="unskip" data-k="adv">Deshacer</button></p>`:''}</div></div>
+    ${nx.items.length?(()=>{const T=dayT(nx);return `<button class="hero-fig" data-act="rec" aria-label="Lo que trabajas hoy. Ver la recuperación de tus músculos"><span class="hf-figs" aria-hidden="true">${recFig('f',T)}${recFig('b',T)}</span><span class="hf-cap"><span class="hf-t">${esc(mini?recLine(nx,rs):'Lo que trabajas hoy')}</span><span class="hf-link">Recuperación${icon('right')}</span></span></button>`})():''}
     <div class="hero-acts"><button class="btn primary" data-act="start" data-id="${esc(nx.id)}">Empezar</button>${trainedToday?'':`<button class="btn text" data-act="skip" data-id="${esc(nx.id)}">Saltar hoy</button>`}</div></section>`;
     }
   }
@@ -1194,19 +1280,21 @@ function exBlock(en,i){
   else if(en.bw)hint=`<p class="hint up"><span class="plate">${icon('arrowUp')}</span><span>Añade lastre o pasa a una versión más difícil. La última vez hiciste ${en.max} repeticiones en todas las series.</span></p>`;
   else if(en.stall)hint=`<p class="hint flat"><span class="plate">${icon('flat')}</span><span>Sin mejora en las últimas 3 sesiones.</span></p>`;
   const note=ex.note?`<p class="ex-note"><b>Nota</b>${esc(ex.note)}</p>`:'';
-  if(en.sets.length&&en.sets.every(x=>x.done)&&!en.open)return `<section class="ex closed" id="ex-${i}"><button class="ex-sum" data-act="ex-open" data-i="${i}" aria-expanded="false"><span class="ex-ok">${icon('check')}</span><span class="main"><span class="ex-name">${esc(ex.name)}</span><span class="toks">${en.sets.map(x=>`<span class="tk">${esc(tok({w:+x.w,r:+x.r}))}</span>`).join('')}</span></span>${icon('chevDown','i chev')}</button></section>`;
+  if(en.sets.length&&en.sets.every(x=>x.done)&&!en.open)return `<section class="ex closed${en.just?' just':''}" id="ex-${i}"><button class="ex-sum" data-act="ex-open" data-i="${i}" aria-expanded="false"><span class="ex-ok">${icon('check')}</span><span class="main"><span class="ex-name">${esc(ex.name)}</span><span class="toks">${en.sets.map(x=>`<span class="tk">${esc(tok({w:+x.w,r:+x.r}))}</span>`).join('')}</span></span>${icon('chevDown','i chev')}</button></section>`;
   return `<section class="ex" id="ex-${i}"><div class="ex-top"><h2 class="ex-name">${esc(ex.name)}</h2><button class="ibtn" data-act="ex-menu" data-i="${i}" aria-label="Opciones de ${esc(ex.name)}">${icon('more')}</button></div>
   <p class="ex-meta">${esc(meta)}</p><p class="ex-eff">${esc(EFF_TXT[effOf(ex)])}</p>${last}${hint}${note}
-  <div class="sets">${en.sets.length?`<div class="set-h" aria-hidden="true"><span></span><span>kg</span><span></span><span>reps</span><span></span></div>`:''}${en.sets.map((st,j)=>setRow(st,i,j)).join('')}</div>
+  <div class="sets">${en.sets.length?`<div class="set-h" aria-hidden="true"><span></span><span>${exBW(en)?'lastre':'kg'}</span><span></span><span>reps</span><span></span></div>`:''}${en.sets.map((st,j)=>setRow(st,i,j,exBW(en))).join('')}</div>
   <div class="ex-acts"><button class="link" data-act="add-set" data-i="${i}">Añadir serie</button>${en.sets.length?`<button class="link quiet" data-act="del-set" data-i="${i}">Quitar serie</button>`:''}</div></section>`;
 }
-function setRow(st,i,j){
+/* ejercicio con tu peso: sin peso en la rutina o siempre a 0 kg; el peso es el lastre que añadas */
+function exBW(en){const ex=S.ex[en.ex];return !!ex&&(ex.inc===0||(!!en.last&&en.last.length>0&&en.last.every(s=>+s.w===0)))}
+function setRow(st,i,j,bw){
   const show=v=>v===''||v==null?'':typeof v==='number'?kg(v):String(v);
-  const wv=st.done?kg(+st.w):show(st.w),rv=st.done?String(st.r):show(st.r);
-  const wp=st.hw===''||st.hw==null?'':kg(st.hw),rp=st.hr===''||st.hr==null?'':String(st.hr);
-  return `<div class="set${st.done?' done':''}${st.rec?' rec':''}${st.anim?' pop':''}" data-i="${i}" data-j="${j}">
+  const wv=st.done?(bw&&+st.w===0?'':kg(+st.w)):show(st.w),rv=st.done?String(st.r):show(st.r);
+  const wp0=st.hw===''||st.hw==null?'':kg(st.hw),wp=bw&&(wp0===''||+st.hw===0)?'—':wp0,rp=st.hr===''||st.hr==null?'':String(st.hr);
+  return `<div class="set${st.done?' done':''}${st.rec?' rec':''}${st.anim?' pop':''}${st.just?' just':''}" data-i="${i}" data-j="${j}">
   <span class="n">${j+1}</span>
-  <input class="w" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="Peso de la serie ${j+1}, en kilos" value="${esc(wv)}" placeholder="${esc(wp)}">
+  <input class="w" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="${bw?'Lastre':'Peso'} de la serie ${j+1}, en kilos" value="${esc(wv)}" placeholder="${esc(wp)}">
   <span class="x" aria-hidden="true">×</span>
   <input class="r" inputmode="numeric" enterkeyhint="done" autocomplete="off" aria-label="Repeticiones de la serie ${j+1}" value="${esc(rv)}" placeholder="${esc(rp)}">
   <button class="chk" data-act="check" data-i="${i}" data-j="${j}" aria-pressed="${st.done?'true':'false'}" aria-label="Serie ${j+1} hecha"><span>${icon('check')}</span></button>
@@ -1335,7 +1423,7 @@ function areaSpark(vals,w,h){
   const X=i=>i/n*w,Y=v=>hi===lo?h/2:pad+(1-(v-lo)/(hi-lo))*(h-2*pad);
   const line=P.map(([i,v],k)=>`${k?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
   const l=P[P.length-1];
-  return `<svg class="area" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--blue)" stop-opacity=".22"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></linearGradient></defs><path d="${line}L${X(l[0]).toFixed(1)},${h}L${X(P[0][0]).toFixed(1)},${h}Z" fill="url(#ag)"/><path class="al" d="${line}" vector-effect="non-scaling-stroke"/></svg>`;
+  return `<svg class="area" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--blue)" stop-opacity=".22"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></linearGradient></defs><path d="${line}L${X(l[0]).toFixed(1)},${h}L${X(P[0][0]).toFixed(1)},${h}Z" fill="url(#ag)" class="ar"/><path pathLength="1" class="al" class="al" d="${line}" vector-effect="non-scaling-stroke"/></svg>`;
 }
 function vProg(){
   let h=`<div class="top"></div><h1 class="title">Progreso</h1>`;
@@ -2086,6 +2174,14 @@ function recHeat(M,L){
 }
 /* músculos del día que toca: los principales de sus ejercicios */
 function dayRegions(day){const set=new Set();for(const it of day.items){const ex=S.ex[it.ex];if(!ex)continue;for(const [g,k] of recMuscles(ex))if(k===1)set.add(g)}return [...set]}
+/* lo que trabaja un día: más oscuro, más series (el músculo principal cuenta 1 y los que ayudan 0,5) */
+function dayT(day){
+  const v=new Float32Array(REC_N);let mx=0;
+  for(const it of day.items){const ex=S.ex[it.ex];if(!ex)continue;for(const [r,w] of recMuscles(ex))v[r]+=w*(it.sets||1)}
+  for(let r=1;r<REC_N;r++)if(v[r]>mx)mx=v[r];
+  const T=new Float32Array(REC_N);if(mx)for(let r=1;r<REC_N;r++)if(v[r]>0)T[r]=.22+.78*v[r]/mx;
+  return T;
+}
 function recLine(day,st){
   const rs=dayRegions(day).filter(g=>st.D[g]>=REC_OK).sort((a,b)=>st.D[b]-st.D[a]).slice(0,2);
   if(!rs.length)return 'Músculos recuperados';
@@ -2337,7 +2433,7 @@ function vSettings(){
     <input type="file" id="import-file" class="vh" tabindex="-1"></section>
   ${S.sample?`<section class="sec"><h2 class="h">Datos de ejemplo</h2><p class="help">Ahora ves una rutina y unos entrenos inventados para probar la app.</p><div class="form-acts"><button class="btn soft danger" data-act="clear-sample">Borrar datos de ejemplo</button></div></section>`:''}
   <div class="form-acts sec"><button class="btn soft danger" data-act="wipe">Borrar todos los datos</button></div>
-  <p class="small foot">MCH 4.1. Funciona sin conexión y no envía tus datos a ningún sitio. Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D basada en MakeHuman (dominio público).</p>`;
+  <p class="small foot">MCH 4.2. Funciona sin conexión y no envía tus datos a ningún sitio. Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D basada en MakeHuman (dominio público).</p>`;
 }
 
 function vRoutine(){
@@ -3218,7 +3314,7 @@ function drawChart(c){
   if(P.length>1)g+=`<text class="tick" x="${L+pw}" y="${H-4}" text-anchor="end">${esc(F.short.format(P[P.length-1].x))}</text>`;
   const d=P.map((p,i)=>`${i?'L':'M'}${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join('');
   const lp=P[P.length-1];
-  svg.innerHTML=`${g}${P.length>1?`<path class="ln" d="${d}"/>`:''}<circle class="end" cx="${X(lp.x).toFixed(1)}" cy="${Y(lp.y).toFixed(1)}" r="4.5"/><g class="xh" style="display:none"><line class="xl" y1="${T}" y2="${T+ph}"/><circle class="xd" r="5"/></g>`;
+  svg.innerHTML=`${g}${P.length>1?`<path class="ln" pathLength="1" d="${d}"/>`:''}<circle class="end" cx="${X(lp.x).toFixed(1)}" cy="${Y(lp.y).toFixed(1)}" r="4.5"/><g class="xh" style="display:none"><line class="xl" y1="${T}" y2="${T+ph}"/><circle class="xd" r="5"/></g>`;
   if(c.sel!=null)showPoint(c,c.sel);
 }
 function showPoint(c,i){
@@ -3236,7 +3332,8 @@ function showPoint(c,i){
 function hidePoint(c){c.sel=null;const g=c.el.querySelector('.xh');if(g)g.style.display='none';c.el.querySelector('.tip').classList.remove('on')}
 function bindChart(c){
   const el=c.el;
-  const pick=e=>{if(!c.X)return;const r=el.getBoundingClientRect(),x=e.clientX-r.left;let best=0,bd=Infinity;c.pts.forEach((p,i)=>{const dd=Math.abs(c.X(p.x)-x);if(dd<bd){bd=dd;best=i}});showPoint(c,best)};
+  const pick=e=>{if(!c.X)return;const r=el.getBoundingClientRect(),x=e.clientX-r.left;let best=0,bd=Infinity;c.pts.forEach((p,i)=>{const dd=Math.abs(c.X(p.x)-x);if(dd<bd){bd=dd;best=i}});
+    if(best!==c.sel&&e.pointerType!=='mouse'){const t=Date.now();if(t-(c.ht||0)>40){c.ht=t;haptic()}}showPoint(c,best)};
   el.addEventListener('pointerdown',pick);
   el.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)pick(e)});
   el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hidePoint(c)});
@@ -3385,6 +3482,7 @@ function importFile(file){
 const confirmDel=(title,text,label,run)=>actionSheet(title,text,[{label,kind:'soft danger',run},{label:'Cancelar',kind:'soft'}]);
 
 const ACT={
+  'nb-top':()=>scrollTo({top:0,behavior:motionOK()?'smooth':'auto'}),
   tab:d=>{if(d.tab===cur().v&&nav.length===1){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}go({v:d.tab})},
   back:()=>back(),
   settings:()=>go({v:'settings'}),
@@ -3553,18 +3651,20 @@ const ACT={
   check:d=>{
     const i=+d.i,j=+d.j,en=S.draft&&S.draft.entries[i],st=en&&en.sets[j];if(!st)return;
     if(st.done){st.done=false;markRecords(en);save();refreshEntry(i);return}
-    const w=toNum(st.w!==''?st.w:st.hw),r=toNum(st.r!==''?st.r:st.hr);
+    let w=toNum(st.w!==''?st.w:st.hw);const r=toNum(st.r!==''?st.r:st.hr);
+    if(!Number.isFinite(w)&&exBW(en))w=0;
     if(!Number.isFinite(w)||w<0){focusSet(i,j,'w');toast('Escribe el peso de esta serie.');return}
     if(!Number.isFinite(r)||r<1){focusSet(i,j,'r');toast('Escribe las repeticiones.');return}
     const before=new Map(en.sets.map(s=>[s,s.rec]));
     st.w=w;st.r=Math.round(r);st.done=true;S.draft.lastAt=Date.now();
     markRecords(en);
     for(const s of en.sets)s.anim=!!(s.rec&&s.rec!==before.get(s));
+    st.just=true;
     /* el peso que acabas de usar pasa a ser la sugerencia de las series que quedan */
     for(let k=j+1;k<en.sets.length;k++){const o=en.sets[k];if(!o.done&&o.w==='')o.hw=w}
-    const all=en.sets.every(x=>x.done);if(all)en.open=false;
+    const all=en.sets.every(x=>x.done);if(all){en.open=false;en.just=true}
     haptic();refreshEntry(i);
-    for(const s of en.sets)delete s.anim;
+    for(const s of en.sets){delete s.anim;delete s.just}delete en.just;
     save();
     if(all){const nx=S.draft.entries.findIndex((e,k)=>k>i&&!(e.sets.length&&e.sets.every(x=>x.done)));const el=document.getElementById('ex-'+(nx>=0?nx:i));if(el&&nx>=0)setTimeout(()=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),420)}
   },
