@@ -396,6 +396,11 @@ span.cam-ic{background:none}
 .hero-skip{display:flex;align-items:center;flex-wrap:wrap;margin-top:2px;font-size:15px;color:var(--ink-2)}
 .hero-skip .link{padding:0 8px}
 /* suplementos */
+.fill-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.fill-row{display:flex;align-items:center;gap:12px;min-height:48px}
+.fill-row>span{flex:1;min-width:0}
+.fill-row .seg{flex:none;width:132px;margin:0}
+.sh-p.fill-st{margin-top:12px;color:var(--ink);font-weight:600}
 .row.sup{min-height:64px;padding:6px 0}
 .row .t i{font-style:normal;font-weight:400;color:var(--ink-2);margin-left:2px}
 .row.sup .chk{flex:none;width:44px;height:44px;margin-right:-4px}
@@ -450,7 +455,9 @@ span.cam-ic{background:none}
 .ex-eff{margin:2px 0 0;font-size:14px;font-weight:600;color:var(--ink)}
 .rec-lb{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:13px;color:var(--ink-2);margin-top:2px}
 .heat-k{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;color:var(--ink-2)}
-.heat-k i{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--rf-mus),var(--ink))}
+.heat-k i{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 35%,var(--rf-mus)),var(--ink))}
+.heat-k .hk0{display:flex;align-items:center;gap:6px}
+.heat-k .hk0 b{width:12px;height:12px;border-radius:50%;background:var(--rf-mus)}
 .rec-row .ring{flex:none;width:34px;height:34px;margin-right:2px}
 .rec-row .ring text{display:none}
 .list.grp{margin-top:8px}
@@ -1869,7 +1876,7 @@ function recState(now){
     }}
   const at=(g,t)=>{let d=0;for(const [t0,af,as] of comp[g]){const h=(t-t0)/3.6e6;if(h<0)continue;d+=af*Math.exp(-h/REC_TF)+as*Math.exp(-h/REC_TS)}return d};
   for(let g=1;g<REC_N;g++){if(!comp[g].length)continue;
-    const d=at(g,now);D[g]=d;T[g]=d>REC_OK?Math.min(1,Math.pow((d-REC_OK)/17,.7)):0;
+    const d=at(g,now);D[g]=d;T[g]=d>=REC_OK?Math.min(1,.35+.65*Math.pow((d-REC_OK)/17,.7)):0;
     if(d>=REC_OK){let lo=now,hi=now+6*3.6e6;while(at(g,hi)>=REC_OK&&hi<now+30*DAY){lo=hi;hi+=6*3.6e6}
       for(let i=0;i<24;i++){const m=(lo+hi)/2;if(at(g,m)>=REC_OK)lo=m;else hi=m}ready[g]=hi}}
   return {D,T,L:T,ready,any:true};
@@ -1930,7 +1937,7 @@ function vRec(){
   return `<div class="top">${backBtn()}${infoBtn('rec')}</div><h1 class="title">Recuperación</h1>
   <div class="rec-big"><div>${recFig('f',st.T,sel,1)}<span>Delante</span></div><div>${recFig('b',st.T,sel,1)}<span>Detrás</span></div></div>
   <p class="rec-sel" aria-live="polite">${recSel(sel,st,now)}</p>
-  <div class="heat-k" aria-hidden="true"><span>Recuperado</span><i></i><span>Cansado</span></div>
+  <div class="heat-k" aria-hidden="true"><span class="hk0"><b></b>Recuperado</span><i></i><span>Cansado</span></div>
   ${rows.length?`<ul class="list sec">${rows.map(g=>`<li><button class="row rec-row${g===sel?' on':''}" data-act="recmus" data-r="${g}"><i class="rec-dot" style="--p:${Math.max(6,Math.round(st.T[g]*100))}%"></i><span class="main"><span class="t">${REC_NAME[g]}</span><span class="s">${recWhen(st.ready[g],now)}</span></span><span class="num">${recPct(st.D[g])} %</span></button></li>`).join('')}</ul><p class="small rec-note">El % es la fuerza que tienes ahora comparada con la normal.</p>`:`<p class="lead sec">Todo recuperado.</p>`}`;
 }
 function vPhotos(){return `<div class="top">${backBtn('Cuerpo')}${infoBtn('photos')}</div><h1 class="title">Fotos</h1><div class="form-acts tight"><button class="btn primary" data-act="camera">${icon('cam')}Hacer fotos</button></div><div id="photos" class="sec"></div>`}
@@ -2157,7 +2164,7 @@ function vSettings(){
     <input type="file" id="import-file" class="vh" tabindex="-1"></section>
   ${S.sample?`<section class="sec"><h2 class="h">Datos de ejemplo</h2><p class="help">Ahora ves una rutina y unos entrenos inventados para probar la app.</p><div class="form-acts"><button class="btn soft danger" data-act="clear-sample">Borrar datos de ejemplo</button></div></section>`:''}
   <div class="form-acts sec"><button class="btn soft danger" data-act="wipe">Borrar todos los datos</button></div>
-  <p class="small foot">MCH 3.6. Funciona sin conexión y no envía tus datos a ningún sitio. Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D basada en MakeHuman (dominio público).</p>`;
+  <p class="small foot">MCH 3.8. Funciona sin conexión y no envía tus datos a ningún sitio. Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D basada en MakeHuman (dominio público).</p>`;
 }
 
 function vRoutine(){
@@ -2338,9 +2345,51 @@ function vSupEdit(c){
   </form>`;
 }
 let supTakeEdit=null;
+/* Días anteriores que tocaban y no apuntaste, desde la última toma (como mucho 5 días y nunca antes de
+   crear el suplemento). En «día sí, día no» depende de lo que vas contestando: si lo tomaste un día,
+   el siguiente ya no tocaba. Los días que contestas que no, no se vuelven a preguntar. */
+const SUP_BACK=5;
+function supDueWith(sp,d,yes){
+  if(sp.sched!=='alt')return supDue(sp,d);
+  let l=supLast(sp,d);for(const y of yes)if(y<d&&(l==null||y>l))l=y;
+  return l==null||Math.round((d-l)/DAY)>=2;
+}
+function supGap(sp,now,yes){
+  const today=dayStart(now),no=new Set(sp.no||[]);let from=addDays(today,-SUP_BACK);
+  if(sp.created)from=Math.max(from,dateNum(sp.created));
+  if(sp.reset)from=Math.max(from,dateNum(sp.reset));
+  const last=supLast(sp,today);if(last!=null)from=Math.max(from,addDays(last,1));
+  const out=[];
+  for(let d=from;d<today;d=addDays(d,1)){if(supTakes(sp,d).length||no.has(isoT(d)))continue;if(supDueWith(sp,d,yes))out.push(d)}
+  return out;
+}
+/* hora de siempre de ese suplemento (mediana de las últimas tomas), para los días que se apuntan tarde */
+function supUsual(sp){
+  const m=(S.supLog||[]).filter(x=>x.s===sp.id).slice(-15).map(x=>{const d=new Date(x.t);return d.getHours()*60+d.getMinutes()}).sort((a,b)=>a-b);
+  return (m.length?m[m.length>>1]:540)*6e4;
+}
+let supFill=null;
+function supFillSheet(){
+  const sp=supOf(supFill&&supFill.id);if(!sp)return closeSheet();
+  const now=Date.now(),yesOf=()=>[...supFill.ans].filter(([,v])=>v===1).map(([d])=>d);
+  let days=supGap(sp,now,yesOf());
+  for(const k of [...supFill.ans.keys()])if(!days.includes(k))supFill.ans.delete(k);
+  days=supGap(sp,now,yesOf());
+  const yes=yesOf(),due=supDueWith(sp,now,yes),night=new Date(now).getHours()<5,today=dayStart(now);
+  const lbl=d=>{const n=Math.round((today-d)/DAY),t=`${WDN[wdOf(d)]} ${new Date(d).getDate()}`;return n===1?`Ayer, ${t}`:cap(t)};
+  const title=days.length===1?`¿Tomaste ${sp.name} ${Math.round((today-days[0])/DAY)===1?'ayer':'el '+WDN[wdOf(days[0])]+' '+new Date(days[0]).getDate()}?`:`¿Tomaste ${sp.name} estos días?`;
+  let nextTxt='';if(!due){let x=addDays(today,1);for(let i=0;i<8&&!supDueWith(sp,x,yes);i++)x=addDays(x,1);nextTxt=whenTxt(x)}
+  const rows=days.map(d=>{const v=supFill.ans.get(d);return `<li class="fill-row"><span class="grow">${esc(lbl(d))}</span><div class="seg" role="group" aria-label="${esc(lbl(d))}"><button type="button" data-act="sup-fill" data-d="${d}" data-v="1" aria-pressed="${v===1}">Sí</button><button type="button" data-act="sup-fill" data-d="${d}" data-v="0" aria-pressed="${v===0}">No</button></div></li>`}).join('');
+  const st=due?'Hoy te toca.':`Hoy no te toca: te toca ${nextTxt}.`;
+  const acts=due&&!night?`<button class="btn primary" data-act="sup-fill-save" data-today="1">Guardar y apuntar hoy</button><button class="btn soft" data-act="sup-fill-save" data-today="0">Guardar sin apuntar hoy</button>`
+    :`<button class="btn primary" data-act="sup-fill-save" data-today="0">Guardar</button><button class="btn soft" data-act="sup-fill-save" data-today="1">${due?'Guardar y apuntar también hoy':'Guardar y apuntar hoy igualmente'}</button>`;
+  const html=`<h2 class="sh-t">${esc(title)}</h2><p class="sh-p">${days.length===1?'No lo apuntaste.':'No los apuntaste.'} Con lo que contestes sé si hoy te toca.</p><ul class="fill-list">${rows}</ul><p class="sh-p fill-st">${esc(st)}</p><div class="sh-acts">${acts}<button class="btn text" data-act="sheet-close">Cancelar</button></div>`;
+  sheetActs=[];
+  if(sheetOpen)sheet.innerHTML=`<div class="grab" aria-hidden="true"></div>${html}`;else openSheet(html);
+}
 function supTimeSheet(id){
   const x=(S.supLog||[]).find(y=>y.id===id);if(!x)return;supTakeEdit=id;sheetActs=[];
-  openSheet(`<form data-form="suptime" novalidate><h2 class="sh-t">Cambiar la hora</h2><label class="field"><span>Hora de la toma</span><input type="time" id="sup-time" value="${esc(F.time.format(x.t))}"></label><div class="sh-acts"><button class="btn primary" type="submit">Guardar</button><button class="btn text" type="button" data-act="sheet-close">Cancelar</button></div></form>`);
+  openSheet(`<form data-form="suptime" novalidate><h2 class="sh-t">Cambiar la hora</h2><div class="pair"><label class="field"><span>Día</span><span class="sel"><select id="sup-day"><option value="0"${dayStart(x.t)>=dayStart(Date.now())?' selected':''}>Hoy</option><option value="1"${dayStart(x.t)<dayStart(Date.now())?' selected':''}>Ayer</option></select>${icon('chevDown')}</span></label><label class="field"><span>Hora</span><input type="time" id="sup-time" value="${esc(F.time.format(x.t))}"></label></div><p class="help">Si pones una hora que aún no ha llegado, se apunta en ayer.</p><div class="sh-acts"><button class="btn primary" type="submit">Guardar</button><button class="btn text" type="button" data-act="sheet-close">Cancelar</button></div></form>`);
 }
 const VIEWS={sups:vSups,supedit:vSupEdit,rec:vRec,photos:vPhotos,records:vRecords,welcome:vWelcome,camera:vCamera,measure:vMeasure,compare:vCompare,hoy:vHoy,historial:vHist,progreso:vProg,cuerpo:vBody,workout:vWorkout,session:vSession,exercise:vExercise,settings:vSettings,routine:vRoutine,day:vDay,item:vItem,exercises:vExercises,exedit:vExEdit,pick:vPick,bodyedit:vBodyEdit};
 
@@ -2586,11 +2635,26 @@ const ACT={
   'sup-wd':(d,el)=>el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true')),
   'sup-today':(d,el)=>{for(const b of el.parentNode.children)b.setAttribute('aria-pressed',String(b===el))},
   'sup-times':d=>{const o=$('#sp-times');if(!o)return;const v=Math.max(1,Math.min(4,(+o.dataset.v||1)+(+d.d)));o.dataset.v=v;o.innerHTML=`<b>${v}</b>${v===1?'vez':'veces'}`;const bs=o.parentNode.querySelectorAll('button');bs[0].disabled=v<=1;bs[1].disabled=v>=4},
+  'sup-fill':d=>{if(!supFill)return;const k=+d.d,v=+d.v;if(supFill.ans.get(k)===v)supFill.ans.delete(k);else supFill.ans.set(k,v);supFillSheet()},
+  'sup-fill-save':d=>{
+    const sp=supOf(supFill&&supFill.id);if(!sp)return closeSheet();
+    const now=Date.now(),need=sp.times||1,yes=[...supFill.ans].filter(([,v])=>v===1).map(([k])=>k);
+    const asked=supGap(sp,now,yes),u=supUsual(sp);
+    for(const day of asked){
+      if(yes.includes(day)){for(let k=0;k<need;k++)S.supLog.push({id:uid(),s:sp.id,t:Math.min(addDays(day,1)-6e4,day+u+k*4*36e5)})}
+      else sp.no=[...new Set([...(sp.no||[]),isoT(day)])];
+    }
+    sp.no=(sp.no||[]).filter(x=>dateNum(x)>=addDays(dayStart(now),-30));
+    if(d.today==='1')S.supLog.push({id:uid(),s:sp.id,t:now});
+    supFill=null;haptic();save();closeSheet();renderKeep();
+    if(d.today!=='1'&&!supDue(sp,now)&&!supTakes(sp,now).length)toast(`Hoy no te toca ${sp.name}. Te toca ${whenTxt(supNext(sp,now))}.`);
+  },
   'sup-take':d=>{
     const sp=supOf(d.id);if(!sp)return;
     const now=Date.now(),tk=supTakes(sp,now),need=sp.times||1,due=supDue(sp,now);
     const add=()=>{S.supLog.push({id:uid(),s:sp.id,t:Date.now()});haptic();save();renderKeep()};
     if(!tk.length){
+      if(supGap(sp,now,[]).length){supFill={id:sp.id,ans:new Map()};return supFillSheet()}
       if(due)return add();
       return actionSheet(`Hoy no toca ${sp.name}`,`Según tu pauta, te toca ${whenTxt(supNext(sp,now))}.`,[{label:'Apuntar igualmente',kind:'primary',run:add},{label:'Cancelar',kind:'text'}]);
     }
@@ -2789,9 +2853,10 @@ const FORMS={
   suptime(){
     const x=(S.supLog||[]).find(y=>y.id===supTakeEdit),v=($('#sup-time')||{}).value||'';
     if(!x||!/^\d{1,2}:\d{2}$/.test(v)){closeSheet();return}
-    const [hh,mm]=v.split(':').map(Number),d=new Date(x.t);d.setHours(hh,mm,0,0);
-    if(d.getTime()>Date.now()+6e4)return toast('Esa hora todavía no ha llegado.');
-    x.t=d.getTime();save();closeSheet();renderKeep();
+    const [hh,mm]=v.split(':').map(Number),back=+(($('#sup-day')||{}).value||0);
+    const d=new Date(addDays(dayStart(Date.now()),-back));d.setHours(hh,mm,0,0);
+    let moved=false;if(d.getTime()>Date.now()+6e4){d.setDate(d.getDate()-1);moved=!back}
+    x.t=d.getTime();save();closeSheet();renderKeep();if(moved)toast(`Apuntado ayer a las ${v}`);
   },
   onb(){
     const h=toNum($('#o-h').value),w=toNum($('#o-w').value);
