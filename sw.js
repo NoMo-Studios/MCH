@@ -1,6 +1,6 @@
 /* MCH: guarda la app en el iPhone para que abra al instante y sin conexión.
    Al cambiar cualquier archivo, sube la versión para que se actualice. */
-const VERSION = 'mch-1.8.3';
+const VERSION = 'mch-1.10.0';
 const ASSETS = 'mch-assets-1'; // la malla 3D: no se borra al actualizar la app
 const FILES = [
   './',
