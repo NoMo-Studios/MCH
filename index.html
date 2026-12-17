@@ -958,6 +958,53 @@ svg.spark circle{fill:var(--blue)}
 .tab:active svg{transform:scale(.9)}
 .tab[aria-current=page]{color:var(--ink)}
 .tab[aria-current=page] svg{stroke-width:2.2}
+/* Entrada: nombre y usuario */
+.onb2{min-height:calc(100dvh - var(--st) - 70px);display:flex;flex-direction:column;padding-top:4vh}
+.onb2 .onb-t{margin-top:18px}
+.onb2 .field{margin-top:28px}
+.onb2 .field input{font-size:22px;min-height:58px}
+.onb2 .at-w b{font-size:22px}
+.onb2 .field .at-w input{padding-left:36px}
+.u-st{display:flex;align-items:center;gap:6px;min-height:22px;margin:10px 0 0;font-size:15px;color:var(--ink-2)}
+.u-st svg{width:18px;height:18px}
+.u-st.ok{color:var(--ink)}
+.onb2 .onb-acts{margin-top:22px;padding-top:0}
+.who-card{display:flex;align-items:center;gap:12px;width:100%;margin-top:18px;padding:12px 12px 12px 10px;border-radius:16px;background:var(--field);text-align:left;color:var(--ink);font:inherit;transition:transform 160ms var(--ease-out)}
+.who-card:active{transform:scale(.98)}
+.who-card .grow{flex:1;min-width:0;display:grid;gap:2px}
+.who-card .grow b{font-weight:600;font-size:16px}
+.who-card .grow span{font-size:14px;color:var(--ink-2)}
+.who-card>.i{flex:none;width:20px;height:20px;color:var(--ink-3)}
+/* Consejos de cada pestaña: salen una vez, se quitan al tocarlos */
+.ptip{position:relative;display:flex;align-items:flex-start;gap:10px;width:100%;margin:16px 0 14px;padding:12px 12px 12px 14px;border-radius:14px;background:var(--ink);color:var(--on-ink);font:inherit;font-size:15px;line-height:1.35;text-align:left;transition:opacity 200ms ease,transform 200ms var(--ease-out)}
+.ptip::after{content:"";position:absolute;left:26px;bottom:-5px;width:12px;height:12px;border-radius:2px;background:var(--ink);transform:rotate(45deg)}
+.ptip-t{flex:1}
+.ptip .ptip-x{flex:none;width:18px;height:18px;opacity:.6;margin-top:1px}
+.ptip.out{opacity:0;transform:translateY(-4px)}
+/* Entreno de práctica */
+.tut-top .link{min-height:44px}
+.tut{padding-bottom:24px}
+.tut-k{margin:0;font-size:15px;color:var(--ink-2)}
+.tut-dots{display:flex;gap:6px;margin-top:10px}
+.tut-dots i{width:22px;height:4px;border-radius:2px;background:var(--line);transition:background 200ms ease}
+.tut-dots i.on{background:var(--ink)}
+.tut-dots i.now{background:var(--ink-3)}
+.tut .ex{margin-top:18px}
+.tut-msg{position:relative;margin:14px 0 12px;padding:11px 14px;border-radius:14px;background:var(--ink);color:var(--on-ink);font-size:15px;font-weight:600;line-height:1.3}
+.tut-msg::after{content:"";position:absolute;right:30px;bottom:-5px;width:12px;height:12px;border-radius:2px;background:var(--ink);transform:rotate(45deg)}
+.tut-msg.l::after{right:auto;left:22px}
+@keyframes tutPulse{0%{box-shadow:0 0 0 0 var(--ink-3)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.tut .tut-on{animation:tutPulse 1.5s var(--ease-out) infinite}
+.tut .hint.tut-on{animation:none;cursor:pointer}
+.tut .hint.tut-on .plate{animation:tutPulse 1.5s var(--ease-out) infinite}
+.tut .set .w[readonly]{pointer-events:none}
+.tut-foot{margin:18px 0 0;font-size:14px;color:var(--ink-2)}
+.tut-end{min-height:calc(100dvh - var(--st) - 120px);display:flex;flex-direction:column;justify-content:center}
+.tut-ok{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--on-ink)}
+.tut-ok svg{width:30px;height:30px}
+.tut-end .stats{margin-top:22px}
+.tut-end .form-acts{margin-top:28px}
+@media (prefers-reduced-motion:reduce){.tut .tut-on:not(.hint),.tut .hint.tut-on .plate{animation:none;box-shadow:0 0 0 3px var(--ink-3)}.who-card:active{transform:none}}
 /* Amigos */
 .tab{position:relative}
 .tab.nt::after{content:"";position:absolute;top:6px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
@@ -1142,7 +1189,7 @@ function detectMuscle(name){
 function migMuscles(){for(const e of Object.values(S.ex))if(!e.muscle||e.muscle==='Otro'||e.muscle==='Hombro'){const m=detectMuscle(e.name);if(m)e.muscle=m}}
 const INCS=[0.5,1,1.25,2,2.5,5];
 const TABS=['hoy','historial','progreso','cuerpo','amigos'];
-const FULL=['mstory','quiz','supquiz','perfil','supedit','workout','day','item','exedit','bodyedit','pick','measure','compare','camera','welcome','rec','photos','records'];
+const FULL=['onbname','onbuser','tut','mstory','quiz','supquiz','perfil','supedit','workout','day','item','exedit','bodyedit','pick','measure','compare','camera','welcome','rec','photos','records'];
 const MEASURES=[['neck','Cuello'],['shoulders','Hombros'],['chest','Pecho'],['arm','Brazo'],['waist','Cintura'],['hip','Cadera'],['thigh','Muslo']];
 const MTIPS={weight:'Por la mañana, en ayunas y después de ir al baño.',neck:'Justo debajo de la nuez.',shoulders:'Por lo más ancho de los hombros, brazos relajados.',chest:'A la altura de los pezones, sin hinchar el pecho.',arm:'Bíceps flexionado, por lo más grueso.',waist:'A la altura del ombligo, en ayunas.',hip:'Por lo más saliente del glúteo.',thigh:'Justo debajo del glúteo, pierna relajada.'};
 const MHOW={
@@ -1433,6 +1480,7 @@ function render(){
   app.classList.toggle('full',!withTabs);
   for(const b of tabsEl.querySelectorAll('[data-tab]'))b.setAttribute('aria-current',b.dataset.tab===root?'page':'false');
   updTabDot();
+  tutCheck();
   mountCharts();
   if(c.v==='cuerpo'){f3Mount();phCount()}
   if(c.v==='photos')fillPhotos();
@@ -1489,7 +1537,7 @@ const backBtn=label=>`<button class="back" data-act="back">${icon('left')}${esc(
 function vHoy(){
   const now=Date.now();
   let h=`<div class="top"><span class="sp"></span><button class="ibtn" data-act="settings" aria-label="Ajustes">${icon('cog')}</button></div>
-  <h1 class="title">Hoy</h1><p class="sub">${esc(cap(F.long.format(now)))}</p>`;
+  <h1 class="title">Hoy</h1><p class="sub">${S.name?`Hola, ${esc(S.name)}. `:''}${esc(cap(F.long.format(now)))}</p>${whoCard()}`;
   if(S.sample)h+=`<div class="banner"><p>Estás viendo datos de ejemplo.</p><button class="link" data-act="clear-sample">Borrar y empezar</button></div>`;
   if(S.draft){
     const d=S.draft,tot=d.entries.reduce((n,e)=>n+e.sets.length,0),dn=d.entries.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0);
@@ -1653,7 +1701,7 @@ function vHist(){
   const isCur=calMonth.y===nd.getFullYear()&&calMonth.m===nd.getMonth();
   let h=`<div class="top"></div><h1 class="title">Historial</h1>${seg}
   <div class="cal-head"><h2 class="h">${esc(cap(F.month.format(first)))}</h2><div class="cal-nav"><button class="ibtn" data-act="cal" data-d="-1" aria-label="Mes anterior">${icon('left')}</button><button class="ibtn" data-act="cal" data-d="1" aria-label="Mes siguiente"${isCur?' disabled':''}>${icon('right')}</button></div></div>
-  <div class="cal">${cells}</div>
+  ${S.sessions.length?tip('historial'):''}<div class="cal">${cells}</div>
   <div class="legend"><span><i class="lg on"></i>Entrenado</span><span><i class="lg rec"></i>Récord</span><span><i class="lg skip"></i>Saltado</span></div>`;
   {const dl=(a,b,pct)=>{if(!PM.n)return '';const d=pct?(b?Math.round((a-b)/b*100):0):a-b;return d>0?`<span class="ms-d up">+${NF.format(d)}${pct?' %':''}</span>`:d<0?`<span class="ms-d">−${NF.format(-d)}${pct?' %':''}</span>`:`<span class="ms-d">=</span>`};
    const tv=MS.vol>=1000?`${NF1.format(Math.round(MS.vol/100)/10)}<small>t</small>`:`${NF.format(Math.round(MS.vol))}<small>kg</small>`;
@@ -1678,7 +1726,7 @@ function vStory(c){
   const nD=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7;
   let cal='';for(let i=0;i<off;i++)cal+='<i class="no"></i>';for(let k=1;k<=nD;k++)cal+=`<i class="${days.has(new Date(y,m,k).getTime())?'on':''}"></i>`;
   const P=[];
-  P.push(`<p class="st-k">Tu mes</p><h2 class="st-big">${esc(mn)}</h2><div class="st-cal">${cal}</div><p class="st-n"><b>${ms.n}</b> ${ms.n===1?'entreno':'entrenos'}</p>`);
+  P.push(`<p class="st-k">${S.name?`${esc(S.name)}, tu mes`:'Tu mes'}</p><h2 class="st-big">${esc(mn)}</h2><div class="st-cal">${cal}</div><p class="st-n"><b>${ms.n}</b> ${ms.n===1?'entreno':'entrenos'}</p>`);
   const dv=pv.vol?Math.round((ms.vol-pv.vol)/pv.vol*100):null;
   P.push(`<p class="st-k">Levantaste</p><h2 class="st-big">${ms.vol>=1000?`${NF1.format(Math.round(ms.vol/100)/10)}<small>t</small>`:`${NF.format(Math.round(ms.vol))}<small>kg</small>`}</h2>${dv!=null?`<p class="st-n">${dv>=0?'+':'−'}${NF.format(Math.abs(dv))} % que en ${esc(F.monthOnly.format(pv.a))}</p>`:''}`);
   if(ms.recs.length){const seen=new Set(),top=[];for(const r of ms.recs.slice().reverse())if(!seen.has(r.ex)){seen.add(r.ex);top.push(r)}
@@ -1909,7 +1957,7 @@ function vProg(){
   {const mst=muscleStrength(B[0][0]),sel=c.pm||0,any=mst.T.some(v=>v>0);
   if(mst.acc.size){
     const sp=sel&&mst.P[sel]!=null?mst.P[sel]:null,exs=sel&&mst.acc.get(sel)?mst.acc.get(sel).ex.slice().sort((x,y)=>y.pct-x.pct).slice(0,3):[];
-    h+=`<section class="sec">${secHead('Fuerza por músculo','pmus')}<div class="rec-big pm"><div>${recFig('f',mst.T,sel,'pmus')}<span>Delante</span></div><div>${recFig('b',mst.T,sel,'pmus')}<span>Detrás</span></div></div>
+    h+=`<section class="sec">${secHead('Fuerza por músculo','pmus')}${tip('progreso')}<div class="rec-big pm"><div>${recFig('f',mst.T,sel,'pmus')}<span>Delante</span></div><div>${recFig('b',mst.T,sel,'pmus')}<span>Detrás</span></div></div>
     <p class="rec-sel" aria-live="polite">${sel?(sp!=null?`<b>${REC_NAME[sel]}</b> ${pctTxt(sp)}`:`<b>${REC_NAME[sel]}</b>: sin datos en este periodo`):any?'Toca un músculo para ver sus ejercicios.':'Aún no hay subidas en este periodo.'}</p>
     ${exs.length?`<ul class="list">${exs.map(x=>`<li><button class="row" data-act="open-ex" data-id="${esc(x.id)}"><span class="main"><span class="t">${esc(exName(x.id))}</span></span><span class="num">${pctTxt(x.pct)}</span>${icon('right','i chev')}</button></li>`).join('')}</ul>`:''}
     <div class="heat-k" aria-hidden="true"><span class="hk0"><b></b>Igual</span><i></i><span>Más fuerza</span></div></section>`}}
@@ -2135,7 +2183,7 @@ function vFat(){
   return h;
 }
 function vBody(){
-  let h=`<div class="top"></div><h1 class="title">Cuerpo</h1>`;
+  let h=`<div class="top"></div><h1 class="title">Cuerpo</h1>${tip('cuerpo')}`;
   const E=S.body.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
   const W=E.filter(e=>e.weight!=null),hgt=`<button class="hstat" data-act="measure" data-k="height"><span class="muted">Altura</span><span class="hv">${S.height?`${S.height}<i>cm</i>`:'Añadir'}</span></button>`;
   if(W.length){
@@ -2903,7 +2951,7 @@ function vWelcome(){
   <div class="qz-fig lit onb-fig" aria-hidden="true">${recFig('f',T,0,0,1)}${recFig('b',T,0,0,1)}</div>
   <h1 class="onb-t">Tu rutina, hecha para ti.</h1>
   <p class="onb-p">Contesta 9 preguntas rápidas y te preparo una rutina según tu objetivo, tu nivel y tu tiempo. Luego apuntas cada serie y ves cómo progresas.</p>
-  <div class="onb-acts"><button class="btn primary" data-act="onb-quiz">Hacer mi rutina</button><button class="btn text" data-act="onb-own">Ya tengo rutina: la apunto yo</button><button class="btn text" data-act="onb-sample">Ver la app con datos de ejemplo</button><p class="small muted">Tus datos se quedan en este móvil.</p></div></div>`;
+  <div class="onb-acts"><button class="btn primary" data-act="onb-start" data-n="quiz">Hacer mi rutina</button><button class="btn text" data-act="onb-start" data-n="own">Ya tengo rutina: la apunto yo</button><button class="btn text" data-act="onb-sample">Ver la app con datos de ejemplo</button><p class="small muted">Tus datos se quedan en este móvil.</p></div></div>`;
 }
 function vSettings(){
   const nEx=Object.keys(S.ex).length,nItems=S.days.reduce((n,d)=>n+d.items.length,0);
@@ -2915,16 +2963,17 @@ function vSettings(){
   </ul>
   <section class="sec"><h2 class="h">Perfil</h2>
     <div class="seg sx" role="group" aria-label="Sexo"><button data-act="sex" data-s="h" aria-pressed="${S.sex!=='m'}">Hombre</button><button data-act="sex" data-s="m" aria-pressed="${S.sex==='m'}">Mujer</button></div>
-    <ul class="list"><li><button class="row" data-act="measure" data-k="height"><span class="main"><span class="t">Altura</span></span><span class="num">${S.height?S.height+' cm':'Añadir'}</span>${icon('right','i chev')}</button></li><li><button class="row" data-act="age"><span class="main"><span class="t">Edad</span></span><span class="num">${compAge()!=null?compAge()+' años':'Añadir'}</span>${icon('right','i chev')}</button></li></ul></section>
+    <ul class="list"><li><button class="row" data-act="who" data-edit="1"><span class="main"><span class="t">Nombre</span></span><span class="num">${S.name?esc(S.name):'Añadir'}</span>${icon('right','i chev')}</button></li><li><button class="row" data-act="measure" data-k="height"><span class="main"><span class="t">Altura</span></span><span class="num">${S.height?S.height+' cm':'Añadir'}</span>${icon('right','i chev')}</button></li><li><button class="row" data-act="age"><span class="main"><span class="t">Edad</span></span><span class="num">${compAge()!=null?compAge()+' años':'Añadir'}</span>${icon('right','i chev')}</button></li></ul></section>
   <section class="sec"><h2 class="h">Objetivo semanal</h2><p class="help">Cuántos días quieres entrenar cada semana. Se usa en Hoy y en tu racha del historial.</p>
     <div class="stepper"><button class="ibtn sq" data-act="goal" data-d="-1" aria-label="Un día menos"${S.goal<=1?' disabled':''}>${icon('minus')}</button><output aria-live="polite"><b>${S.goal}</b>${S.goal===1?'día':'días'}</output><button class="ibtn sq" data-act="goal" data-d="1" aria-label="Un día más"${S.goal>=7?' disabled':''}>${icon('plus')}</button></div></section>
+  <section class="sec"><h2 class="h">Ayuda</h2><ul class="list"><li><button class="row" data-act="tut-open"><span class="main"><span class="t">Ver el entreno de práctica</span></span>${icon('right','i chev')}</button></li></ul></section>
   <section class="sec"><h2 class="h">Copia de seguridad</h2><p class="help">Tus datos solo están en este móvil: si borras la app o cambias de móvil, se pierden. Exporta una copia de vez en cuando y guárdala en Archivos o en iCloud Drive.</p>
     <p class="small muted gap">${S.backup?`Última copia: ${ago(S.backup)}.`:'Aún no has hecho ninguna copia.'}</p>
     <div class="btn-row gap"><button class="btn primary" data-act="export">Exportar copia</button><label class="btn soft" for="import-file">Importar copia</label></div>
     <input type="file" id="import-file" class="vh" tabindex="-1"></section>
   ${S.sample?`<section class="sec"><h2 class="h">Datos de ejemplo</h2><p class="help">Ahora ves una rutina y unos entrenos inventados para probar la app.</p><div class="form-acts"><button class="btn soft danger" data-act="clear-sample">Borrar datos de ejemplo</button></div></section>`:''}
   <div class="form-acts sec"><button class="btn soft danger" data-act="wipe">Borrar todos los datos</button></div>
-  <p class="small foot">MCH 4.4. Funciona sin conexión. Solo envía datos si usas Amigos: tus entrenos, tus días y tu racha van a un servidor de Supabase en la Unión Europea. Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D basada en MakeHuman (dominio público). Comparación con gente que entrena: tablas de Clark, Latella y van den Hoek (2026), BMC Sports Science, Medicine and Rehabilitation, con licencia CC BY-NC-ND 4.0.</p>`;
+  <p class="small foot">MCH 4.5. Funciona sin conexión. Solo envía datos si usas Amigos: tus entrenos, tus días y tu racha van a un servidor de Supabase en la Unión Europea. Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D basada en MakeHuman (dominio público). Comparación con gente que entrena: tablas de Clark, Latella y van den Hoek (2026), BMC Sports Science, Medicine and Rehabilitation, con licencia CC BY-NC-ND 4.0.</p>`;
 }
 
 function vRoutine(){
@@ -3867,7 +3916,10 @@ function socSync(o){
   if(!socOn()||S.sample)return Promise.resolve();
   if(socP){socAgain=true;return socP}
   const A=S.social,C=socC();
-  let snap=null,h='';try{snap=socSnap();h=hashStr(JSON.stringify(snap))}catch(e){snap=null}
+  /* no se sube ningún entreno hasta que tengas un amigo o una solicitud (y solo lo ven tus amigos);
+     si te quedas sin amigos ni solicitudes, se borra lo que había */
+  const share=C.f.length||C.out.length||C.inc.length;
+  let snap=null,h='';try{snap=share?socSnap():{v:1};h=hashStr(JSON.stringify(snap))}catch(e){snap=null}
   const send=!!snap&&h!==A.h;
   if(o.lazy&&!send)return Promise.resolve();
   if(!send&&!o.force&&C.at&&Date.now()-C.at<(o.maxAge||60e3))return Promise.resolve();
@@ -3878,6 +3930,7 @@ function socSync(o){
       if(S.social!==A)return;
       if(send){A.h=h;save()}
       socApply(r,since);socNet=true;
+      if(!!(SOC.f.length||SOC.out.length||SOC.inc.length)!==!!share)setTimeout(()=>socSync({lazy:true}),0);
     }catch(e){if(e.code==='red')socNet=false;else if(e.code==='nokey'&&S.social===A)socGone()}
     finally{
       socP=null;
@@ -3924,7 +3977,7 @@ let socDraftName='',socJoining=false;
 function socJoinView(){
   return `<div class="top"></div><h1 class="title">Amigos</h1>${socIll()}
   <h2 class="soc-h">Pícate con tus amigos</h2><p class="lead">Mira qué días van, sus entrenos y quién levanta más.</p>
-  <form data-form="socjoin" class="soc-join" novalidate><label class="field at"><span>Tu nombre de usuario</span><span class="at-w"><b aria-hidden="true">@</b><input id="soc-u" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" enterkeyhint="go" placeholder="tunombre" value="${esc(socDraftName)}"></span></label>
+  <form data-form="socjoin" class="soc-join" novalidate><label class="field at"><span>Tu nombre de usuario</span><span class="at-w"><b aria-hidden="true">@</b><input id="soc-u" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" enterkeyhint="go" placeholder="tunombre" value="${esc(socDraftName||(S.social&&S.social.want)||socClean(S.name||''))}"></span></label>
   <p class="soc-err" id="soc-err" role="alert" hidden></p><button class="btn primary" type="submit" id="soc-go">Empezar</button></form>
   <p class="soc-note">${icon('shield')}<span>Tus amigos verán tus entrenos, tus días y tu racha. Tu peso, tus medidas, tus fotos y tus suplementos, no.</span></p>`;
 }
@@ -3941,7 +3994,7 @@ function vAmigos(){
     h+=`<section class="${cls()} soc-none">${socIll()}<h2 class="h">Añade a tus amigos</h2><p class="lead">Busca su nombre de usuario o mándales el tuyo.</p><div class="form-acts tight"><button class="btn primary" data-act="soc-find">Buscar amigos</button><button class="btn soft" data-act="soc-share">${icon('share')}Compartir mi usuario</button></div></section>`;
   }else{
     const {rows,ws}=socRank();
-    h+=`<section class="${cls()}"><div class="sec-head"><h2 class="h">Esta semana</h2><span class="aux">Se reinicia el lunes</span></div><ol class="rk" aria-label="Días entrenados esta semana">${rows.map(r=>socRow(r,ws)).join('')}</ol></section>`;
+    h+=`<section class="${cls()}"><div class="sec-head"><h2 class="h">Esta semana</h2><span class="aux">Se reinicia el lunes</span></div>${tip('amigos')}<ol class="rk" aria-label="Días entrenados esta semana">${rows.map(r=>socRow(r,ws)).join('')}</ol></section>`;
   }
   if(C.out.length)h+=`<section class="sec"><h2 class="h">Pendientes</h2><ul class="list">${C.out.map(u=>`<li class="soc-r">${socAv(u)}<span class="grow"><b>${esc(socName(u))}</b><span class="soc-s">Esperando a que acepte</span></span><button class="btn sm soft" data-act="soc-cancel" data-u="${esc(u)}">Cancelar</button></li>`).join('')}</ul></section>`;
   h+=`<section class="sec"><h2 class="h">Tu cuenta</h2><ul class="list">
@@ -4038,7 +4091,88 @@ async function socShare(){
   try{if(navigator.share){await navigator.share({title:'MCH',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(`${text}: ${url}`);toast('Copiado')}catch(e){toast(`Tu usuario es ${u}`)}
 }
-const VIEWS={amigos:vAmigos,friend:vFriend,fsess:vFSess,mstory:vStory,quiz:vQuiz,perfil:vPerfil,supquiz:vSupQuiz,sups:vSups,supedit:vSupEdit,rec:vRec,photos:vPhotos,records:vRecords,welcome:vWelcome,camera:vCamera,measure:vMeasure,compare:vCompare,hoy:vHoy,historial:vHist,progreso:vProg,cuerpo:vBody,workout:vWorkout,session:vSession,exercise:vExercise,settings:vSettings,routine:vRoutine,day:vDay,item:vItem,exercises:vExercises,exedit:vExEdit,pick:vPick,bodyedit:vBodyEdit};
+/* ───────── Entrada: tu nombre y tu usuario ─────────
+   El nombre se queda en el móvil y sirve para que la app te hable por tu nombre.
+   El usuario es para Amigos: se reserva al momento, pero no se sube ningún entreno hasta que tengas algún amigo. */
+let uChkT=0,uChkN=0;
+function uCheckSoon(v){clearTimeout(uChkT);const el=$('#u-st');if(!el)return;if(!v){el.className='u-st';el.innerHTML='';return}
+  if(!SOC_RE.test(v)){el.className='u-st';el.textContent='De 3 a 20 letras o números, sin espacios.';return}
+  el.className='u-st';el.textContent='Comprobando…';uChkT=setTimeout(()=>uCheck(v),350)}
+async function uCheck(v){const n=++uChkN;let ok=null;try{ok=await sbCall('mch_free',{p_username:v})}catch(e){ok=e.code==='red'?'red':null}
+  const el=$('#u-st');if(!el||n!==uChkN)return;
+  if(ok===true){el.className='u-st ok';el.innerHTML=`${icon('check')}Libre`}
+  else if(ok===false){el.className='u-st';el.textContent='Ya lo tiene alguien. Prueba otro.'}
+  else if(ok==='red'){el.className='u-st';el.textContent='Sin conexión: lo guardamos y lo comprobamos luego.'}
+  else{el.className='u-st';el.textContent=''}}
+function vOnbName(c){
+  return `<div class="top">${backBtn()}</div><form class="onb2" data-form="onbname" novalidate>
+  <h1 class="onb-t">¿Cómo te llamas?</h1><p class="onb-p">Para hablarte por tu nombre.</p>
+  <label class="field"><span class="vh">Tu nombre</span><input id="onb-n" autocomplete="given-name" autocapitalize="words" maxlength="30" enterkeyhint="next" placeholder="Tu nombre" value="${esc(c.name||S.name||'')}"></label>
+  <div class="onb-acts"><button class="btn primary" type="submit">Seguir</button></div></form>`;
+}
+function vOnbUser(c){
+  const sug=c.u!=null?c.u:socClean(S.name||'');
+  return `<div class="top">${backBtn()}</div><form class="onb2" data-form="onbuser" novalidate>
+  <h1 class="onb-t">Elige tu usuario</h1><p class="onb-p">Para que tus amigos te encuentren. Tus entrenos solo los verán ellos.</p>
+  <label class="field at"><span class="vh">Tu usuario</span><span class="at-w"><b aria-hidden="true">@</b><input id="onb-u" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" enterkeyhint="go" placeholder="tunombre" value="${esc(sug)}"></span></label>
+  <p class="u-st" id="u-st" role="status"></p><p class="soc-err" id="onb-err" role="alert" hidden></p>
+  <div class="onb-acts"><button class="btn primary" type="submit" id="onb-go">Seguir</button><button class="btn text" type="button" data-act="onb-later">Ahora no</button></div></form>`;
+}
+function onbNext(){const n=(nav.find(x=>x.next)||{}).next;if(n==='own')ACT['onb-own']();else ACT['onb-quiz']()}
+/* registra el usuario guardado sin conexión en cuanto haya internet */
+async function socRegPending(){const A=S.social;if(!A||A.u||!A.want||!A.k||S.sample)return;
+  try{const r=await sbCall('mch_register',{p_key:A.k,p_username:A.want});if(S.social!==A)return;A.u=r&&typeof r.username==='string'?r.username:A.want;delete A.want;save();updTabDot();socSync({force:true})}
+  catch(e){if(e.code==='taken'||e.code==='badname'){socDraftName=A.want;delete A.want;save()}}}
+/* Hoy, para quien ya usaba la app: una tarjeta para poner tu nombre (y tu usuario) */
+function whoCard(){
+  if(S.name||S.sample||S.whoNo||!(S.days.length||S.sessions.length))return '';
+  return `<button class="who-card" data-act="who"><span class="av" aria-hidden="true">?</span><span class="grow"><b>¿Cómo te llamas?</b><span>${socOn()?'Para hablarte por tu nombre.':'Y elige tu usuario para Amigos.'}</span></span>${icon('right','i chev')}</button>`;
+}
+function whoSheet(edit){
+  const askU=!socOn()&&!edit;
+  sheetActs=[];openSheet(`<form data-form="who" novalidate><h2 class="sh-t">¿Cómo te llamas?</h2><p class="sh-p">Para hablarte por tu nombre.</p>
+  <label class="field"><span class="vh">Tu nombre</span><input id="who-n" autocomplete="given-name" autocapitalize="words" maxlength="30" placeholder="Tu nombre" value="${esc(S.name||'')}"></label>
+  ${askU?`<label class="field at"><span>Tu usuario para Amigos</span><span class="at-w"><b aria-hidden="true">@</b><input id="who-u" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" placeholder="tunombre"></span></label><p class="u-st" id="u-st" role="status"></p>`:''}
+  <p class="soc-err" id="who-err" role="alert" hidden></p>
+  <div class="sh-acts"><button class="btn primary" type="submit" id="who-go">Guardar</button>${edit?'<button class="btn text" type="button" data-act="sheet-close">Cancelar</button>':'<button class="btn text" type="button" data-act="who-no">Ahora no</button>'}</div></form>`);
+  setTimeout(()=>{const el=$('#who-n');if(el)el.focus()},300);
+}
+
+/* ───────── Consejos: uno por pestaña, la primera vez ───────── */
+const TIPS={historial:'Toca un día para ver qué hiciste.',progreso:'Toca un músculo para ver cuánto ha subido y con qué ejercicios.',cuerpo:'Toca tu peso para apuntarlo. La figura cambia con tus medidas.',amigos:'Toca a un amigo para ver sus entrenos y quién levanta más.'};
+function tip(k){return S.tips&&S.tips[k]?'':`<button class="ptip" data-act="tip-ok" data-k="${k}"><span class="ptip-t">${esc(TIPS[k])}</span>${icon('close','i ptip-x')}</button>`}
+
+/* ───────── Entreno de práctica: se aprende haciendo, no se guarda nada ───────── */
+let TUT=null;
+const tutNew=()=>({step:0,pick:false,end:false,sets:[0,1,2].map(()=>({w:62.5,r:8,done:false}))});
+const TUT_MSG=['Hoy toca subir de peso. Toca el aviso.','Acabas la serie: toca el círculo.','¿Te han salido menos? Toca las repeticiones.','La última: toca el círculo.'];
+function tutRow(st,j){
+  const T=TUT,act=T.step===j+1,chkOn=act&&j!==1,repOn=act&&j===1;
+  const msg=act?`<p class="tut-msg${repOn?'':''}" role="status">${esc(repOn&&T.pick?'Elige cuántas has hecho.':TUT_MSG[T.step])}</p>`:'';
+  const pick=T.pick&&j===1?`<div class="rp" role="group" aria-label="Repeticiones de la serie 2">${[4,5,6,7,8,9,10].map(n=>`<button type="button" data-act="tut-pick" data-n="${n}" aria-pressed="${n===8}">${n}</button>`).join('')}</div>`:'';
+  return `${msg}<div class="set${st.done?' done':''}${st.pop?' pop':''}">
+  <span class="n">${j+1}</span><input class="w" readonly tabindex="-1" aria-label="Peso de la serie ${j+1}, en kilos" value="${st.done?kg(st.w):''}" placeholder="${kg(st.w)}"><span class="x" aria-hidden="true">×</span>
+  <button type="button" class="r${st.done?'':' ph'}${repOn&&!T.pick?' tut-on':''}" ${repOn?'data-act="tut-reps"':'tabindex="-1"'} aria-label="Repeticiones de la serie ${j+1}: ${st.r}">${st.r}</button>
+  <button class="chk${chkOn?' tut-on':''}" ${chkOn?`data-act="tut-chk" data-j="${j}"`:'tabindex="-1"'} aria-pressed="${st.done}" aria-label="Serie ${j+1} hecha"><span>${icon('check')}</span></button>${pick}</div>`;
+}
+function vTut(){
+  if(!TUT)TUT=tutNew();
+  const T=TUT;
+  if(T.end){const reps=T.sets.reduce((a,x)=>a+x.r,0);
+    return `<div class="top"></div><div class="tut tut-end"><div class="tut-ok" aria-hidden="true">${icon('check')}</div><h1 class="onb-t">Así de fácil.</h1><p class="onb-p">Cuando termines un entreno de verdad, verás lo que has mejorado.</p>
+    <div class="stats">${stat('3','Series')}${stat(`${kg(62.5*reps)} kg`,'Levantado')}${stat(String(reps),'Repeticiones')}</div>
+    <div class="form-acts"><button class="btn primary" data-act="tut-done">Empezar</button></div></div>`}
+  const hintOn=T.step===0;
+  return `<div class="top tut-top"><span class="sp"></span><button class="link" data-act="tut-done">Saltar</button></div><div class="tut">
+  <p class="tut-k">Entreno de práctica. No se guarda nada.</p><div class="tut-dots" aria-hidden="true">${[0,1,2,3].map(i=>`<i class="${i<T.step?'on':i===T.step?'now':''}"></i>`).join('')}</div>
+  <section class="ex"><div class="ex-top"><h2 class="ex-name">Press banca</h2></div><p class="ex-meta">3 series · 6 a 8 repeticiones</p>
+  ${hintOn?`<p class="tut-msg l" role="status">${esc(TUT_MSG[0])}</p>`:''}<p class="hint up${hintOn?' tut-on':''}"${hintOn?' data-act="tut-hint" role="button" tabindex="0"':''}><span class="plate">${icon('arrowUp')}</span><span><b>Sube a 62,5 kg</b></span></p>
+  <div class="sets"><div class="set-h" aria-hidden="true"><span></span><span>kg</span><span></span><span>reps</span><span></span></div>${T.sets.map((st,j)=>tutRow(st,j)).join('')}</div></section></div>`;
+}
+function tutClose(){S.tut=1;save();TUT=null;if(nav.length>1)back();else{nav=[{v:'hoy'}];render();scrollTo(0,0)}}
+/* la primera vez que llegas a Hoy con tu rutina hecha y sin entrenos, sale el entreno de práctica */
+function tutCheck(){if(S.tut||S.sample||!S.days.length||S.sessions.length||cur().v!=='hoy'||nav.length!==1||sheetOpen)return;S.tut=1;save();setTimeout(()=>{if(cur().v==='hoy'&&!sheetOpen){TUT=tutNew();go({v:'tut'})}},450)}
+const VIEWS={onbname:vOnbName,onbuser:vOnbUser,tut:vTut,amigos:vAmigos,friend:vFriend,fsess:vFSess,mstory:vStory,quiz:vQuiz,perfil:vPerfil,supquiz:vSupQuiz,sups:vSups,supedit:vSupEdit,rec:vRec,photos:vPhotos,records:vRecords,welcome:vWelcome,camera:vCamera,measure:vMeasure,compare:vCompare,hoy:vHoy,historial:vHist,progreso:vProg,cuerpo:vBody,workout:vWorkout,session:vSession,exercise:vExercise,settings:vSettings,routine:vRoutine,day:vDay,item:vItem,exercises:vExercises,exedit:vExEdit,pick:vPick,bodyedit:vBodyEdit};
 
 /* ───────── Gráficas (SVG a tamaño real) ───────── */
 const charts=new Map();
@@ -4233,7 +4367,7 @@ function finishSheet(s,recs,ctx){
   const nSets=s.entries.reduce((n,en)=>n+en.sets.length,0),mins=s.late?0:Math.round((s.end-s.start)/6e4),t=vol(s);
   const foot=[`${s.entries.length} ${s.entries.length===1?'ejercicio':'ejercicios'}`,`${nSets} series`,t>=1000?`${(t/1000).toLocaleString('es-ES',{maximumFractionDigits:1})} t`:`${kg(Math.round(t))} kg`].join(' · ');
   sheetActs=[];haptic();
-  openSheet(`<h2 class="sh-t">Entreno terminado</h2><p class="sh-p">${esc(sessionTitle(s))}${mins>=5?` · ${mins} min`:''}</p>
+  openSheet(`<h2 class="sh-t">${S.name?`Buen entreno, ${esc(S.name)}`:'Entreno terminado'}</h2><p class="sh-p">${esc(sessionTitle(s))}${mins>=5?` · ${mins} min`:''}</p>
   <ul class="fin">${list.map((x,k)=>`<li style="--d:${k}"><span class="fin-ic${x.ic==='cal'?' soft':''}">${icon(x.ic)}</span><span class="fin-t"><b>${esc(x.v)}</b><span>${esc(x.l)}</span></span></li>`).join('')}</ul>
   <p class="fin-foot">${esc(foot)}</p>
   <div class="sh-acts"><button class="btn primary" data-act="sheet-close">Hecho</button></div>`);
@@ -4284,6 +4418,19 @@ const ACT={
     if(d.tab==='progreso'&&cur().v!=='progreso'){S.progPrev=S.progSeen||0;S.progSeen=Date.now();saveSoon()}
     if(d.tab===cur().v&&nav.length===1){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}go({v:d.tab})},
   back:()=>back(),
+  'onb-start':d=>go({v:'onbname',next:d.n}),
+  'onb-later':()=>onbNext(),
+  'who':d=>whoSheet(!!d.edit),
+  'who-no':()=>{S.whoNo=1;save();closeSheet();renderKeep()},
+  'tip-ok':(d,b)=>{S.tips=Object.assign({},S.tips,{[d.k]:1});save();b.classList.add('out');setTimeout(()=>{if(b.isConnected)b.remove()},220)},
+  'tut-open':()=>{TUT=tutNew();go({v:'tut'})},
+  'tut-done':()=>tutClose(),
+  'tut-hint':()=>{if(!TUT||TUT.step!==0)return;haptic();TUT.step=1;renderKeep()},
+  'tut-chk':d=>{const j=+d.j;if(!TUT||TUT.step!==j+1||j===1)return;const st=TUT.sets[j];st.done=true;st.pop=true;haptic();TUT.step++;renderKeep();setTimeout(()=>{st.pop=false},500);
+    if(TUT.step>3)setTimeout(()=>{if(TUT){TUT.end=true;renderKeep();scrollTo(0,0)}},700)},
+  'tut-reps':()=>{if(!TUT||TUT.step!==2)return;TUT.pick=true;renderKeep()},
+  'tut-pick':d=>{if(!TUT||TUT.step!==2)return;const st=TUT.sets[1];st.r=+d.n;st.done=true;st.pop=true;TUT.pick=false;haptic();TUT.step=3;renderKeep();setTimeout(()=>{st.pop=false},500)},
+
   'soc-open':d=>go({v:'friend',u:d.u}),
   'soc-sess':d=>go({v:'fsess',u:d.u,t:+d.t}),
   'soc-retry':()=>{socNet=null;renderKeep();socSync({force:true})},
@@ -4296,13 +4443,13 @@ const ACT={
     try{await sbCall('mch_add',{p_key:S.social.k,p_username:d.u});const C=socC();C.inc=C.inc.filter(u=>u!==d.u);if(!C.f.some(f=>f.u===d.u))C.f.push({u:d.u,at:null,d:null});C.now=null;socStore();haptic();toast(`Ahora ${socName(d.u)} y tú sois amigos`);renderKeep();socSync({force:true})}
     catch(e){b.disabled=false;toast(socMsg(e))}},
   'soc-deny':async(d,b)=>{b.disabled=true;
-    try{await sbCall('mch_drop',{p_key:S.social.k,p_username:d.u});const C=socC();C.inc=C.inc.filter(u=>u!==d.u);socStore();renderKeep()}
+    try{await sbCall('mch_drop',{p_key:S.social.k,p_username:d.u});const C=socC();C.inc=C.inc.filter(u=>u!==d.u);socStore();renderKeep();socSync({lazy:true})}
     catch(e){b.disabled=false;toast(socMsg(e))}},
   'soc-cancel':async(d,b)=>{b.disabled=true;
-    try{await sbCall('mch_drop',{p_key:S.social.k,p_username:d.u});const C=socC();C.out=C.out.filter(u=>u!==d.u);socStore();renderKeep()}
+    try{await sbCall('mch_drop',{p_key:S.social.k,p_username:d.u});const C=socC();C.out=C.out.filter(u=>u!==d.u);socStore();renderKeep();socSync({lazy:true})}
     catch(e){b.disabled=false;toast(socMsg(e))}},
   'soc-drop':d=>confirmDel(`¿Dejar de ser amigo de ${socName(d.u)}?`,'Dejaréis de ver vuestros entrenos. Podéis volver a agregaros cuando queráis.','Dejar de ser amigos',async()=>{
-    try{await sbCall('mch_drop',{p_key:S.social.k,p_username:d.u});const C=socC();C.f=C.f.filter(f=>f.u!==d.u);socStore();nav=[{v:'amigos'}];render();scrollTo(0,0)}
+    try{await sbCall('mch_drop',{p_key:S.social.k,p_username:d.u});const C=socC();C.f=C.f.filter(f=>f.u!==d.u);socStore();nav=[{v:'amigos'}];render();scrollTo(0,0);socSync({lazy:true})}
     catch(e){toast(socMsg(e))}}),
   'soc-rename':()=>{if(!socOn())return;sheetActs=[];openSheet(`<form data-form="socname" novalidate><h2 class="sh-t">Nombre de usuario</h2><p class="sh-p">Tus amigos te verán con el nombre nuevo.</p><label class="field at"><span class="vh">Nombre de usuario</span><span class="at-w"><b aria-hidden="true">@</b><input id="soc-n" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" value="${esc(S.social.u)}"></span></label><p class="soc-err" id="soc-nerr" role="alert" hidden></p><div class="sh-acts"><button class="btn primary" type="submit">Guardar</button><button class="btn text" type="button" data-act="sheet-close">Cancelar</button></div></form>`);setTimeout(()=>{const el=$('#soc-n');if(el)el.focus()},300)},
   'soc-bye':()=>confirmDel('¿Salir de Amigos?','Se borran tu cuenta y lo que habías compartido. Tus entrenos siguen en este móvil.','Salir de Amigos',async()=>{
@@ -4382,7 +4529,7 @@ const ACT={
   'onb-sample':()=>{loadSample();nav=[{v:'hoy'}];render();scrollTo(0,0);toast('Datos de ejemplo cargados')},
   sex:(d,el)=>{S.sex=d.s;save();if(['welcome','quiz','perfil'].includes(cur().v)){for(const b of el.parentNode.children)b.setAttribute('aria-pressed',String(b===el));const h=document.getElementById('o-h');if(h)h.placeholder=d.s==='m'?'165':'178'}else renderKeep()},
   'tip-w':(d,el)=>{S.tipW=true;save();const c=el.closest('.tip-card');if(c)c.remove()},
-  'clear-sample':()=>confirmDel('¿Borrar los datos de ejemplo?','La app quedará vacía para que crees tu rutina.','Borrar y empezar',()=>{const keep=S.social,bye=S.socBye;S=fresh();if(keep)S.social=keep;if(bye)S.socBye=bye;save();nav=[{v:'hoy'}];render();scrollTo(0,0)}),
+  'clear-sample':()=>confirmDel('¿Borrar los datos de ejemplo?','La app quedará vacía para que crees tu rutina.','Borrar y empezar',()=>{const keep=S.social,bye=S.socBye,nm=S.name;S=fresh();if(keep)S.social=keep;if(nm)S.name=nm;if(bye)S.socBye=bye;save();nav=[{v:'hoy'}];render();scrollTo(0,0)}),
   wipe:()=>confirmDel('¿Borrar todos los datos?',`Se borran tu rutina, tus entrenos y tus registros de este móvil${socOn()?', y tu cuenta de Amigos':''}. Si quieres conservarlos, exporta antes una copia.`,'Borrar todo',()=>{const bye=S.social&&S.social.k||S.socBye;S=fresh();if(bye)S.socBye=bye;socReset();save();socByeRetry();nav=[{v:'hoy'}];render();scrollTo(0,0);toast('Datos borrados')}),
   export:()=>exportBackup(),
   goal:d=>{S.goal=Math.max(1,Math.min(7,S.goal+(+d.d)));save();renderKeep()},
@@ -4602,6 +4749,38 @@ function readSessionEdits(c,validate){
 
 /* ───────── Formularios ───────── */
 const FORMS={
+  onbname(){
+    const el=$('#onb-n');if(!el)return;const v=el.value.trim().replace(/\s+/g,' ').slice(0,30);
+    if(!v){el.focus();return toast('Escribe tu nombre.')}
+    S.name=cap(v);save();
+    if(socOn())return onbNext();
+    const nx=cur().next;go({v:'onbuser',next:nx});setTimeout(()=>{const u=$('#onb-u');if(u)uCheckSoon(u.value)},50);
+  },
+  async onbuser(){
+    const inp=$('#onb-u'),err=$('#onb-err'),btn=$('#onb-go');if(!inp)return;
+    const u=socClean(inp.value),show=m=>{if(err){err.textContent=m;err.hidden=!m}};
+    if(!u)return onbNext();
+    if(!SOC_RE.test(u))return show(SOC_ERR.badname);
+    if(!S.social||!S.social.k)S.social={k:socKeyNew(),u:null,h:''};
+    btn.disabled=true;btn.textContent='Guardando…';show('');
+    try{const r=await sbCall('mch_register',{p_key:S.social.k,p_username:u});S.social.u=r&&typeof r.username==='string'?r.username:u;delete S.social.want;socReset();save();onbNext()}
+    catch(e){if(e.code==='red'){S.social.want=u;save();toast('Sin conexión. Guardaremos tu usuario cuando tengas internet.');onbNext()}
+      else{btn.disabled=false;btn.textContent='Seguir';show(socMsg(e))}}
+  },
+  async who(){
+    const n=$('#who-n'),uEl=$('#who-u'),err=$('#who-err'),btn=$('#who-go');if(!n)return;
+    const show=m=>{if(err){err.textContent=m;err.hidden=!m}};
+    const v=n.value.trim().replace(/\s+/g,' ').slice(0,30);if(!v){n.focus();return show('Escribe tu nombre.')}
+    const u=uEl?socClean(uEl.value):'';
+    if(u&&!SOC_RE.test(u))return show(SOC_ERR.badname);
+    if(u){
+      if(!S.social||!S.social.k)S.social={k:socKeyNew(),u:null,h:''};
+      btn.disabled=true;btn.textContent='Guardando…';show('');
+      try{const r=await sbCall('mch_register',{p_key:S.social.k,p_username:u});S.social.u=r&&typeof r.username==='string'?r.username:u;delete S.social.want;socReset()}
+      catch(e){if(e.code==='red'){S.social.want=u;toast('Sin conexión. Guardaremos tu usuario cuando tengas internet.')}else{btn.disabled=false;btn.textContent='Guardar';return show(socMsg(e))}}
+    }
+    S.name=cap(v);save();closeSheet();renderKeep();toast(`Hola, ${S.name}`);if(socOn())socSync({force:true});
+  },
   async socjoin(){
     if(socJoining)return;
     const inp=$('#soc-u'),err=$('#soc-err'),btn=$('#soc-go');if(!inp)return;
@@ -4752,6 +4931,8 @@ document.addEventListener('input',e=>{
     const sel=$('#'+p+'-muscle');if(sel&&sel.dataset.auto==='1'){const e2=p==='f'?findEx(t.value):null,m=e2?e2.muscle:detectMuscle(t.value);sel.value=m&&[...sel.options].some(o=>o.value===m)?m:''}
     musUI(p)
   }else if(t.id==='pick-q'){cur().q=t.value;const ul=$('#pick-list');if(ul)ul.innerHTML=pickRows(t.value)}
+  else if(t.id==='onb-u'||t.id==='who-u'){const v=socClean(t.value);if(v!==t.value)t.value=v;t.dataset.own='1';const er=$(t.id==='onb-u'?'#onb-err':'#who-err');if(er)er.hidden=true;uCheckSoon(v)}
+  else if(t.id==='who-n'){const u=$('#who-u');if(u&&!u.dataset.own){u.value=socClean(t.value);uCheckSoon(u.value)}}
   else if(t.id==='soc-u'||t.id==='soc-n'||t.id==='soc-q'){const v=socClean(t.value);if(v!==t.value)t.value=v;
     if(t.id==='soc-u'){socDraftName=v;const er=$('#soc-err');if(er)er.hidden=true}else if(t.id==='soc-n'){const er=$('#soc-nerr');if(er)er.hidden=true}else socSearchSoon(v)}
 });
@@ -4912,7 +5093,7 @@ function loadTpl(T){
 /* ───────── Datos de ejemplo ───────── */
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function loadSample(){
-  const rnd=mulberry(11),s=fresh();s.sample=true;if(S.social)s.social=S.social;if(S.socBye)s.socBye=S.socBye;s.goal=4;s.onb=true;s.height=S.height||180;s.sex=S.sex||'h';
+  const rnd=mulberry(11),s=fresh();s.sample=true;if(S.name)s.name=S.name;if(S.social)s.social=S.social;if(S.socBye)s.socBye=S.socBye;s.goal=4;s.onb=true;s.height=S.height||180;s.sex=S.sex||'h';
   const plan=[
     ['Día 1','Pecho y tríceps',[['Press banca','Pecho',4,6,8,2.5,'Agarre un dedo más abierto que los hombros.',70],['Press inclinado con mancuernas','Pecho',3,8,10,2,'',24],['Cruce de poleas','Pecho',3,12,15,2.5,'',15],['Fondos','Tríceps',3,8,12,2.5,'',0],['Extensión de tríceps en polea','Tríceps',3,10,12,2.5,'',25]]],
     ['Día 2','Espalda y bíceps',[['Dominadas','Espalda',4,6,10,2.5,'',0],['Remo con barra','Espalda',4,8,10,2.5,'',60],['Jalón al pecho','Espalda',3,10,12,2.5,'Asiento en el 4.',55],['Curl con barra','Bíceps',3,8,12,2.5,'',30],['Curl martillo','Bíceps',3,10,12,2,'',14]]],
@@ -4981,8 +5162,8 @@ if(S.draft&&Date.now()-(S.draft.lastAt||S.draft.created||S.draft.start)<4*3600e3
 render();
 if(cur().v==='workout')scrollTo(0,S.draft.y||0);
 else if(cur().v==='hoy'&&nav.length===1)storyCheck();
-setTimeout(()=>{socByeRetry();socSync()},700);
-addEventListener('online',()=>socSync({force:true}));
+setTimeout(()=>{socByeRetry();socRegPending();socSync()},700);
+addEventListener('online',()=>{socRegPending();socSync({force:true})});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
   addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
 }
