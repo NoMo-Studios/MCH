@@ -952,12 +952,100 @@ svg.spark circle{fill:var(--blue)}
 
 /* Capa inferior. avoid-ai-design-ignore: K3 (la barra flota sobre contenido que se desplaza, como en iOS) */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 -1px 0 var(--line);padding-bottom:var(--sb)}
-.tabs .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:560px;margin:0 auto}
+.tabs .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px;margin:0 auto}
 .tab{display:grid;justify-items:center;gap:2px;padding:8px 0 7px;font-size:11px;font-weight:600;color:var(--ink-2);transition:color 160ms ease}
 .tab svg{width:26px;height:26px;transition:transform 160ms var(--ease-out)}
 .tab:active svg{transform:scale(.9)}
 .tab[aria-current=page]{color:var(--ink)}
 .tab[aria-current=page] svg{stroke-width:2.2}
+/* Amigos */
+.tab{position:relative}
+.tab.nt::after{content:"";position:absolute;top:6px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--field-2);color:var(--ink);font:700 17px/1 var(--display)}
+.av.me{background:var(--ink);color:var(--on-ink)}
+.av.sm{width:28px;height:28px;font-size:13px}
+.av.lg{width:72px;height:72px;font-size:32px}
+.av.t2{font-size:14px}
+.rk{list-style:none;margin:6px 0 0;padding:0}
+.rk>li{border-bottom:1px solid var(--line)}
+.rk>li:last-child{border-bottom:0}
+.rk-r{display:flex;align-items:center;gap:12px;width:100%;min-height:70px;padding:10px 0;text-align:left;color:var(--ink);font:inherit;transition:opacity 160ms ease}
+button.rk-r:active{opacity:.55}
+.rk-n{flex:none;width:16px;font:700 17px var(--display);color:var(--ink-2);text-align:center}
+.rk-m{flex:1;min-width:0;display:grid;gap:8px}
+.rk-t{font-weight:600;font-size:17px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-d{display:flex;gap:6px}
+.rk-d i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.rk-d i.on{background:var(--ink);box-shadow:none}
+.rk-d i.now:not(.on){box-shadow:inset 0 0 0 1.5px var(--ink)}
+.rk-d i.fu{opacity:.4}
+.rk-c{flex:none;min-width:1.4em;font:400 32px/1 var(--display);text-align:right;font-variant-numeric:tabular-nums}
+.rk-r>.i.chev{flex:none;width:20px;height:20px;margin-left:-4px;color:var(--ink-3)}
+.rk-r.me::after{content:"";flex:none;width:16px}
+.soc-r{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0}
+.soc-r .grow{flex:1;min-width:0;display:grid;gap:2px;font-size:16px;overflow-wrap:anywhere}
+.soc-r .grow b{font-weight:600}
+.soc-s{font-size:14px;color:var(--ink-2)}
+.soc-st{flex:none;padding:0 4px;font-size:15px;color:var(--ink-2)}
+.soc-r .ibtn{margin:0 -10px 0 -6px;color:var(--ink-2)}
+.btn.sm{flex:none;width:auto;min-height:38px;padding:0 16px;border-radius:12px;font-size:15px}
+.row.danger .t{color:var(--red)}
+.fr-line{display:flex;align-items:center;gap:12px;width:100%;margin-top:18px;padding:10px 12px 10px 10px;border-radius:16px;background:var(--field);text-align:left;color:var(--ink);font:inherit;transition:transform 160ms var(--ease-out)}
+.fr-line:active{transform:scale(.98)}
+.av-st{flex:none;display:flex}
+.av-st .av{box-shadow:0 0 0 2px var(--field)}
+.av-st .av+.av{margin-left:-8px}
+.fr-t{flex:1;min-width:0;font-size:15px;font-weight:600}
+.fr-line>.i{flex:none;width:20px;height:20px;color:var(--ink-3)}
+.soc-ill{margin-top:18px;padding:2px 16px;border-radius:20px;background:var(--field)}
+.soc-ill .rk-r{min-height:62px}
+.soc-ill .av{background:var(--field-2)}
+.soc-ill .av.me{background:var(--ink)}
+.soc-ill .rk-t i{display:block;height:10px;border-radius:5px;background:var(--field-2)}
+.soc-h{font:700 26px/1.15 var(--display);margin:30px 0 0}
+.soc-join{margin-top:4px}
+.soc-join .btn{margin-top:16px}
+.at-w{position:relative;display:block}
+.at-w b{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:400;font-size:17px;color:var(--ink-2);pointer-events:none}
+.field .at-w input{padding-left:31px}
+.soc-err{margin:10px 0 0;font-size:15px;color:var(--red)}
+.soc-note{display:flex;align-items:flex-start;gap:10px;margin-top:20px;font-size:14px;color:var(--ink-2);max-width:32em}
+.soc-note svg{flex:none;width:20px;height:20px;margin-top:1px}
+.soc-off{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--ink-2)}
+.soc-off svg{flex:none;width:18px;height:18px}
+.soc-none .h{margin-top:28px}
+.soc-none .lead{margin-top:6px}
+.soc-res{margin-top:6px}
+.soc-res .soc-r .grow{font-weight:600}
+.soc-res li.soc-msg{padding:16px 0;font-size:15px;color:var(--ink-2);border-bottom:0}
+.soc-mine{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.soc-mine b{font-weight:600;color:var(--ink)}
+.fr-head{display:flex;align-items:center;gap:16px;margin-top:4px}
+.fr-head>div{min-width:0}
+.fr-head .title{margin:0}
+.fr-head .sub{margin-top:4px}
+.fr-week{margin-top:24px}
+.fr-week .pw-s{margin:0}
+.h2h-sc{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:12px;padding:16px;border-radius:20px;background:var(--field)}
+.h2h-sc>div{display:grid;justify-items:center;gap:4px;min-width:84px}
+.h2h-sc b{font:400 52px/1 var(--display);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.h2h-sc .up b{color:var(--ink)}
+.h2h-sc span{max-width:8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--ink-2)}
+.h2h-sc>i{width:1px;height:48px;background:var(--line)}
+.h2h{list-style:none;margin:8px 0 0;padding:0}
+.h2h>li{padding:16px 0;border-bottom:1px solid var(--line)}
+.h2h>li:last-child{border-bottom:0}
+.h2h-x{margin:0 0 6px;font-weight:600;font-size:16px}
+.h2h-b{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:6px;font-size:14px;color:var(--ink-2)}
+.h2h-w{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h2h-b.me .h2h-w{color:var(--ink);font-weight:600}
+.h2h-t{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.h2h-t i{display:block;height:100%;border-radius:4px;background:var(--ink-3);transform-origin:left}
+.h2h-b.win .h2h-t i{background:var(--ink)}
+.h2h-b b{min-width:4.8em;font:400 16px var(--display);color:var(--ink-2);text-align:right;white-space:nowrap}
+.h2h-b.win b{color:var(--ink)}
+.soc-load{margin-top:24px;display:grid;gap:14px;justify-items:start}
+@media (prefers-reduced-motion:reduce){.fr-line:active{transform:none}}
 .scrim{position:fixed;inset:0;z-index:40;background:var(--scrim);opacity:0;transition:opacity 220ms ease}
 .scrim.on{opacity:1}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;width:100%;max-width:560px;margin:0 auto;max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;background:var(--raised);border-radius:28px 28px 0 0;padding:6px 20px calc(20px + var(--sb));box-shadow:var(--shadow);transform:translateY(100%);transition:transform 340ms var(--ease-drawer)}
@@ -997,6 +1085,7 @@ svg.spark circle{fill:var(--blue)}
     <button class="tab" data-act="tab" data-tab="historial"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g class="o"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g><g class="f"><path class="fl" d="M7 5h10a3.5 3.5 0 0 1 3.5 3.5V10.5h-17V8.5A3.5 3.5 0 0 1 7 5z"/><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M8 3v4M16 3v4"/></g></svg><span>Historial</span></button>
     <button class="tab" data-act="tab" data-tab="progreso"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g class="o"><path d="M3.5 17l5.5-5.5 3.5 3.5 8-8"/><path d="M15 7h5.5v5.5"/></g><g class="f"><path class="fl soft" d="M3.5 17l5.5-5.5 3.5 3.5 8-8V20.5h-17z"/><path d="M3.5 17l5.5-5.5 3.5 3.5 8-8"/><path d="M15 7h5.5v5.5"/></g></svg><span>Progreso</span></button>
     <button class="tab" data-act="tab" data-tab="cuerpo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g class="o"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M8.5 10.5a4.6 4.6 0 0 1 7 0M12 10.5l1.6-2.2"/></g><g class="f"><rect class="fl" x="4" y="4" width="16" height="16" rx="4.5"/><path class="inv" d="M8.5 10.5a4.6 4.6 0 0 1 7 0M12 10.5l1.6-2.2"/></g></svg><span>Cuerpo</span></button>
+    <button class="tab" data-act="tab" data-tab="amigos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g class="o"><circle cx="9" cy="8.5" r="3"/><path d="M3.8 19.5a5.2 5.2 0 0 1 10.4 0"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M15.2 14.6a4.3 4.3 0 0 1 5.3 4.9"/></g><g class="f"><circle class="fl" cx="9" cy="8.5" r="3.4"/><path class="fl" d="M3.3 19.9a5.7 5.7 0 0 1 11.4 0z"/><circle class="fl" cx="16.6" cy="9.4" r="2.7"/><path class="fl" d="M16 19.9h5.1a4.8 4.8 0 0 0-6.3-5.4 7.3 7.3 0 0 1 1.2 5.4z"/></g></svg><span>Amigos</span></button>
   </div>
 </nav>
 <div class="scrim" id="scrim" hidden></div>
@@ -1052,7 +1141,7 @@ function detectMuscle(name){
 }
 function migMuscles(){for(const e of Object.values(S.ex))if(!e.muscle||e.muscle==='Otro'||e.muscle==='Hombro'){const m=detectMuscle(e.name);if(m)e.muscle=m}}
 const INCS=[0.5,1,1.25,2,2.5,5];
-const TABS=['hoy','historial','progreso','cuerpo'];
+const TABS=['hoy','historial','progreso','cuerpo','amigos'];
 const FULL=['mstory','quiz','supquiz','perfil','supedit','workout','day','item','exedit','bodyedit','pick','measure','compare','camera','welcome','rec','photos','records'];
 const MEASURES=[['neck','Cuello'],['shoulders','Hombros'],['chest','Pecho'],['arm','Brazo'],['waist','Cintura'],['hip','Cadera'],['thigh','Muslo']];
 const MTIPS={weight:'Por la mañana, en ayunas y después de ir al baño.',neck:'Justo debajo de la nuez.',shoulders:'Por lo más ancho de los hombros, brazos relajados.',chest:'A la altura de los pezones, sin hinchar el pecho.',arm:'Bíceps flexionado, por lo más grueso.',waist:'A la altura del ombligo, en ayunas.',hip:'Por lo más saliente del glúteo.',thigh:'Justo debajo del glúteo, pierna relajada.'};
@@ -1139,6 +1228,8 @@ const I={
   shield:'<path d="M12 3.5l7 2.6v5.3c0 4.4-3 7.7-7 9.1-4-1.4-7-4.7-7-9.1V6.1z"/>',
   medal:'<circle cx="12" cy="9" r="5.5"/><path d="M8.7 13.4L7.2 20.5l4.8-2.5 4.8 2.5-1.5-7.1"/>',
   cal:'<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10.2h16M8.5 3.5v4M15.5 3.5v4"/>',
+  addp:'<circle cx="10" cy="8.5" r="3.2"/><path d="M4 19.5a6 6 0 0 1 12 0"/><path d="M18.5 8v6M15.5 11h6"/>',
+  share:'<path d="M12 14.5V3.8M8.2 7.4L12 3.6l3.8 3.8"/><path d="M8.5 10.5H6.8a1.3 1.3 0 0 0-1.3 1.3v7.4a1.3 1.3 0 0 0 1.3 1.3h10.4a1.3 1.3 0 0 0 1.3-1.3v-7.4a1.3 1.3 0 0 0-1.3-1.3h-1.7"/>',
   people:'<circle cx="9" cy="8.5" r="3"/><path d="M3.8 19.5a5.2 5.2 0 0 1 10.4 0"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M15.2 14.6a4.3 4.3 0 0 1 5.3 4.9"/>'
 };
 const icon=(n,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -1150,8 +1241,9 @@ function load(){
   try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&d.v===1){const o=Object.assign(fresh(),d);if(d.onb==null&&(o.days.length||o.sessions.length||o.body.length))o.onb=true;return o}}}catch(e){}
   return fresh();
 }
-let saveWarned=false;
+let saveWarned=false,socT=0;
 function save(){
+  if(S.social&&S.social.u&&!S.sample){clearTimeout(socT);socT=setTimeout(()=>socSync({lazy:true}),2500)}
   try{localStorage.setItem(KEY,JSON.stringify(S))}
   catch(e){if(!saveWarned){saveWarned=true;toast('No se han podido guardar los cambios en este móvil.')}}
 }
@@ -1322,10 +1414,11 @@ function muscleSets(from,to){
 /* ───────── Navegación ───────── */
 let nav=[{v:'hoy'}];
 let calMonth=null,histMode='mes',calYear=new Date().getFullYear();
-const LABELS={sups:'Suplementos',hoy:'Hoy',historial:'Historial',progreso:'Progreso',cuerpo:'Cuerpo',workout:'Entreno',settings:'Ajustes',routine:'Rutina',exercises:'Ejercicios',session:'Entreno',exercise:'Ejercicio',pick:'Añadir'};
+const LABELS={amigos:'Amigos',sups:'Suplementos',hoy:'Hoy',historial:'Historial',progreso:'Progreso',cuerpo:'Cuerpo',workout:'Entreno',settings:'Ajustes',routine:'Rutina',exercises:'Ejercicios',session:'Entreno',exercise:'Ejercicio',pick:'Añadir'};
 function backLabel(){
   const p=nav[nav.length-2];if(!p)return 'Hoy';
   if(p.v==='exercise'&&S.ex[p.id]&&S.ex[p.id].name.length<=16)return S.ex[p.id].name;
+  if(p.v==='friend'&&p.u&&p.u.length<=16)return socName(p.u);
   return LABELS[p.v]||'Volver';
 }
 const cur=()=>nav[nav.length-1];
@@ -1339,6 +1432,7 @@ function render(){
   tabsEl.hidden=!withTabs;
   app.classList.toggle('full',!withTabs);
   for(const b of tabsEl.querySelectorAll('[data-tab]'))b.setAttribute('aria-current',b.dataset.tab===root?'page':'false');
+  updTabDot();
   mountCharts();
   if(c.v==='cuerpo'){f3Mount();phCount()}
   if(c.v==='photos')fillPhotos();
@@ -1424,7 +1518,7 @@ function vHoy(){
     let cells='';
     for(let i=0;i<7;i++){const t=addDays(ws,i),sk2=!done.has(t)&&skipDay(t);cells+=`<div class="wd${done.has(t)?' on':''}${sk2?' skip':''}${t===today?' today':''}"><i></i><span aria-hidden="true">${L[i]}</span><span class="vh">${full[i]}${done.has(t)?', entrenado':sk2?', saltado':''}</span></div>`}
     const n=done.size;
-    h+=`<section class="sec"><div class="sec-head"><h2 class="h">Esta semana</h2><span class="aux">${n} de ${S.goal} ${S.goal===1?'día':'días'}${n>=S.goal?', hecho':''}</span></div><div class="week">${cells}</div></section>`;
+    h+=`<section class="sec"><div class="sec-head"><h2 class="h">Esta semana</h2><span class="aux">${n} de ${S.goal} ${S.goal===1?'día':'días'}${n>=S.goal?', hecho':''}</span></div><div class="week">${cells}</div>${socHoyLine()}</section>`;
   }
   if(!S.sample&&S.sessions.length>=3&&(!S.backup||now-S.backup>14*DAY)){
     h+=`<section class="sec nudge"><p>${S.backup?`Tu última copia de seguridad es de ${ago(S.backup)}.`:'Aún no has hecho ninguna copia de seguridad.'} Tus datos solo están en este móvil.</p><button class="link" data-act="export">Hacer copia ahora</button></section>`;
@@ -2586,8 +2680,8 @@ function recWhen(t,now){
 /* Figura 2D: dibujo propio sacado del cuerpo 3D (MakeHuman, CC0). Solo se guarda la mitad izquierda
    y la derecha se refleja. Cada forma lleva su grupo muscular (0 = no se entrena, solo dibujo). */
 const RF_VB='30 15 740 1560',RF_M='transform="matrix(-1 0 0 1 799 0)"';
-function recFig(v,T,sel,act,anim){
-  const F=(RECFIG[S.sex==='m'&&RECFIG.m?'m':'h']||RECFIG.h)[v],id='rfc-'+v+(act?'b':'s');
+function recFig(v,T,sel,act,anim,sx){
+  const F=(RECFIG[(sx||S.sex)==='m'&&RECFIG.m?'m':'h']||RECFIG.h)[v],id='rfc-'+v+(act?'b':'s');
   let g='',k=0;
   for(const [r,d] of F.r){const t=r?T[r]:0,cl=[];if(t>.005)cl.push('t');if(sel&&r===sel)cl.push('on');
     g+=`<path d="${d}"${t>.005||anim?` style="${t>.005?`--p:${Math.round(t*100)}%;`:''}${anim?`--k:${k++}`:''}"`:''}${r&&act?` data-act="${act===1?'recmus':act}" data-r="${r}"`:''}${cl.length?` class="${cl.join(' ')}"`:''}/>`}
@@ -2597,8 +2691,8 @@ function recFig(v,T,sel,act,anim){
 }
 /* figura pequeña para las tarjetas: sin recorte ni contornos, y la mitad reflejada con <use> para que pese la mitad */
 let mfK=0;
-function recFigMini(v,T){
-  const F=(RECFIG[S.sex==='m'&&RECFIG.m?'m':'h']||RECFIG.h)[v],id='mf'+(++mfK);
+function recFigMini(v,T,sx){
+  const F=(RECFIG[(sx||S.sex)==='m'&&RECFIG.m?'m':'h']||RECFIG.h)[v],id='mf'+(++mfK);
   let g='';for(const [r,d] of F.r){const t=r?T[r]:0;g+=`<path d="${d}"${t>.005?` class="t" style="--p:${Math.round(t*100)}%"`:''}/>`}
   return `<svg class="rf mini" viewBox="${RF_VB}" aria-hidden="true"><path class="rf-s" d="${F.s}"/><g class="rf-h" id="${id}">${g}</g><use href="#${id}" ${RF_M}/></svg>`;
 }
@@ -2830,7 +2924,7 @@ function vSettings(){
     <input type="file" id="import-file" class="vh" tabindex="-1"></section>
   ${S.sample?`<section class="sec"><h2 class="h">Datos de ejemplo</h2><p class="help">Ahora ves una rutina y unos entrenos inventados para probar la app.</p><div class="form-acts"><button class="btn soft danger" data-act="clear-sample">Borrar datos de ejemplo</button></div></section>`:''}
   <div class="form-acts sec"><button class="btn soft danger" data-act="wipe">Borrar todos los datos</button></div>
-  <p class="small foot">MCH 4.3. Funciona sin conexión y no envía tus datos a ningún sitio. Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D basada en MakeHuman (dominio público). Comparación con gente que entrena: tablas de Clark, Latella y van den Hoek (2026), BMC Sports Science, Medicine and Rehabilitation, con licencia CC BY-NC-ND 4.0.</p>`;
+  <p class="small foot">MCH 4.4. Funciona sin conexión. Solo envía datos si usas Amigos: tus entrenos, tus días y tu racha van a un servidor de Supabase en la Unión Europea. Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D basada en MakeHuman (dominio público). Comparación con gente que entrena: tablas de Clark, Latella y van den Hoek (2026), BMC Sports Science, Medicine and Rehabilitation, con licencia CC BY-NC-ND 4.0.</p>`;
 }
 
 function vRoutine(){
@@ -3687,7 +3781,264 @@ function qzBack(){
   QZ=null;back();
 }
 
-const VIEWS={mstory:vStory,quiz:vQuiz,perfil:vPerfil,supquiz:vSupQuiz,sups:vSups,supedit:vSupEdit,rec:vRec,photos:vPhotos,records:vRecords,welcome:vWelcome,camera:vCamera,measure:vMeasure,compare:vCompare,hoy:vHoy,historial:vHist,progreso:vProg,cuerpo:vBody,workout:vWorkout,session:vSession,exercise:vExercise,settings:vSettings,routine:vRoutine,day:vDay,item:vItem,exercises:vExercises,exedit:vExEdit,pick:vPick,bodyedit:vBodyEdit};
+/* ───────── Amigos ─────────
+   Cuenta solo con nombre de usuario: el móvil crea una clave aleatoria larga (va en la copia de seguridad)
+   y el servidor (Supabase, en la UE) guarda solo su huella. Se comparte un resumen: los días entrenados,
+   la racha, los últimos entrenos y tus mejores series. Peso, medidas, fotos y suplementos no salen del móvil.
+   La clave de la API es pública a propósito: las tablas no se pueden leer desde fuera y cada función comprueba tu clave. */
+const SB_URL='https://tlgjqlipzxhzlpjpdabo.supabase.co',SB_KEY='sb_publishable_lHAH3vhk0QUW4Jw0K7dNVg_JXLAoKLb',SOC_LS='mch.amigos';
+const SOC_RE=/^[a-z0-9_.]{3,20}$/;
+const socOn=()=>!!(S.social&&S.social.u&&S.social.k);
+const socName=u=>cap(String(u||''));
+const socAv=(u,cls)=>`<span class="av${cls?' '+cls:''}" aria-hidden="true">${esc(String(u||'?').charAt(0).toUpperCase())}</span>`;
+const socClean=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/^@+/,'').replace(/\s+/g,'_').replace(/[^a-z0-9_.]/g,'').slice(0,20);
+function socKeyNew(){const b=new Uint8Array(32);crypto.getRandomValues(b);let x='';for(const c of b)x+=String.fromCharCode(c);return btoa(x).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function hashStr(x){let h=2166136261;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+x.length}
+const sNum=(x,a,b)=>{x=+x;return Number.isFinite(x)?Math.min(b,Math.max(a,x)):a};
+const sStr=(x,n)=>typeof x==='string'?x.slice(0,n):'';
+const sArr=(x,n)=>Array.isArray(x)?x.slice(0,n):[];
+
+/* lo de tus amigos se guarda aparte: no va en tu copia de seguridad */
+let SOC=null;
+const socKH=()=>S.social&&S.social.k?hashStr(S.social.k):'';
+function socC(){
+  if(!SOC){try{SOC=JSON.parse(localStorage.getItem(SOC_LS)||'null')}catch(e){SOC=null}}
+  if(!SOC||typeof SOC!=='object'||!Array.isArray(SOC.f)||!Array.isArray(SOC.inc)||!Array.isArray(SOC.out)||SOC.kh!==socKH())SOC={kh:socKH(),f:[],inc:[],out:[],now:null,at:0};
+  return SOC;
+}
+function socStore(){try{localStorage.setItem(SOC_LS,JSON.stringify(SOC))}catch(e){}}
+function socReset(){SOC=null;try{localStorage.removeItem(SOC_LS)}catch(e){}}
+function updTabDot(){const b=tabsEl.querySelector('[data-tab="amigos"]');if(b)b.classList.toggle('nt',socOn()&&!S.sample&&socC().inc.length>0)}
+
+async function sbCall(fn,args){
+  let ctl=null;try{ctl=new AbortController()}catch(e){}
+  const tm=setTimeout(()=>{try{if(ctl)ctl.abort()}catch(e){}},15000);
+  let res;
+  try{res=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args),cache:'no-store',signal:ctl?ctl.signal:undefined})}
+  catch(e){clearTimeout(tm);throw Object.assign(new Error('red'),{code:'red'})}
+  clearTimeout(tm);
+  let j=null;try{j=await res.json()}catch(e){}
+  if(!res.ok)throw Object.assign(new Error('srv'),{code:j&&typeof j.message==='string'?j.message:'http'+res.status});
+  return j;
+}
+const SOC_ERR={red:'Sin conexión. Prueba cuando tengas internet.',taken:'Ese nombre ya lo tiene alguien. Prueba otro.',badname:'Usa de 3 a 20 letras o números, sin espacios.',slow:'Ahora mismo se están creando demasiadas cuentas. Prueba dentro de un rato.',full:'Ahora mismo no se pueden crear más cuentas.',nouser:'No hay nadie con ese nombre.',many:'Has llegado al máximo de solicitudes.',self:'Ese eres tú.'};
+const socMsg=e=>SOC_ERR[e&&e.code]||'Algo ha fallado. Prueba otra vez en un momento.';
+
+/* Lo que ven tus amigos */
+function socSnap(){
+  const now=Date.now(),ws=weekStart(now),from=addDays(ws,-77);
+  const days=[...trainedDays(from,addDays(ws,7))].sort((a,b)=>a-b).map(t=>isoDate(new Date(t)));
+  const all=byTime(),recent=all.slice(-12).reverse(),recBy=new Map();
+  if(recent.length)for(const r of recordsSince(recent[recent.length-1].start)){if(!recBy.has(r.t))recBy.set(r.t,[]);recBy.get(r.t).push(exName(r.ex).slice(0,40))}
+  const ses=recent.map(x=>({t:x.start,n:String(x.dayLabel||x.dayName||'Entreno').slice(0,40),m:sessMin(x),f:sideOf(x),M:sessMus(x).map(v=>Math.round(v*100)/100),
+    e:x.entries.filter(en=>en.sets.length).slice(0,16).map(en=>({x:exName(en.ex).slice(0,40),s:en.sets.slice(0,12).map(st=>[r4(+st.w||0),Math.round(+st.r||0)])})),
+    r:(recBy.get(x.start)||[]).slice(0,10)}));
+  /* tu mejor serie de cada ejercicio: con peso manda el 1RM estimado; sin peso, las repeticiones */
+  const best=new Map();
+  for(const x of all)for(const en of x.entries){const ex=S.ex[en.ex];if(!ex||!en.sets.length)continue;
+    let b=best.get(en.ex);if(!b){b={x:ex.name.slice(0,40),w:0,r:0,c:0,t:0,v:-1};best.set(en.ex,b)}b.c++;
+    for(const st of en.sets){const w=+st.w||0,r=Math.round(+st.r||0);if(r<1)continue;const v=liftV(w,r);if(v>b.v){b.v=v;b.w=w;b.r=r;b.t=x.start}}}
+  const lifts=[...best.values()].filter(b=>b.v>0).sort((a,b)=>b.c-a.c).slice(0,40).map(b=>({x:b.x,w:r4(b.w),r:b.r,c:b.c,t:b.t}));
+  return {v:1,g:Math.max(1,S.goal||1),st:streakInfo().n,sx:S.sex==='m'?'m':'h',days,ses,lifts};
+}
+const liftV=(w,r)=>w>0?1e6+e1(w,r):r;
+const liftMag=(w,r)=>w>0?e1(w,r):r;
+/* lo que llega de un amigo no se da por bueno: se recorta y se comprueba todo */
+const socParsed=new WeakMap();
+function socParse(d){
+  if(!d||typeof d!=='object')return null;
+  if(socParsed.has(d))return socParsed.get(d);
+  const days=new Set();for(const x of sArr(d.days,120))if(typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x))days.add(dateNum(x));
+  const ses=sArr(d.ses,15).map(x=>x&&typeof x==='object'?{t:sNum(x.t,0,9e15),n:sStr(x.n,40)||'Entreno',m:Math.round(sNum(x.m,0,600)),f:x.f==='b'?'b':'f',
+      M:Array.from({length:REC_N},(_,i)=>i?sNum(sArr(x.M,REC_N)[i],0,1):0),
+      e:sArr(x.e,20).map(en=>({x:sStr(en&&en.x,40)||'Ejercicio',s:sArr(en&&en.s,20).map(q=>({w:r4(sNum(Array.isArray(q)?q[0]:0,0,1000)),r:Math.round(sNum(Array.isArray(q)?q[1]:0,0,500))})).filter(q=>q.r>0)})).filter(en=>en.s.length),
+      r:sArr(x.r,20).map(v=>sStr(v,40)).filter(Boolean)}:null).filter(x=>x&&x.t>0).sort((a,b)=>b.t-a.t);
+  const lifts=sArr(d.lifts,60).map(l=>l&&typeof l==='object'?{x:sStr(l.x,40),w:r4(sNum(l.w,0,1000)),r:Math.round(sNum(l.r,0,500)),c:Math.round(sNum(l.c,0,1e5))}:null).filter(l=>l&&l.x&&l.r>0);
+  const P={g:Math.round(sNum(d.g,1,7)),st:Math.round(sNum(d.st,0,5000)),sx:d.sx==='m'?'m':'h',days,ses,lifts};
+  socParsed.set(d,P);return P;
+}
+const wkSet=(set,ws)=>{const o=new Set();for(let i=0;i<7;i++){const t=addDays(ws,i);if(set.has(t))o.add(t)}return o};
+
+/* Sincronizar: sube tu resumen si ha cambiado y baja lo de tus amigos. Sin conexión, la app sigue igual. */
+let socP=null,socNet=null,socAgain=false;
+const socSig=()=>{const C=socC();return JSON.stringify([C.f.map(x=>[x.u,x.at,!!x.d]),C.inc,C.out,socNet,!!C.at])};
+function socSync(o){
+  o=o||{};
+  if(!socOn()||S.sample)return Promise.resolve();
+  if(socP){socAgain=true;return socP}
+  const A=S.social,C=socC();
+  let snap=null,h='';try{snap=socSnap();h=hashStr(JSON.stringify(snap))}catch(e){snap=null}
+  const send=!!snap&&h!==A.h;
+  if(o.lazy&&!send)return Promise.resolve();
+  if(!send&&!o.force&&C.at&&Date.now()-C.at<(o.maxAge||60e3))return Promise.resolve();
+  const sig=socSig(),since=C.now&&C.f.every(f=>f.d||!f.at)?new Date(Date.parse(C.now)-120e3).toISOString():null;
+  socP=(async()=>{
+    try{
+      const r=await sbCall('mch_sync',{p_key:A.k,p_data:send?snap:null,p_since:since});
+      if(S.social!==A)return;
+      if(send){A.h=h;save()}
+      socApply(r,since);socNet=true;
+    }catch(e){if(e.code==='red')socNet=false;else if(e.code==='nokey'&&S.social===A)socGone()}
+    finally{
+      socP=null;
+      if(socAgain){socAgain=false;setTimeout(()=>socSync({lazy:true}),0)}
+      if(socSig()!==sig)socRefresh();
+    }
+  })();
+  return socP;
+}
+function socApply(r,since){
+  if(!r||typeof r!=='object')return;
+  const C=socC(),old=new Map(C.f.map(x=>[x.u,x]));
+  const f=sArr(r.friends,200).filter(x=>x&&typeof x.u==='string'&&SOC_RE.test(x.u)).map(x=>{const o=old.get(x.u);return {u:x.u,at:typeof x.at==='string'?x.at:null,d:x.d&&typeof x.d==='object'?x.d:(since&&o?o.d:null)}});
+  const okU=u=>typeof u==='string'&&SOC_RE.test(u);
+  SOC={kh:socKH(),f,inc:sArr(r.inc,100).filter(okU),out:sArr(r.out,100).filter(okU),now:typeof r.now==='string'?r.now:null,at:Date.now()};
+  if(f.some(x=>!x.d&&x.at))SOC.now=null;
+  socStore();
+  if(okU(r.me)&&r.me!==S.social.u){S.social.u=r.me;save()}
+}
+function socRefresh(){updTabDot();const v=cur().v;if(v==='amigos'||v==='friend'||v==='fsess'||v==='hoy')renderKeep()}
+function socGone(){delete S.social;socReset();save();toast('Tu cuenta de Amigos ya no existe.')}
+/* si borraste tus datos sin conexión, la cuenta se borra en cuanto haya internet */
+async function socByeRetry(){const k=S.socBye;if(!k)return;try{await sbCall('mch_bye',{p_key:k})}catch(e){if(e.code!=='nokey')return}if(S.socBye===k){delete S.socBye;save()}}
+
+/* ranking de la semana: días entrenados, se reinicia el lunes */
+function socRank(){
+  const ws=weekStart(Date.now()),C=socC(),mine=trainedDays(ws,addDays(ws,7));
+  const rows=[{u:S.social.u,me:true,set:mine,n:mine.size}];
+  for(const x of C.f){const P=socParse(x.d),set=P?wkSet(P.days,ws):new Set();rows.push({u:x.u,me:false,set,n:set.size})}
+  rows.sort((a,b)=>b.n-a.n||(a.me?-1:b.me?1:a.u.localeCompare(b.u)));
+  let rk=0,prev=-1;rows.forEach((r,i)=>{if(r.n!==prev){rk=i+1;prev=r.n}r.rk=rk});
+  return {rows,ws};
+}
+function socDots(set,ws){const td=dayStart(Date.now());return `<span class="rk-d" aria-hidden="true">${[0,1,2,3,4,5,6].map(i=>{const t=addDays(ws,i),c=[set.has(t)?'on':'',t===td?'now':'',t>td?'fu':''].filter(Boolean).join(' ');return `<i${c?` class="${c}"`:''}></i>`}).join('')}</span>`}
+const socRow=(r,ws)=>{const inner=`<span class="rk-n">${r.rk}</span>${r.me?'<span class="av me t2" aria-hidden="true">Tú</span>':socAv(r.u)}<span class="rk-m"><span class="rk-t">${r.me?'Tú':esc(socName(r.u))}</span>${socDots(r.set,ws)}</span><span class="rk-c" aria-label="${plural(r.n,'día','días')}">${r.n}</span>`;
+  return `<li>${r.me?`<div class="rk-r me">${inner}</div>`:`<button class="rk-r" data-act="soc-open" data-u="${esc(r.u)}">${inner}${icon('right','i chev')}</button>`}</li>`};
+/* dibujo de cómo queda el ranking, para la pantalla de entrada */
+function socIll(){
+  const D=a=>`<span class="rk-d">${a.map(x=>`<i${x?' class="on"':''}></i>`).join('')}</span>`;
+  const R=(n,av,name,d,c)=>`<li><div class="rk-r"><span class="rk-n">${n}</span>${av}<span class="rk-m"><span class="rk-t">${name}</span>${D(d)}</span><span class="rk-c">${c}</span></div></li>`;
+  return `<div class="soc-ill" aria-hidden="true"><ol class="rk">${R(1,'<span class="av"></span>','<i style="width:58%"></i>',[1,1,0,1,1,0,0],4)}${R(2,'<span class="av me t2">Tú</span>','Tú',[1,0,1,0,1,0,0],3)}${R(3,'<span class="av"></span>','<i style="width:40%"></i>',[0,0,1,0,0,0,0],1)}</ol></div>`;
+}
+let socDraftName='',socJoining=false;
+function socJoinView(){
+  return `<div class="top"></div><h1 class="title">Amigos</h1>${socIll()}
+  <h2 class="soc-h">Pícate con tus amigos</h2><p class="lead">Mira qué días van, sus entrenos y quién levanta más.</p>
+  <form data-form="socjoin" class="soc-join" novalidate><label class="field at"><span>Tu nombre de usuario</span><span class="at-w"><b aria-hidden="true">@</b><input id="soc-u" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" enterkeyhint="go" placeholder="tunombre" value="${esc(socDraftName)}"></span></label>
+  <p class="soc-err" id="soc-err" role="alert" hidden></p><button class="btn primary" type="submit" id="soc-go">Empezar</button></form>
+  <p class="soc-note">${icon('shield')}<span>Tus amigos verán tus entrenos, tus días y tu racha. Tu peso, tus medidas, tus fotos y tus suplementos, no.</span></p>`;
+}
+function vAmigos(){
+  if(S.sample)return `<div class="top"></div><h1 class="title">Amigos</h1><p class="lead">Para picarte con tus amigos, empieza con tus datos de verdad.</p><div class="form-acts"><button class="btn primary" data-act="clear-sample">Borrar ejemplo y empezar</button></div>`;
+  if(!socOn())return socJoinView();
+  const C=socC();
+  let h=`<div class="top"><span class="sp"></span><button class="ibtn" data-act="soc-find" aria-label="Añadir amigo">${icon('addp')}</button></div><h1 class="title">Amigos</h1><p class="sub">@${esc(S.social.u)}</p>`;
+  if(!C.at)return h+`<div class="soc-load"><p class="lead">${socNet===false?'Sin conexión. Cuando tengas internet, aquí verás a tus amigos.':'Cargando…'}</p>${socNet===false?'<button class="btn soft sm" data-act="soc-retry">Reintentar</button>':''}</div>`;
+  if(socNet===false)h+=`<p class="soc-off">${icon('info')}Sin conexión. Actualizado ${esc(C.at>=dayStart(Date.now())?`a las ${F.time.format(C.at)}`:ago(C.at))}.</p>`;
+  let first=true;const cls=()=>{const c=first?'sec first':'sec';first=false;return c};
+  if(C.inc.length)h+=`<section class="${cls()}"><h2 class="h">Solicitudes</h2><ul class="list">${C.inc.map(u=>`<li class="soc-r">${socAv(u)}<span class="grow"><span><b>${esc(socName(u))}</b> quiere ser tu amigo</span></span><button class="btn sm primary" data-act="soc-accept" data-u="${esc(u)}">Aceptar</button><button class="ibtn" data-act="soc-deny" data-u="${esc(u)}" aria-label="Rechazar a ${esc(socName(u))}">${icon('close')}</button></li>`).join('')}</ul></section>`;
+  if(!C.f.length){
+    h+=`<section class="${cls()} soc-none">${socIll()}<h2 class="h">Añade a tus amigos</h2><p class="lead">Busca su nombre de usuario o mándales el tuyo.</p><div class="form-acts tight"><button class="btn primary" data-act="soc-find">Buscar amigos</button><button class="btn soft" data-act="soc-share">${icon('share')}Compartir mi usuario</button></div></section>`;
+  }else{
+    const {rows,ws}=socRank();
+    h+=`<section class="${cls()}"><div class="sec-head"><h2 class="h">Esta semana</h2><span class="aux">Se reinicia el lunes</span></div><ol class="rk" aria-label="Días entrenados esta semana">${rows.map(r=>socRow(r,ws)).join('')}</ol></section>`;
+  }
+  if(C.out.length)h+=`<section class="sec"><h2 class="h">Pendientes</h2><ul class="list">${C.out.map(u=>`<li class="soc-r">${socAv(u)}<span class="grow"><b>${esc(socName(u))}</b><span class="soc-s">Esperando a que acepte</span></span><button class="btn sm soft" data-act="soc-cancel" data-u="${esc(u)}">Cancelar</button></li>`).join('')}</ul></section>`;
+  h+=`<section class="sec"><h2 class="h">Tu cuenta</h2><ul class="list">
+    <li><button class="row" data-act="soc-share"><span class="main"><span class="t">Compartir mi usuario</span></span>${icon('share','i chev')}</button></li>
+    <li><button class="row" data-act="soc-rename"><span class="main"><span class="t">Cambiar nombre de usuario</span></span>${icon('right','i chev')}</button></li>
+    <li><button class="row danger" data-act="soc-bye"><span class="main"><span class="t">Salir de Amigos</span></span></button></li></ul></section>`;
+  return h;
+}
+
+/* Perfil de un amigo */
+function myLifts(){
+  const m=new Map();
+  for(const x of S.sessions)for(const en of x.entries){const ex=S.ex[en.ex];if(!ex||!en.sets.length)continue;const k=norm(ex.name);let b=m.get(k);if(!b){b={x:ex.name,w:0,r:0,v:-1,c:0};m.set(k,b)}b.c++;
+    for(const st of en.sets){const w=+st.w||0,r=Math.round(+st.r||0);if(r<1)continue;const v=liftV(w,r);if(v>b.v){b.v=v;b.w=w;b.r=r}}}
+  return m;
+}
+function h2hSection(u,P){
+  const mine=myLifts(),rows=[];
+  for(const l of P.lifts){const m=mine.get(norm(l.x));if(!m||m.v<=0)continue;rows.push({x:m.x,a:m,b:l,va:m.v,vb:liftV(l.w,l.r),c:Math.min(m.c,l.c),big:compLift(m.x)?1:0})}
+  if(!rows.length)return `<section class="sec"><h2 class="h">Cara a cara</h2><p class="lead">Cuando hagáis algún ejercicio en común, aquí veréis quién levanta más.</p></section>`;
+  rows.sort((p,q)=>q.big-p.big||q.c-p.c);
+  const R=rows.slice(0,8),wa=R.filter(r=>r.va>r.vb+1e-9).length,wb=R.filter(r=>r.vb>r.va+1e-9).length,nm=esc(socName(u));
+  const frac=(r,mine)=>{const sameKind=(r.a.w>0)===(r.b.w>0);if(!sameKind)return (mine?r.va>r.vb:r.vb>r.va)?1:.6;const a=liftMag(r.a.w,r.a.r),b=liftMag(r.b.w,r.b.r),mx=Math.max(a,b)||1;return Math.max(.06,(mine?a:b)/mx)};
+  const bar=(r,mine)=>{const st=mine?r.a:r.b,win=mine?r.va>r.vb+1e-9:r.vb>r.va+1e-9;return `<div class="h2h-b${mine?' me':''}${win?' win':''}"><span class="h2h-w">${mine?'Tú':nm}</span><span class="h2h-t"><i style="transform:scaleX(${frac(r,mine).toFixed(3)})"></i></span><b>${esc(tok(st))}</b></div>`};
+  return `<section class="sec"><h2 class="h">Cara a cara</h2>
+  <div class="h2h-sc" role="img" aria-label="Tú ganas en ${wa}, ${nm} en ${wb}"><div class="${wa>=wb?'up':''}"><b>${wa}</b><span>Tú</span></div><i></i><div class="${wb>=wa?'up':''}"><b>${wb}</b><span>${nm}</span></div></div>
+  <ul class="h2h">${R.map(r=>`<li><p class="h2h-x">${esc(r.x)}</p>${bar(r,true)}${bar(r,false)}</li>`).join('')}</ul></section>`;
+}
+const fSets=x=>x.e.reduce((n,en)=>n+en.s.length,0),fVol=x=>x.e.reduce((n,en)=>n+en.s.reduce((m,q)=>m+q.w*q.r,0),0);
+function vFriend(c){
+  const C=socC(),x=C.f.find(f=>f.u===c.u);
+  let h=`<div class="top">${backBtn()}</div>`;
+  if(!x)return h+`<h1 class="title">${esc(socName(c.u))}</h1><p class="lead">Ya no sois amigos.</p>`;
+  const P=socParse(x.d),now=Date.now(),ws=weekStart(now),td=dayStart(now),last=P&&P.days.size?Math.max(...P.days):0;
+  h+=`<div class="fr-head">${socAv(x.u,'lg')}<div><h1 class="title">${esc(socName(x.u))}</h1><p class="sub">@${esc(x.u)}${last?` · ${last>=td?'Ha entrenado hoy':`Entrenó ${ago(last)}`}`:''}</p></div></div>`;
+  const drop=`<div class="form-acts sec"><button class="btn text danger" data-act="soc-drop" data-u="${esc(x.u)}">Dejar de ser amigos</button></div>`;
+  if(!P)return h+`<p class="lead">Aún no ha compartido ningún entreno. Cuando entrene con MCH, lo verás aquí.</p>`+drop;
+  const set=wkSet(P.days,ws),n=set.size,g=P.g;
+  const dts=['L','M','X','J','V','S','D'].map((l,k)=>{const t=addDays(ws,k);return `<span class="wk-d${set.has(t)?' on':''}${t===td?' now':''}${t>td?' fu':''}"><i></i>${l}</span>`}).join('');
+  h+=`<section class="p-week fr-week"><div class="pw-r">${ring(n/g,88,9,String(n),n>=g?' full':'')}<span>de ${g}</span></div><div class="pw-m"><p class="pw-t">${n>=g?'Semana cumplida':`Lleva ${n} de ${g}`}</p><div class="wk" aria-label="Días que ha entrenado esta semana">${dts}</div><p class="pw-s"><b>${plural(P.st,'semana seguida','semanas seguidas')}</b></p></div></section>`;
+  h+=h2hSection(x.u,P);
+  h+=`<section class="sec"><h2 class="h">Sus entrenos</h2>${P.ses.length?`<ul class="hcards">${P.ses.map(z=>`<li><button class="hcard" data-act="soc-sess" data-u="${esc(x.u)}" data-t="${z.t}"><span class="hc-fig">${recFigMini(z.f,z.M,P.sx)}</span><span class="hc-m"><span class="hc-t">${esc(z.n)}</span><span class="hc-s">${esc(cap(F.wd.format(z.t)))}</span><span class="hc-k">${esc([`${fSets(z)} series`,tons(fVol(z)),z.m>=5?`${z.m} min`:''].filter(Boolean).join(' · '))}</span>${z.r.length?`<span class="hc-r">${icon('medal')}${z.r.length===1?'1 récord':`${z.r.length} récords`}</span>`:''}</span>${icon('right','i chev')}</button></li>`).join('')}</ul>`:'<p class="lead">Todavía no hay entrenos.</p>'}</section>`;
+  return h+drop;
+}
+function vFSess(c){
+  const C=socC(),x=C.f.find(f=>f.u===c.u),P=x&&socParse(x.d),z=P&&P.ses.find(q=>q.t===+c.t);
+  if(!z)return `<div class="top">${backBtn()}</div><p class="lead">Este entreno ya no está.</p>`;
+  const bestOf=name=>{const en=z.e.find(q=>q.x===name);return en?en.s.reduce((a,q)=>liftV(q.w,q.r)>liftV(a.w,a.r)?q:a):null};
+  let h=`<div class="top">${backBtn()}</div><h1 class="title">${esc(z.n)}</h1><p class="sub">${esc(socName(x.u))}. ${esc(cap(F.long.format(z.t)))}</p>`;
+  h+=`<div class="rec-big sx-fig"><div>${recFig('f',z.M,0,0,0,P.sx)}<span>Delante</span></div><div>${recFig('b',z.M,0,0,0,P.sx)}<span>Detrás</span></div></div>`;
+  h+=`<div class="stats">${stat(String(fSets(z)),'Series')}${stat(tons(fVol(z)),'Levantado')}${stat(z.m>=5?`${z.m} min`:String(z.e.length),z.m>=5?'Duración':(z.e.length===1?'Ejercicio':'Ejercicios'))}</div>`;
+  if(z.r.length)h+=`<section class="sec"><h2 class="h">${z.r.length===1?'1 récord':`${z.r.length} récords`}</h2><ul class="plain">${z.r.map(nm=>{const b=bestOf(nm);return `<li><i class="dot"></i><span class="grow">${esc(nm)}</span>${b?`<span class="num">${esc(tok(b))}</span>`:''}</li>`}).join('')}</ul></section>`;
+  h+=`<div class="sec first">${z.e.map(en=>`<section class="sx"><h2 class="ex-name">${esc(en.x)}</h2><div class="toks">${en.s.map(q=>`<span class="tk">${esc(tok(q))}</span>`).join('')}</div></section>`).join('')}</div>`;
+  return h;
+}
+
+/* Hoy: una línea con lo que han hecho tus amigos esta semana */
+function socHoyLine(){
+  if(!socOn()||S.sample)return '';
+  const C=socC();if(!C.f.length)return '';
+  const ws=weekStart(Date.now()),td=dayStart(Date.now()),mine=trainedDays(ws,addDays(ws,7)),me=mine.size;
+  const fr=C.f.map(x=>{const P=socParse(x.d),set=P?wkSet(P.days,ws):new Set();return {u:x.u,n:set.size,today:set.has(td)}});
+  const tdF=fr.filter(f=>f.today),top=fr.slice().sort((a,b)=>b.n-a.n)[0];
+  let txt='',who=[];
+  if(tdF.length&&!mine.has(td)){who=tdF;txt=tdF.length===1?`${socName(tdF[0].u)} ya ha ido hoy`:`${socName(tdF[0].u)} y ${tdF.length===2?socName(tdF[1].u):`${tdF.length-1} más`} ya han ido hoy`}
+  else if(top.n>me){who=[top];txt=`${socName(top.u)} ya ha ido ${top.n===1?'1 vez':`${top.n} veces`} esta semana`}
+  else if(me>0&&fr.every(f=>f.n<me)){txt='Vas primero esta semana'}
+  else if(me>0){who=fr.filter(f=>f.n===me);txt=who.length===1?`Vas empatado con ${socName(who[0].u)}`:'Vas empatado en cabeza'}
+  else return '';
+  const avs=who.length?who.slice(0,3).map(f=>socAv(f.u,'sm')).join(''):'<span class="av sm me" aria-hidden="true">1</span>';
+  return `<button class="fr-line" data-act="tab" data-tab="amigos"><span class="av-st">${avs}</span><span class="fr-t">${esc(txt)}</span>${icon('right','i chev')}</button>`;
+}
+
+/* Buscar y añadir */
+let socQT=0,socQN=0;
+function socSearchSoon(v){clearTimeout(socQT);socQT=setTimeout(()=>socSearch(v),280)}
+function socResRow(u,st){
+  const b=st==='ok'?'<span class="soc-st">Amigos</span>':st==='out'?'<span class="soc-st">Enviada</span>':`<button class="btn sm primary" data-act="soc-add" data-u="${esc(u)}">${st==='in'?'Aceptar':'Añadir'}</button>`;
+  return `<li class="soc-r">${socAv(u)}<span class="grow">${esc(u)}</span>${b}</li>`;
+}
+async function socSearch(v){
+  const q=socClean(v),ul=$('#soc-res');if(!ul)return;
+  const n=++socQN;
+  if(q.length<2){ul.innerHTML='';return}
+  try{
+    const r=await sbCall('mch_search',{p_key:S.social.k,p_q:q});if(n!==socQN)return;
+    const L=sArr(r,8).filter(x=>x&&typeof x.u==='string'&&SOC_RE.test(x.u));
+    ul.innerHTML=L.length?L.map(x=>socResRow(x.u,x.s)).join(''):'<li class="soc-msg">No hay nadie con ese nombre.</li>';
+  }catch(e){if(n===socQN)ul.innerHTML=`<li class="soc-msg">${esc(socMsg(e))}</li>`}
+}
+async function socShare(){
+  if(!socOn())return;
+  const u=S.social.u,url=location.protocol==='https:'?location.origin+location.pathname:'https://nomo-studios.github.io/MCH/',text=`Agrégame en MCH. Mi usuario es ${u}`;
+  try{if(navigator.share){await navigator.share({title:'MCH',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(`${text}: ${url}`);toast('Copiado')}catch(e){toast(`Tu usuario es ${u}`)}
+}
+const VIEWS={amigos:vAmigos,friend:vFriend,fsess:vFSess,mstory:vStory,quiz:vQuiz,perfil:vPerfil,supquiz:vSupQuiz,sups:vSups,supedit:vSupEdit,rec:vRec,photos:vPhotos,records:vRecords,welcome:vWelcome,camera:vCamera,measure:vMeasure,compare:vCompare,hoy:vHoy,historial:vHist,progreso:vProg,cuerpo:vBody,workout:vWorkout,session:vSession,exercise:vExercise,settings:vSettings,routine:vRoutine,day:vDay,item:vItem,exercises:vExercises,exedit:vExEdit,pick:vPick,bodyedit:vBodyEdit};
 
 /* ───────── Gráficas (SVG a tamaño real) ───────── */
 const charts=new Map();
@@ -3861,7 +4212,7 @@ function finish(force){
   const ctx={extra:[],before:finBefore()};
   const end=d.past?d.start:Math.max(d.start+6e4,d.lastAt||Date.now());
   const s={id:d.id,day:d.day,dayName:d.dayName,dayLabel:d.dayLabel,start:d.start,end,entries};if(d.past)s.late=true;
-  S.sessions.push(s);S.draft=null;save();
+  S.sessions.push(s);S.draft=null;save();setTimeout(()=>socSync({lazy:true}),0);
   ctx.extra=finExtra(s,ctx.before);
   nav=[{v:'hoy'}];render();scrollTo(0,0);
   finishSheet(s,recs,ctx);
@@ -3919,7 +4270,7 @@ function importFile(file){
     if(!d||!Array.isArray(d.sessions)||!Array.isArray(d.days)||!d.ex||typeof d.ex!=='object'){toast('Ese archivo no es una copia de MCH.');return}
     const when=obj.exported?F.short.format(new Date(obj.exported)):'';
     actionSheet('¿Recuperar esta copia?',`${when?`Es del ${when} y tiene `:'Tiene '}${plural(d.sessions.length,'entreno','entrenos')}. Sustituirá todo lo que hay ahora en la app.`,[
-      {label:'Recuperar copia',kind:'primary',run:()=>{S=Object.assign(fresh(),d,{v:1});save();nav=[{v:'hoy'}];render();scrollTo(0,0);toast('Copia recuperada')}},
+      {label:'Recuperar copia',kind:'primary',run:()=>{const prev=S.social;S=Object.assign(fresh(),d,{v:1});if(!(S.social&&S.social.k))S.social=prev;else if(!prev||prev.k!==S.social.k)socReset();if(S.social)S.social.h='';save();setTimeout(()=>socSync({force:true}),300);nav=[{v:'hoy'}];render();scrollTo(0,0);toast('Copia recuperada')}},
       {label:'Cancelar',kind:'soft'}]);
   };
   rd.onerror=()=>toast('No se ha podido leer el archivo.');
@@ -3929,9 +4280,34 @@ const confirmDel=(title,text,label,run)=>actionSheet(title,text,[{label,kind:'so
 
 const ACT={
   'nb-top':()=>scrollTo({top:0,behavior:motionOK()?'smooth':'auto'}),
-  tab:d=>{if(d.tab==='progreso'&&cur().v!=='progreso'){S.progPrev=S.progSeen||0;S.progSeen=Date.now();saveSoon()}
+  tab:d=>{if(d.tab==='amigos')setTimeout(()=>socSync({maxAge:15e3}),0);
+    if(d.tab==='progreso'&&cur().v!=='progreso'){S.progPrev=S.progSeen||0;S.progSeen=Date.now();saveSoon()}
     if(d.tab===cur().v&&nav.length===1){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}go({v:d.tab})},
   back:()=>back(),
+  'soc-open':d=>go({v:'friend',u:d.u}),
+  'soc-sess':d=>go({v:'fsess',u:d.u,t:+d.t}),
+  'soc-retry':()=>{socNet=null;renderKeep();socSync({force:true})},
+  'soc-share':()=>socShare(),
+  'soc-find':()=>{if(!socOn())return;sheetActs=[];openSheet(`<h2 class="sh-t">Añadir amigo</h2><label class="field at"><span class="vh">Nombre de usuario</span><span class="at-w"><b aria-hidden="true">@</b><input id="soc-q" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" enterkeyhint="search" placeholder="Busca su usuario"></span></label><ul class="list soc-res" id="soc-res" aria-live="polite"></ul><div class="soc-mine"><span>Tu usuario es <b>@${esc(S.social.u)}</b></span><button class="link" data-act="soc-share">${icon('share')}Compartir</button></div>`);setTimeout(()=>{const el=$('#soc-q');if(el)el.focus()},300)},
+  'soc-add':async(d,b)=>{b.disabled=true;
+    try{const r=await sbCall('mch_add',{p_key:S.social.k,p_username:d.u});const li=b.closest('.soc-r');if(li)li.outerHTML=socResRow(d.u,r==='ok'?'ok':'out');haptic();toast(r==='ok'?`Ahora ${socName(d.u)} y tú sois amigos`:'Solicitud enviada');socSync({force:true})}
+    catch(e){b.disabled=false;toast(socMsg(e))}},
+  'soc-accept':async(d,b)=>{b.disabled=true;
+    try{await sbCall('mch_add',{p_key:S.social.k,p_username:d.u});const C=socC();C.inc=C.inc.filter(u=>u!==d.u);if(!C.f.some(f=>f.u===d.u))C.f.push({u:d.u,at:null,d:null});C.now=null;socStore();haptic();toast(`Ahora ${socName(d.u)} y tú sois amigos`);renderKeep();socSync({force:true})}
+    catch(e){b.disabled=false;toast(socMsg(e))}},
+  'soc-deny':async(d,b)=>{b.disabled=true;
+    try{await sbCall('mch_drop',{p_key:S.social.k,p_username:d.u});const C=socC();C.inc=C.inc.filter(u=>u!==d.u);socStore();renderKeep()}
+    catch(e){b.disabled=false;toast(socMsg(e))}},
+  'soc-cancel':async(d,b)=>{b.disabled=true;
+    try{await sbCall('mch_drop',{p_key:S.social.k,p_username:d.u});const C=socC();C.out=C.out.filter(u=>u!==d.u);socStore();renderKeep()}
+    catch(e){b.disabled=false;toast(socMsg(e))}},
+  'soc-drop':d=>confirmDel(`¿Dejar de ser amigo de ${socName(d.u)}?`,'Dejaréis de ver vuestros entrenos. Podéis volver a agregaros cuando queráis.','Dejar de ser amigos',async()=>{
+    try{await sbCall('mch_drop',{p_key:S.social.k,p_username:d.u});const C=socC();C.f=C.f.filter(f=>f.u!==d.u);socStore();nav=[{v:'amigos'}];render();scrollTo(0,0)}
+    catch(e){toast(socMsg(e))}}),
+  'soc-rename':()=>{if(!socOn())return;sheetActs=[];openSheet(`<form data-form="socname" novalidate><h2 class="sh-t">Nombre de usuario</h2><p class="sh-p">Tus amigos te verán con el nombre nuevo.</p><label class="field at"><span class="vh">Nombre de usuario</span><span class="at-w"><b aria-hidden="true">@</b><input id="soc-n" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" value="${esc(S.social.u)}"></span></label><p class="soc-err" id="soc-nerr" role="alert" hidden></p><div class="sh-acts"><button class="btn primary" type="submit">Guardar</button><button class="btn text" type="button" data-act="sheet-close">Cancelar</button></div></form>`);setTimeout(()=>{const el=$('#soc-n');if(el)el.focus()},300)},
+  'soc-bye':()=>confirmDel('¿Salir de Amigos?','Se borran tu cuenta y lo que habías compartido. Tus entrenos siguen en este móvil.','Salir de Amigos',async()=>{
+    try{await sbCall('mch_bye',{p_key:S.social.k})}catch(e){if(e.code!=='nokey'){toast(socMsg(e));return}}
+    delete S.social;socReset();save();renderKeep();toast('Has salido de Amigos')}),
   settings:()=>go({v:'settings'}),
   routine:()=>{closeSheet();go({v:'routine'})},
   exercises:()=>go({v:'exercises'}),
@@ -4006,8 +4382,8 @@ const ACT={
   'onb-sample':()=>{loadSample();nav=[{v:'hoy'}];render();scrollTo(0,0);toast('Datos de ejemplo cargados')},
   sex:(d,el)=>{S.sex=d.s;save();if(['welcome','quiz','perfil'].includes(cur().v)){for(const b of el.parentNode.children)b.setAttribute('aria-pressed',String(b===el));const h=document.getElementById('o-h');if(h)h.placeholder=d.s==='m'?'165':'178'}else renderKeep()},
   'tip-w':(d,el)=>{S.tipW=true;save();const c=el.closest('.tip-card');if(c)c.remove()},
-  'clear-sample':()=>confirmDel('¿Borrar los datos de ejemplo?','La app quedará vacía para que crees tu rutina.','Borrar y empezar',()=>{S=fresh();save();nav=[{v:'hoy'}];render();scrollTo(0,0)}),
-  wipe:()=>confirmDel('¿Borrar todos los datos?','Se borran tu rutina, tus entrenos y tus registros de este móvil. Si quieres conservarlos, exporta antes una copia.','Borrar todo',()=>{S=fresh();save();nav=[{v:'hoy'}];render();scrollTo(0,0);toast('Datos borrados')}),
+  'clear-sample':()=>confirmDel('¿Borrar los datos de ejemplo?','La app quedará vacía para que crees tu rutina.','Borrar y empezar',()=>{const keep=S.social,bye=S.socBye;S=fresh();if(keep)S.social=keep;if(bye)S.socBye=bye;save();nav=[{v:'hoy'}];render();scrollTo(0,0)}),
+  wipe:()=>confirmDel('¿Borrar todos los datos?',`Se borran tu rutina, tus entrenos y tus registros de este móvil${socOn()?', y tu cuenta de Amigos':''}. Si quieres conservarlos, exporta antes una copia.`,'Borrar todo',()=>{const bye=S.social&&S.social.k||S.socBye;S=fresh();if(bye)S.socBye=bye;socReset();save();socByeRetry();nav=[{v:'hoy'}];render();scrollTo(0,0);toast('Datos borrados')}),
   export:()=>exportBackup(),
   goal:d=>{S.goal=Math.max(1,Math.min(7,S.goal+(+d.d)));save();renderKeep()},
   sups:()=>go({v:'sups'}),
@@ -4226,6 +4602,28 @@ function readSessionEdits(c,validate){
 
 /* ───────── Formularios ───────── */
 const FORMS={
+  async socjoin(){
+    if(socJoining)return;
+    const inp=$('#soc-u'),err=$('#soc-err'),btn=$('#soc-go');if(!inp)return;
+    const u=socClean(inp.value),show=m=>{if(err){err.textContent=m;err.hidden=!m}};
+    if(!SOC_RE.test(u)){show(u.length<3?'Usa al menos 3 letras o números.':SOC_ERR.badname);inp.focus();return}
+    if(!S.social||!S.social.k){S.social={k:socKeyNew(),u:null,h:''};save()}
+    socJoining=true;btn.disabled=true;btn.textContent='Creando tu cuenta…';show('');
+    try{
+      const r=await sbCall('mch_register',{p_key:S.social.k,p_username:u});
+      S.social.u=r&&typeof r.username==='string'&&SOC_RE.test(r.username)?r.username:u;S.social.h='';socReset();socNet=null;save();
+      socDraftName='';haptic();toast(`Listo. Eres @${S.social.u}`);renderKeep();socSync({force:true});
+    }catch(e){btn.disabled=false;btn.textContent='Empezar';show(socMsg(e))}
+    finally{socJoining=false}
+  },
+  async socname(){
+    const el=$('#soc-n'),er=$('#soc-nerr');if(!el)return;
+    const u=socClean(el.value),show=m=>{if(er){er.textContent=m;er.hidden=!m}};
+    if(!SOC_RE.test(u))return show(SOC_ERR.badname);
+    if(u===S.social.u){closeSheet();return}
+    try{const r=await sbCall('mch_rename',{p_key:S.social.k,p_username:u});S.social.u=typeof r==='string'&&SOC_RE.test(r)?r:u;save();closeSheet();renderKeep();toast(`Ahora eres @${S.social.u}`)}
+    catch(e){show(socMsg(e))}
+  },
   sup(){
     const c=cur(),name=$('#sp-name').value.trim(),dose=$('#sp-dose').value.trim();
     if(!name){$('#sp-name').focus();return toast('Ponle un nombre.')}
@@ -4354,6 +4752,8 @@ document.addEventListener('input',e=>{
     const sel=$('#'+p+'-muscle');if(sel&&sel.dataset.auto==='1'){const e2=p==='f'?findEx(t.value):null,m=e2?e2.muscle:detectMuscle(t.value);sel.value=m&&[...sel.options].some(o=>o.value===m)?m:''}
     musUI(p)
   }else if(t.id==='pick-q'){cur().q=t.value;const ul=$('#pick-list');if(ul)ul.innerHTML=pickRows(t.value)}
+  else if(t.id==='soc-u'||t.id==='soc-n'||t.id==='soc-q'){const v=socClean(t.value);if(v!==t.value)t.value=v;
+    if(t.id==='soc-u'){socDraftName=v;const er=$('#soc-err');if(er)er.hidden=true}else if(t.id==='soc-n'){const er=$('#soc-nerr');if(er)er.hidden=true}else socSearchSoon(v)}
 });
 document.addEventListener('change',e=>{
   const t=e.target;
@@ -4376,7 +4776,7 @@ let scrT=0;
 addEventListener('scroll',()=>{if(cur().v==='workout'&&S.draft){S.draft.y=Math.round(scrollY);clearTimeout(scrT);scrT=setTimeout(save,500)}},{passive:true});
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='hidden')save();
-  else if(TABS.includes(cur().v)&&!sheetOpen)renderKeep();
+  else{if(TABS.includes(cur().v)&&!sheetOpen)renderKeep();socSync()}
 });
 addEventListener('pagehide',save);
 
@@ -4512,7 +4912,7 @@ function loadTpl(T){
 /* ───────── Datos de ejemplo ───────── */
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function loadSample(){
-  const rnd=mulberry(11),s=fresh();s.sample=true;s.goal=4;s.onb=true;s.height=S.height||180;s.sex=S.sex||'h';
+  const rnd=mulberry(11),s=fresh();s.sample=true;if(S.social)s.social=S.social;if(S.socBye)s.socBye=S.socBye;s.goal=4;s.onb=true;s.height=S.height||180;s.sex=S.sex||'h';
   const plan=[
     ['Día 1','Pecho y tríceps',[['Press banca','Pecho',4,6,8,2.5,'Agarre un dedo más abierto que los hombros.',70],['Press inclinado con mancuernas','Pecho',3,8,10,2,'',24],['Cruce de poleas','Pecho',3,12,15,2.5,'',15],['Fondos','Tríceps',3,8,12,2.5,'',0],['Extensión de tríceps en polea','Tríceps',3,10,12,2.5,'',25]]],
     ['Día 2','Espalda y bíceps',[['Dominadas','Espalda',4,6,10,2.5,'',0],['Remo con barra','Espalda',4,8,10,2.5,'',60],['Jalón al pecho','Espalda',3,10,12,2.5,'Asiento en el 4.',55],['Curl con barra','Bíceps',3,8,12,2.5,'',30],['Curl martillo','Bíceps',3,10,12,2,'',14]]],
@@ -4581,6 +4981,8 @@ if(S.draft&&Date.now()-(S.draft.lastAt||S.draft.created||S.draft.start)<4*3600e3
 render();
 if(cur().v==='workout')scrollTo(0,S.draft.y||0);
 else if(cur().v==='hoy'&&nav.length===1)storyCheck();
+setTimeout(()=>{socByeRetry();socSync()},700);
+addEventListener('online',()=>socSync({force:true}));
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
   addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
 }
