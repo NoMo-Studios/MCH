@@ -1,7 +1,8 @@
 /* MCH: guarda la app en el iPhone para que abra al instante y sin conexión.
    Al cambiar cualquier archivo, sube la versión para que se actualice. */
-const VERSION = 'mch-1.19.0';
-const ASSETS = 'mch-assets-1'; // la malla 3D: no se borra al actualizar la app
+const VERSION = 'mch-1.21.0';
+const ASSETS = 'mch-assets-2'; // la malla 3D: no se borra al actualizar la app
+const LV = '5.0'; // versión de los idiomas: la misma que APP_VER en index.html
 const FILES = [
   './',
   './index.html',
@@ -14,9 +15,23 @@ const FILES = [
   './icon-512-maskable.png'
 ];
 
+/* el idioma que ya usabas se guarda también en la versión nueva, para que abra sin conexión */
+async function langs() {
+  const out = [];
+  for (const k of await caches.keys()) {
+    for (const r of await (await caches.open(k)).keys()) {
+      const m = /\/(mch-(?:en|fr)\.js)$/.exec(new URL(r.url).pathname);
+      if (m) out.push('./' + m[1] + '?v=' + LV);
+    }
+  }
+  return [...new Set(out)];
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(VERSION).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting())
+    caches.open(VERSION)
+      .then((cache) => cache.addAll(FILES).then(langs).then((l) => Promise.all(l.map((u) => cache.add(u).catch(() => {})))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -44,7 +59,7 @@ self.addEventListener('fetch', (event) => {
         .then((res) => { if (res && res.ok) cache.put('./index.html', res.clone()); return res; })
         .catch(() => null);
       if (cached) { event.waitUntil(fresh); return cached; }
-      return (await fresh) || new Response('Sin conexión', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      return (await fresh) || new Response('Sin conexión · Offline · Hors connexion', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     })());
     return;
   }
