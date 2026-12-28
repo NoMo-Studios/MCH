@@ -3268,7 +3268,34 @@ function parse(buf){
     T[t.name]={idx,d};
   }
   const arm=new Uint8Array(blk(H.armw)),u8a=k=>new Uint8Array(blk(H[k])),u16=k=>new Uint16Array(blk(H[k])),uq=u16('uv'),uv=new Float32Array(uq.length);for(let i=0;i<uq.length;i++)uv[i]=uq[i]/65535;
-  return topo({nv,nb:H.nbody,base,quads:u16('quads'),uvq:u16('uvq'),uv,flags:u8a('flags'),armL:arm.subarray(0,nv),armR:arm.subarray(nv),F2:u8a('flags2'),elb:u8a('elb'),cla:u8a('cla'),axi:new Int8Array(blk(H.axi)),wri:u8a('wri'),hip:u8a('hip'),ank:u8a('ank'),off:u8a('off'),vol:new Int8Array(blk(H.vol)),hl:u8a('hl'),pony:H.pony,T,lm:H.lm,joints:H.joints,anchors:H.anchors});
+  return topo(dome({nv,nb:H.nbody,base,quads:u16('quads'),uvq:u16('uvq'),uv,flags:u8a('flags'),armL:arm.subarray(0,nv),armR:arm.subarray(nv),F2:u8a('flags2'),elb:u8a('elb'),cla:u8a('cla'),axi:new Int8Array(blk(H.axi)),wri:u8a('wri'),hip:u8a('hip'),ank:u8a('ank'),off:u8a('off'),vol:new Int8Array(blk(H.vol)),hl:u8a('hl'),pony:H.pony,T,lm:H.lm,joints:H.joints,anchors:H.anchors}));
+}
+/* redondea cómo crece la barriga: media gaussiana de cada vértice con sus vecinos, según el área que ocupan */
+function dome(A){
+  const V=A.base,n=A.nb,Q=A.quads,ar=new Float32Array(A.nv);let lo=1e9,hi=-1e9;for(let i=0;i<n;i++){const y=V[3*i+1];if(y<lo)lo=y;if(y>hi)hi=y}const H=hi-lo;
+  for(let f=0;f<Q.length;f+=4){const a=3*Q[f],b=3*Q[f+1],c=3*Q[f+2],d=3*Q[f+3],ux=V[c]-V[a],uy=V[c+1]-V[a+1],uz=V[c+2]-V[a+2],vx=V[d]-V[b],vy=V[d+1]-V[b+1],vz=V[d+2]-V[b+2],t=Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)/8;for(let k=0;k<4;k++)ar[Q[f+k]]+=t}
+  const I=[];for(let i=0;i<n;i++){const y=(V[3*i+1]-lo)/H;if((A.flags[i]&1)&&y>.40&&y<.80&&ar[i])I.push(i)}
+  const s=.044*H,R2=9*s*s,D=new Float32Array(A.nv*3),up=.028*H;
+  /* además, con barriga se borra el pliegue que trae la figura entre el ombligo y las costillas */
+  const HP=new Float32Array(A.nv),blurZ=(F,i)=>{let w=0,z=0;for(const j of I){const dx=V[3*i]-V[3*j],dy=V[3*i+1]-V[3*j+1],dz=V[3*i+2]-V[3*j+2],q=dx*dx+dy*dy+dz*dz;if(q>R2)continue;const g=Math.exp(-q/(2*s*s))*ar[j];w+=g;z+=g*F(j)}return z/w},
+    fr=I.filter(i=>V[3*i+2]>.2);for(const i of fr)HP[i]=V[3*i+2]-blurZ(j=>V[3*j+2],i);const HB=new Map(fr.map(i=>[i,HP[i]-blurZ(j=>HP[j],i)]));
+  for(const nm of ['belly-incr','belly-decr','abs-decr']){const t=A.T[nm];if(!t)continue;D.fill(0);t.idx.forEach((i,k)=>{D[3*i]=t.d[3*k];D[3*i+1]=t.d[3*k+1];D[3*i+2]=t.d[3*k+2]});
+    const J=I.filter(i=>D[3*i]||D[3*i+1]||D[3*i+2]),oi=[],od=[];
+    for(const i of I){let w=0,x=0,y=0,z=0,hit=false;for(const j of J){const dx=V[3*i]-V[3*j],dy=V[3*i+1]-V[3*j+1]-up,dz=V[3*i+2]-V[3*j+2];if(dx*dx+dy*dy+dz*dz<R2){hit=true;break}}if(!hit)continue;
+      for(const j of I){const dx=V[3*i]-V[3*j],dy=V[3*i+1]-V[3*j+1]-up,dz=V[3*i+2]-V[3*j+2],q=dx*dx+dy*dy+dz*dz;if(q>R2)continue;const g=Math.exp(-q/(2*s*s))*ar[j];w+=g;x+=g*D[3*j];y+=g*D[3*j+1];z+=g*D[3*j+2]}
+      if(!w)continue;x*=1.35/w;y*=1.35/w;z*=1.35/w;if(Math.abs(x)+Math.abs(y)+Math.abs(z)>.004){oi.push(i);od.push(x,y,z)}}
+    if(nm!=='belly-decr'){let mx=0;for(let k=0;k<oi.length;k++)mx=Math.max(mx,od[3*k+2]);oi.forEach((i,k)=>{const h=HB.get(i);if(h!=null&&od[3*k+2]>0)od[3*k+2]-=1.5*Math.min(1,1.6*od[3*k+2]/mx)*h})}
+    A.T[nm]={idx:Uint16Array.from(oi),d:Float32Array.from(od)}}
+  /* y el perfil de delante se suaviza de arriba abajo (se restan dos gaussianas: el ombligo se queda, la esquina se va) */
+  const S=[],J=[],W=[],C=[],win=(v,a,b,c,d)=>{const t=v<b?(v-a)/(b-a):v>c?(d-v)/(d-c):1,u=t<0?0:t>1?1:t;return u*u*(3-2*u)},sx=.012*H,s1=.010*H,s2=.042*H,zc=.15;
+  const K=[];for(let i=0;i<n;i++){const y=(V[3*i+1]-lo)/H;if((A.flags[i]&1)&&y>.40&&y<.80&&V[3*i+2]>zc&&Math.abs(V[3*i])<.13*H&&ar[i])K.push(i)}
+  for(const i of K){const y=(V[3*i+1]-lo)/H,w=win(y,.505,.575,.66,.73)*win(Math.abs(V[3*i])/H,-1,-.5,.055,.105);if(w<.01)continue;const js=[],g1=[],g2=[];let a=0,b=0;
+    for(const j of K){const dx=(V[3*i]-V[3*j])/sx,dy=V[3*i+1]-V[3*j+1];if(Math.abs(dx)>3||Math.abs(dy)>3*s2)continue;const h=Math.exp(-dx*dx/2)*ar[j],p=h*Math.exp(-dy*dy/(2*s1*s1)),q=h*Math.exp(-dy*dy/(2*s2*s2));js.push(j);g1.push(p);g2.push(q);a+=p;b+=q}
+    /* cerca de la punta se quita también la arista, y el hueco del ombligo se repone tal cual viene en la figura */
+    const e=win(y,.545,.575,.625,.655);let r=V[3*i+2];js.forEach((j,k)=>r-=g1[k]/a*V[3*j+2]);C.push(w*e*1.1*r);
+    S.push(i,J.length);js.forEach((j,k)=>{J.push(j);W.push(w*1.1*(g2[k]/b-(1-e)*g1[k]/a-(j===i?e:0)))})}
+  S.push(-1,J.length);A.bl={S:Int32Array.from(S),J:Uint16Array.from(J),W:Float32Array.from(W),C};
+  return A;
 }
 /* malla fina: una subdivisión de Catmull-Clark. La topología se calcula una vez; las posiciones, con cada cuerpo */
 function edgeMap(Q,n){
@@ -3389,6 +3416,7 @@ function build(A,m){
     for(const [mk,a] of tri3(p[0]))for(const [wk,b] of tri3(p[1]))addT(V,TG[`u-${mk}-${wk}`],a*b);
     const lean=cl(1-p[1]*1.4+0.35,0,1);for(const [mk,a] of tri3(p[0]))addT(V,TG[`p-${mk}`],a*0.6*lean);
     for(let j=2;j<PK.length;j++){const v=p[j];if(!v)continue;const k=PK[j],nm=k.startsWith('c-')?CORR[k.slice(2)]:k;{const t=TG[nm+(v>0?'-incr':'-decr')];if(t)addT(V,t,Math.abs(v))}}
+    {const q=k=>p[PK.indexOf(k)],b=cl(3*(max(0,q('belly'))+.5*max(0,q('c-waist'))+.3*max(0,-q('abs'))),0,1);if(b>.01){const {S,J,W,C}=A.bl,o=[];for(let k=0;S[k]>=0;k+=2){let z=C[k/2];for(let e=S[k+1];e<S[k+3];e++)z+=W[e]*V[3*J[e]+2];o.push(S[k],z*b)}for(let k=0;k<o.length;k+=2)V[3*o[k]+2]+=o[k+1]}}
     let lo=1e9,hi=-1e9;for(let i=0;i<A.nb;i++){const y=V[3*i+1];if(y<lo)lo=y;if(y>hi)hi=y}sc=Hm/((hi-lo)*0.1);
     for(let i=0;i<nv;i++){V[3*i]*=0.1*sc;V[3*i+1]=(V[3*i+1]-lo)*0.1*sc;V[3*i+2]*=0.1*sc}return V};
   const pose=V0=>{const V=V0.slice();
