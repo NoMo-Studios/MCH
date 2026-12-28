@@ -1,45 +1,42 @@
-MCH, tu libreta de entreno
-==========================
+MCH 6.0, tu libreta de entreno
+==============================
 
-CÓMO INSTALARLA GRATIS EN EL IPHONE
+SUBIR ESTA VERSIÓN
 
-1. Súbela a internet (gratis) con GitHub Pages. Mejor desde el ordenador:
-   - Entra en github.com y crea una cuenta si no tienes.
-   - Arriba a la derecha: "+" > New repository. Nombre: mch. Marca Public. Create repository.
-   - Pulsa "uploading an existing file" (o Add file > Upload files) y sube los 14 archivos
-     de esta carpeta, todos sueltos. Commit changes.
-     (mch-cuerpo-h.bin y mch-cuerpo-m.bin son la figura 3D; mch-en.js y mch-fr.js,
-     el inglés y el francés. Súbelos también.)
-   - Settings > Pages > Branch: main, carpeta / (root) > Save.
-   - En uno o dos minutos te dará tu dirección: https://TU-USUARIO.github.io/mch/
-   El repositorio es público, pero tus entrenos no: se guardan solo en tu iPhone.
+1. Entra en github.com, en el repositorio de MCH.
+2. Add file > Upload files, y arrastra los 18 archivos de esta carpeta, todos sueltos.
+3. Commit changes. En uno o dos minutos está en la dirección de siempre.
 
-2. En el iPhone, abre esa dirección en Safari.
-
-3. Toca el botón de compartir (o los tres puntos > Compartir) > "Añadir a pantalla de inicio".
-   Deja activado "Abrir como app web" y toca Añadir. Si quieres, cambia ahí el nombre.
-
-A partir de ahí se abre como una app, a pantalla completa y también sin cobertura.
+Quien ya la tiene no tiene que hacer nada: al abrir la app se actualiza sola, le pide un PIN
+de 6 números una vez, le hace elegir de la lista los ejercicios que tenga con otro nombre y le
+enseña las novedades.
 
 
-TUS DATOS
+ENTRAR
 
-- Se guardan solo en tu móvil. Solo si usas Amigos se comparten tus entrenos, tus días y tu racha
-  con los amigos que aceptes (servidor de Supabase en la Unión Europea).
-- Haz una copia de vez en cuando: Hoy > Ajustes > Exportar copia, y guárdala en Archivos o iCloud Drive.
-- Antes de borrar el icono o de cambiar de móvil, exporta una copia. En el móvil nuevo: Ajustes > Importar copia.
+- Quien ya la usaba conserva su usuario y solo elige su PIN.
+- Una persona nueva abre el enlace en el móvil, la instala (la pantalla le enseña cómo) y escribe su código.
+- En otro móvil: "Ya tengo cuenta", usuario y PIN. Vuelve todo.
+- En el navegador no se puede usar: solo instalarla. En el ordenador sale un QR para el móvil.
+- PIN olvidado: Ajustes > Cambiar el PIN, desde un móvil en el que ya estés dentro.
 
 
-PARA PROBARLA ANTES DE EMPEZAR
+CRÉDITOS DEL CUERPO 3D
 
-La primera vez que se abre, MCH da la bienvenida y pregunta sexo, altura y rutina.
-"Ver un ejemplo" carga una rutina y dos meses de entrenos inventados para curiosear.
-Cuando termines: Hoy > "Borrar y empezar", y eliges tu rutina.
+- Cuerpo: MakeHuman (dominio público, CC0).
+- Músculos: human-muscle-rig © 2026 Robin Neubauer, licencia CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/), adaptado de BodyParts3D, © The Database Center for
+  Life Science, licencia CC BY 4.0. La app ya lo dice en Ajustes > Acerca de MCH: no lo quites.
 
-Para pasársela a un amigo, basta con mandarle el enlace: cada uno tiene sus propios datos en su móvil.
+
+LOS DATOS
+
+- Se guardan en el móvil y, solos, en la cuenta de cada uno (servidor de Supabase en la Unión Europea).
+- Las fotos no salen del móvil. Si cambias de móvil, las fotos no pasan.
+- Los amigos ven los entrenos, la llama y la rutina. La rutina se puede ocultar en Amigos.
 
 
 SI ALGÚN DÍA CAMBIAS ALGO DE LA APP
 
-Sube los archivos nuevos a GitHub y cambia el número de VERSION en sw.js
-(por ejemplo, mch-1.22.0) para que el iPhone descargue la versión nueva.
+Sube los archivos nuevos y cambia el número de VERSION en sw.js (por ejemplo, mch-1.23.0)
+para que los móviles descarguen la versión nueva.
