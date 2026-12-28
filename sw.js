@@ -1,6 +1,6 @@
 /* MCH: guarda la app en el móvil para que abra al instante y sin conexión.
    Al cambiar cualquier archivo, sube la versión para que se actualice. */
-const VERSION = 'mch-1.22.2';
+const VERSION = 'mch-1.22.3';
 const ASSETS = 'mch-assets-4'; // el cuerpo 3D y su piel: no se borran al actualizar la app
 const LV = '6.0.1'; // versión de los idiomas: la misma que en index.html (?v=)
 const FILES = [
