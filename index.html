@@ -1628,7 +1628,7 @@ button.ex-note.on{white-space:normal}
 .sb:active{transform:scale(.92)}
 .mus-l:empty,.rec-sel:empty,.qz-s:empty{display:none}
 .mtip{display:none}
-.pair>div:focus-within>.mtip{display:block}
+.trio>div:focus-within>.mtip{display:block}
 .hcard .hc-r{flex:none;margin:0}
 .hf-cap{justify-content:flex-start;gap:4px}
 .help.ab b{display:block;color:var(--ink);font-weight:600}
@@ -1640,6 +1640,44 @@ button.ex-note.on{white-space:normal}
 .fx-l{margin-top:14px}.fx-n{margin:0}.top .fx-n{padding-right:10px}
 .fx-end .fx-big svg{width:72px;height:72px}
 .fx .fx-k{margin-top:22px}.fx .exf{margin-top:18px}
+/* ── que quepa: nada de deslizar por unos píxeles ──
+   --pt y --pb: lo que ocupan arriba y abajo la muesca y la barra. Las pantallas a altura completa miden justo el hueco. */
+:root{--pt:calc(var(--st) + 6px);--pb:calc(var(--sb) + 78px);--ph:calc(100dvh - var(--pt) - var(--pb))}
+#app.full{--pb:max(24px,calc(var(--sb) + 8px));--ph:calc(100dvh - var(--pt) - var(--pb))}
+#app{padding:var(--pt) 20px var(--pb)}#app.full{padding-bottom:var(--pb)}
+.onb,.qz,.ins,.gta{min-height:var(--ph)}
+.top+.gta,.top+.onb2,.top+.fx-end,.top+.tut-end{min-height:calc(var(--ph) - 48px)}
+/* si se pasa por poco, se junta un poco (fit1) o algo más (fit2); si ni así cabe, se queda como estaba */
+.fit1 .sec{margin-top:26px}.fit1 .sec.first{margin-top:14px}
+.fit1 .title{margin:2px 0 4px}
+.fit1 .row{min-height:54px;padding:7px 0}
+.fit1 .btn{min-height:52px}.fit1 .btn.text{min-height:44px}
+.fit1 .form-acts,.fit1 .w-end,.fit1 .nw .form-acts{margin-top:20px;gap:8px}
+.fit1 .field,.fit1 .trio .field,.fit1 .pair .field{margin-top:12px}.fit1 .form{margin-top:4px}
+.fit1 .field textarea{min-height:78px}
+.fit1 .chart{height:180px;margin-top:12px}.fit1 .kpi{margin-top:14px}
+.fit1 .rec-sel{min-height:0;margin-top:10px}.fit1 .heat-k{margin-top:12px}
+.fit1 .imp{padding:11px 14px}.fit1 .imp-d{margin-top:16px}.fit1 .imp-l{margin-top:7px;gap:7px}
+.fit1 .nw-l{margin-top:16px;gap:15px}
+.fit1 .stats{margin-top:18px}
+.fit1 .qz-fig{margin-top:14px}.fit1 .qz-chips{margin-top:12px}.fit1 .qz-foot{padding-top:16px}
+.fit1 .flv-f .fl{width:150px;height:175px}.fit1 .flv-n b{font-size:84px}.fit1 .flt{margin-top:20px;padding:14px 8px 11px}.fit1 .flv-p{margin-top:16px}
+.fit1 .foot{margin-top:24px}.fit1 .w-end{margin-top:18px}
+.fit2 .sec{margin-top:18px}.fit2 .sec.first{margin-top:8px}
+.fit2 .title{font-size:30px}
+.fit2 .row{min-height:48px;padding:4px 0}
+.fit2 .btn{min-height:48px}
+.fit2 .form-acts,.fit2 .w-end,.fit2 .nw .form-acts{margin-top:14px;gap:6px}
+.fit2 .field,.fit2 .trio .field,.fit2 .pair .field{margin-top:8px}
+.fit2 .field input,.fit2 .field select{min-height:46px;padding:9px 14px}
+.fit2 .field textarea{min-height:58px}
+.fit2 .chart{height:150px}
+.fit2 .rec-big .rf{max-width:138px}.fit2 .rec-big{margin-top:4px}
+.fit2 .imp{padding:8px 14px}.fit2 .imp-d{margin-top:11px}.fit2 .imp-l{margin-top:5px;gap:5px}
+.fit2 .nw-l{margin-top:12px;gap:10px}
+.fit2 .qz-fig>div,.fit2 .qz-fig>.rf{max-width:118px}.fit2 .qz-chips .chip{min-height:40px}.fit2 .qz-t{margin-top:12px;font-size:29px}
+.fit2 .flv-f .fl{width:122px;height:142px}.fit2 .flv-n b{font-size:68px}.fit2 .flt{margin-top:14px;padding:11px 8px 9px}.fit2 .flv-s{margin-top:5px}.fit2 .flv-p{margin-top:11px}
+.fit2 .qz-chips{gap:6px;margin-top:9px}.fit2 .qz-chips .chip{min-height:38px;padding:0 13px}
 </style>
 </head>
 <body>
@@ -1662,7 +1700,7 @@ button.ex-note.on{white-space:normal}
 (function(){var l=null,k='mch.lang';try{l=localStorage.getItem(k)}catch(e){}
 if(l!=='es'&&l!=='en'&&l!=='fr'){var n=(navigator.language||'es').slice(0,2).toLowerCase(),old=false;try{old=!!localStorage.getItem('mch.v1')}catch(e){}
 l=n==='es'||n==='ca'||n==='gl'||n==='eu'?'es':n==='en'||n==='fr'?n:old?'es':'en';if(n!==l)try{localStorage.setItem(k,l)}catch(e){}}
-window.MCH_LANG=l;if(l!=='es')document.write('<script src="mch-'+l+'.js?v=6.0"><\/script>')})();
+window.MCH_LANG=l;if(l!=='es')document.write('<script src="mch-'+l+'.js?v=6.0.1"><\/script>')})();
 </script>
 <script>
 {
@@ -1801,7 +1839,7 @@ function wDist(a,b,mx){
     if(lo>mx)return mx+1;p2=p;p=c}return p[m]}
 /* cuánto se parece lo escrito (t) a una palabra de la lista (w), de 0 a 1 */
 function wSim(t,w){
-  if(t===w)return 1;const n=t.length;if(w.startsWith(t))return n>2?.95:n>1?.8:.6;if(n>=5&&w.length>=4&&t.startsWith(w))return .85;
+  if(t===w)return 1;const n=t.length;if(n>4&&(t===w+'e'||w===t+'e'))return .98;if(w.startsWith(t))return n>2?.95:n>1?.8:.6;if(n>=5&&w.length>=4&&t.startsWith(w))return .85;
   const a=phon(t),b=phon(w);if(a===b)return .95;if(n>2&&b.startsWith(a))return .9;if(n<4)return 0;
   const mx=a.length<4?0:a.length<6?1:a.length<9?2:3;if(!mx)return 0;let d=wDist(a,b,mx),s=d<=mx?.88-.12*d:0;
   for(let k=-1;k<=1;k++){const L=a.length+k;if(L<3||L>=b.length)continue;d=wDist(a,b.slice(0,L),mx);if(d<=mx)s=Math.max(s,.82-.13*d)}
@@ -1825,7 +1863,7 @@ function libRank(q,lim,mus){
     for(const k of I){let b=0,bw='';for(const w of x.nw){const s=k.m.get(w)||0;if(s>b){b=s;bw=w}}for(const w of x.sw){const s=(k.m.get(w)||0)*.86;if(s>b){b=s;bw=''}}for(const w of x.mw){const s=(k.m.get(w)||0)*.6;if(s>b){b=s;bw=''}}if(bw)used.add(bw);if(b>.5)hit++;c+=b*k.idf}
     c/=tot;if(c<.3)continue;
     let sc=c*100+(hit===T.length?14:0)-(x.nw.length-used.size)*2.2+x.e[5]*1.3+(EXF[x.e[3]]||3)*.7;
-    if(x.nm===n||x.es===n)sc+=60;else if(x.sy.includes(n))sc+=48;else if(x.nm.startsWith(n))sc+=12;
+    if(x.nm===n||x.es===n)sc+=60;else if(x.sy.includes(n))sc+=48;else if(I.every((k,i)=>x.nw[i]&&(k.m.get(x.nw[i])||0)>=.9))sc+=x.nw.length===I.length?22:12;
     if(mus&&mus!=='Otro')sc+=x.e[2]===mus?10:-6;out.push({e:x.e,sc,c})}
   out.sort((a,b)=>b.sc-a.sc);const top=out.length?Math.max(...out.slice(0,5).map(o=>o.c)):0;
   return out.filter(o=>o.c>=Math.max(.3,top*.55)).slice(0,lim||60);
@@ -2235,7 +2273,7 @@ function musInfo(p,name,mus,help){
   return `<p class="help mus-l" id="${p}-musl" aria-live="polite">${esc(musLine(name,mus,show?H:[]))}</p><div class="field" id="${p}-helpw"${show?'':' hidden'}><span>${$t("También trabaja")} <span class="opt">${$t("(opcional, hasta 3)")}</span></span><div class="qz-chips mus-chips">${MUS_HELP.map(k=>`<button type="button" class="chip" data-act="mus-help" data-p="${p}" data-r="${k}" aria-pressed="${H.includes(k)}"${k===r?' hidden':''}>${REC_NAME[k]}</button>`).join('')}</div></div>`;
 }
 function musUI(p){
-  const nm=$('#'+p+'-name'),sel=$('#'+p+'-muscle'),w=$('#'+p+'-helpw'),l=$('#'+p+'-musl');if(!nm||!sel)return;
+  const nm=$('#'+p+'-name'),sel=$('#'+p+'-muscle'),w=$('#'+p+'-helpw'),l=$('#'+p+'-musl');if(!nm||!sel){if(p==='f')amtSync();return}
   const mus=sel.value,show=musHelpShow(nm.value,mus),r=recReg(mus);
   sel.classList.toggle('ph',!mus);
   if(w){w.hidden=!show;for(const b of w.querySelectorAll('.chip')){const own=+b.dataset.r===r;b.hidden=own;if(own)b.setAttribute('aria-pressed','false')}}
@@ -2409,6 +2447,12 @@ function backLabel(){
   return LABELS[p.v]||$t("Volver");
 }
 const cur=()=>nav[nav.length-1];
+/* si una pantalla se pasa por poco, junta las cosas hasta que quepa */
+function fitPage(){
+  app.classList.remove('fit1','fit2');const e=document.scrollingElement,over=()=>e.scrollHeight-innerHeight,o=over();
+  if(o<=0||o>innerHeight*.32)return;
+  app.classList.add('fit1');if(over()<=0)return;app.classList.add('fit2');if(over()>0)app.classList.remove('fit1','fit2');
+}
 function render(){
   for(const c of charts.values())if(c.ro)c.ro.disconnect();
   charts.clear();
@@ -2420,6 +2464,7 @@ function render(){
   tabsEl.hidden=!withTabs;
   app.classList.toggle('full',!withTabs);
   for(const b of tabsEl.querySelectorAll('[data-tab]'))b.setAttribute('aria-current',b.dataset.tab===root?'page':'false');
+  fitPage();
   updTabDot();
   tutCheck();
   newsCheck();
@@ -4222,11 +4267,10 @@ function vBodyEdit(c){
   const f=(id,label,val,unit,ph)=>`<label class="field"><span>${label}</span><span class="unit-in"><input id="${id}" inputmode="decimal" autocomplete="off" value="${val!=null?esc(unit===uk()?kgi(val):cmf(val)):''}" placeholder="${ph}"><i>${unit}</i></span></label>`;
   return `<div class="top">${backBtn($t("Cancelar"))}</div><h1 class="title">${e?$t("Editar registro"):$t("Nuevo registro")}</h1>
   <form class="form" data-form="body" novalidate>
-    <label class="field"><span>${$t("Fecha")}</span><input id="b-date" type="date" value="${esc(e?e.date:today)}" max="${today}" required></label>
-    ${f('b-weight',$t("Peso"),e&&e.weight,uk(),isLb()?'173':NF.format(78.5))}
+    <div class="pair"><label class="field"><span>${$t("Fecha")}</span><input id="b-date" type="date" value="${esc(e?e.date:today)}" max="${today}" required></label>${f('b-weight',$t("Peso"),e&&e.weight,uk(),isLb()?'173':NF.format(78.5))}</div>
     <p class="muted f-sep">${$t("Medidas (opcional)")}</p>
-    <div class="pair">${MEASURES.map(([k,l])=>`<div>${f('b-'+k,l,e&&e[k],um(),'')}<p class="mtip">${esc(MTIPS[k])}</p></div>`).join('')}</div>
-    <details class="mx"${e&&MEASX.some(([k])=>e[k]!=null)?' open':''}><summary>${$t("Más medidas")}${icon('chevDown','i chev')}</summary><div class="pair">${MEASX.map(([k,l])=>`<div>${f('b-'+k,l,e&&e[k],um(),'')}<p class="mtip">${esc(MTIPS[k])}</p></div>`).join('')}</div></details>
+    <div class="trio">${MEASURES.map(([k,l])=>`<div>${f('b-'+k,l,e&&e[k],um(),'')}<p class="mtip">${esc(MTIPS[k])}</p></div>`).join('')}</div>
+    <details class="mx"${e&&MEASX.some(([k])=>e[k]!=null)?' open':''}><summary>${$t("Más medidas")}${icon('chevDown','i chev')}</summary><div class="trio">${MEASX.map(([k,l])=>`<div>${f('b-'+k,l,e&&e[k],um(),'')}<p class="mtip">${esc(MTIPS[k])}</p></div>`).join('')}</div></details>
     <div class="form-acts"><button class="btn primary" type="submit">${$t("Guardar")}</button>${e?`<button class="btn soft danger" type="button" data-act="body-del" data-id="${escA(e.id)}">${$t("Borrar registro")}</button>`:''}</div>
   </form>`;
 }
@@ -4332,11 +4376,7 @@ function vItem(c){
     ${exField('f',ex,$t("Ejercicio"))}
     <div id="f-amt" data-k="${amtK(ex)}">${amtFields(ex,it)}</div>
     ${effField('f-eff',ex?ex.name:'',ex&&ex.eff)}
-    <div class="pair">
-      ${musSel('f',muscle,1)}
       <label class="field" id="f-incw"${mzOf(ex)&&mzOf(ex)!=='k'?' hidden':''}><span>${$t("Subida de peso")}</span><span class="sel"><select id="f-inc">${incSet().map(v=>`<option value="${v}"${v===inc||isLb()&&INCLB[v]===INCLB[inc]?' selected':''}>${INCO(v)}</option>`).join('')}</select>${icon('chevDown')}</span></label>
-    </div>
-    ${musInfo('f',ex?ex.name:'',muscle,ex&&ex.help)}
     <label class="field"><span>${$t("Nota")} <span class="opt">${$t("(opcional)")}</span></span><textarea id="f-note" rows="3" maxlength="200" placeholder="${$t("Asiento, agarre…")}">${esc(ex?ex.note:'')}</textarea></label>
     <div class="form-acts"><button class="btn primary" type="submit">${$t("Guardar")}</button>${it&&ex&&swapN(ex,day)?`<button class="btn soft" type="button" data-act="item-swap" data-day="${escA(day.id)}" data-id="${escA(it.id)}">${qi('swap')}${$t("Cambiar por otro")}</button>`:''}${it?`<button class="btn soft danger" type="button" data-act="del-item" data-day="${escA(day.id)}" data-id="${escA(it.id)}">${$t("Quitar de {0}",esc(day.name))}</button>`:''}</div>
   </form>`;
@@ -4355,11 +4395,7 @@ function vExEdit(c){
   <form class="form" data-form="exedit" novalidate>
     ${exField('e',e,$t("Ejercicio"))}
     ${e.lib?'':`<p class="help">${$t("Elige uno de la lista para compararte con tus amigos.")}</p>`}
-    <div class="pair">
-      ${musSel('e',e.muscle||'',!e.muscle||e.muscle==='Otro')}
       <label class="field"><span>${$t("Subida de peso")}</span><span class="sel"><select id="e-inc">${incSet().map(v=>`<option value="${v}"${v===e.inc||isLb()&&INCLB[v]===INCLB[e.inc]?' selected':''}>${INCO(v)}</option>`).join('')}</select>${icon('chevDown')}</span></label>
-    </div>
-    ${musInfo('e',e.name,e.muscle||'',e.help)}
     ${effField('e-eff',e.name,e.eff)}
     <label class="field"><span>${$t("Nota")} <span class="opt">${$t("(opcional)")}</span></span><textarea id="e-note" rows="3" maxlength="200" placeholder="${$t("Asiento, agarre…")}">${esc(e.note||'')}</textarea></label>
     <div class="form-acts"><button class="btn primary" type="submit">${$t("Guardar")}</button><button class="btn soft danger" type="button" data-act="del-ex" data-id="${escA(e.id)}">${$t("Borrar ejercicio")}</button></div>
@@ -5792,7 +5828,7 @@ function exResRows(q,act,px){
   return res.map(e=>`<li><button type="button" class="row" data-act="${act}" data-px="${px}" data-lib="${escA(e[0])}"><span class="main"><span class="t">${esc(e[1])}</span><span class="s">${esc(exSub(e))}</span></span></button></li>`).join('')||`<li class="muted pad">${$t("Prueba con otra palabra.")}</li>`;
 }
 function exFieldRes(inp){if(!inp)return;const px=inp.dataset.px,ul=$('#'+px+'-res');if(!ul)return;const h=px==='x'?fixRes(inp.value):exResRows(inp.value,'exf-pick',px);ul.innerHTML=h;ul.hidden=!h}
-function exFromField(px,name,mus){
+function exFromField(px,name){
   const pk=($('#'+px+'-name')||{}).dataset.pick||'';let ex=null;
   if(pk.startsWith('L:'))ex=libEx(pk.slice(2));else if(pk.startsWith('I:'))ex=S.ex[pk.slice(2)]||null;
   if(!ex){const k=libExact(name);if(k)ex=libEx(k)}
@@ -7339,11 +7375,9 @@ const FORMS={
     const name=$('#f-name').value.trim().replace(/\s+/g,' ');
     if(!name){$('#f-name').focus();return toast($t("Busca el ejercicio y elígelo de la lista."))}
     const A=amtRead(amtEx());if(!A)return;
-    const mus=$('#f-muscle').value;
-    if(!mus){$('#f-muscle').focus();return toast($t("Elige qué músculo trabaja."))}
-    let ex=exFromField('f',name,mus);
+    const ex=exFromField('f',name);
     if(!ex){$('#f-name').focus();exFieldRes($('#f-name'));return toast($t("Elige el ejercicio de la lista."))}
-    ex.muscle=mus;musHelpSave('f',ex);ex.inc=toNum($('#f-inc').value)||2.5;ex.note=fromUI($('#f-note').value.trim(),ex.note);
+    ex.inc=toNum($('#f-inc').value)||2.5;ex.note=fromUI($('#f-note').value.trim(),ex.note);
     if(!effAuto(ex.name))ex.eff=$('#f-eff').value;
     if(c.id){const it=day.items.find(x=>x.id===c.id);if(it){delete it.u;Object.assign(it,{ex:ex.id},A)}}
     else day.items.push(Object.assign({id:uid(),ex:ex.id},A));
@@ -7352,7 +7386,6 @@ const FORMS={
   exedit:()=>{
     const c=cur(),e=S.ex[c.id];if(!e)return back();
     const inp=$('#e-name'),name=inp.value.trim().replace(/\s+/g,' '),pk=inp.dataset.pick||'';
-    const mus=$('#e-muscle').value;if(!mus){$('#e-muscle').focus();return toast($t("Elige qué músculo trabaja."))}
     let t=e;
     if(pk.startsWith('L:')){if(pk.slice(2)!==e.lib)t=exLinkTo(e,pk.slice(2))}
     else if(pk.startsWith('I:')){const o=S.ex[pk.slice(2)];if(o&&o!==e){exMerge(e.id,o.id);t=o}}
@@ -7362,7 +7395,7 @@ const FORMS={
       if(k)t=exLinkTo(e,k);
       else{inp.focus();exFieldRes(inp);return toast($t("Elige el ejercicio de la lista."))}
     }
-    if(!effAuto(t.name))t.eff=$('#e-eff').value;t.muscle=t.lib&&t!==e?t.muscle:mus;musHelpSave('e',t);t.inc=toNum($('#e-inc').value)||2.5;const nt=fromUI($('#e-note').value.trim(),e.note);if(nt||t===e)t.note=nt;
+    if(!effAuto(t.name))t.eff=$('#e-eff').value;t.inc=toNum($('#e-inc').value)||2.5;const nt=fromUI($('#e-note').value.trim(),e.note);if(nt||t===e)t.note=nt;
     save();back();toast(t!==e?`${$t("Unido con {0}. Tu historial está junto",t.name)}`:$t("Ejercicio guardado"));
   },
   age:()=>{const v=Math.round(toNum($('#age-val').value));if(!(v>=12&&v<=100)){$('#age-val').focus();return toast($t("Escribe tu edad en años."))}S.byear=new Date().getFullYear()-v;save();closeSheet();renderKeep();toast($t("Edad guardada"))},
@@ -7658,7 +7691,7 @@ if(cur().v==='workout')scrollTo(0,S.draft.y||0);
 else if(cur().v==='hoy'&&nav.length===1)storyCheck();
 if(isApp()){setTimeout(()=>{socByeRetry();socSync();accBoot()},700);addEventListener('online',()=>socSync({force:true}))}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
-  addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(MX)return fetch('mch-'+LANG+'.js?v=6.0')}).catch(()=>{})});
+  addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(MX)return fetch('mch-'+LANG+'.js?v=6.0.1')}).catch(()=>{})});
 }
 }
 </script>
