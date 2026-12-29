@@ -1,8 +1,8 @@
 /* MCH: guarda la app en el móvil para que abra al instante y sin conexión.
    Al cambiar cualquier archivo, sube la versión para que se actualice. */
-const VERSION = 'mch-1.24.1';
+const VERSION = 'mch-1.25.1';
 const ASSETS = 'mch-assets-4'; // el cuerpo 3D, su piel y los dibujos: no se borran al actualizar la app
-const LV = '6.0.4'; // versión de los idiomas: la misma que en index.html (?v=)
+const LV = '6.0.5'; // versión de los idiomas: la misma que en index.html (?v=)
 const FILES = [
   './',
   './index.html',
@@ -20,7 +20,7 @@ async function langs() {
   const out = [];
   for (const k of await caches.keys()) {
     for (const r of await (await caches.open(k)).keys()) {
-      const m = /\/(mch-(?:en|fr)\.js)$/.exec(new URL(r.url).pathname);
+      const m = /\/(mch-(?:en|fr|de)\.js)$/.exec(new URL(r.url).pathname);
       if (m) out.push('./' + m[1] + '?v=' + LV);
     }
   }
