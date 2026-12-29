@@ -4,7 +4,7 @@ MCH 6.0, tu libreta de entreno
 SUBIR ESTA VERSIÓN
 
 1. Entra en github.com, en el repositorio de MCH.
-2. Add file > Upload files, y arrastra los 18 archivos de esta carpeta, todos sueltos.
+2. Add file > Upload files, y arrastra los 20 archivos de esta carpeta, todos sueltos.
 3. Commit changes. En uno o dos minutos está en la dirección de siempre.
 
 Quien ya la tiene no tiene que hacer nada: al abrir la app se actualiza sola, le pide un PIN
@@ -21,7 +21,7 @@ ENTRAR
 - PIN olvidado: Ajustes > Cambiar el PIN, desde un móvil en el que ya estés dentro.
 
 
-CRÉDITOS DEL CUERPO 3D
+CRÉDITOS DEL CUERPO 3D Y LOS DIBUJOS
 
 - Cuerpo: MakeHuman (dominio público, CC0).
 - Músculos: human-muscle-rig © 2026 Robin Neubauer, licencia CC BY 4.0
