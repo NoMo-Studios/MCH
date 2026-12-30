@@ -1,8 +1,8 @@
-/* MCH: guarda la app en el móvil para que abra al instante y sin conexión.
+/* MCH Strong: guarda la app en el móvil para que abra al instante y sin conexión.
    Al cambiar cualquier archivo, sube la versión para que se actualice. */
-const VERSION = 'mch-1.25.1';
+const VERSION = 'mch-1.28.0';
 const ASSETS = 'mch-assets-4'; // el cuerpo 3D, su piel y los dibujos: no se borran al actualizar la app
-const LV = '6.0.5'; // versión de los idiomas: la misma que en index.html (?v=)
+const LV = '6.0.6'; // versión de los idiomas: la misma que en index.html (?v=)
 const FILES = [
   './',
   './index.html',
@@ -39,6 +39,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== ASSETS).map((k) => caches.delete(k))))
+      .then(() => caches.open(ASSETS)).then((c) => Promise.all(['./mch-dibujos.bin', './mch-dibujos-2.bin'].map((f) => c.delete(f)))) // los dibujos de antes
       .then(() => self.clients.claim())
   );
 });
@@ -64,21 +65,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Los dibujos grandes: si están guardados se corta el trozo que se pide; si no, se pide a internet.
-  if (/\/mch-dibujos-2\.bin$/.test(url.pathname)) {
+  // Los movimientos de los ejercicios: si están guardados se corta el trozo que se pide; si no, se pide a internet.
+  if (/\/mch-movimientos\.bin$/.test(url.pathname)) {
     event.respondWith((async () => {
-      const cache = await caches.open(ASSETS), hit = await cache.match('./mch-dibujos-2.bin');
+      const cache = await caches.open(ASSETS), hit = await cache.match('./mch-movimientos.bin');
       const m = /^bytes=(\d+)-(\d+)$/.exec(req.headers.get('range') || '');
       if (hit && m) return new Response((await hit.blob()).slice(+m[1], +m[2] + 1), { status: 206, headers: { 'Content-Type': 'application/octet-stream' } });
       if (hit) return hit;
       const res = await fetch(req);
-      if (res.status === 200) { const copy = res.clone(); event.waitUntil(cache.put('./mch-dibujos-2.bin', copy).catch(() => {})); }
+      if (res.status === 200) { const copy = res.clone(); event.waitUntil(cache.put('./mch-movimientos.bin', copy).catch(() => {})); }
       return res;
     })());
     return;
   }
 
-  const store = /\/mch-(cuerpo|piel|cara|dibujos)/.test(url.pathname) ? ASSETS : VERSION;
+  const store = /\/mch-(cuerpo|piel|cara|ejercicios)/.test(url.pathname) ? ASSETS : VERSION;
   event.respondWith(
     caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       if (res && res.ok) { const copy = res.clone(); caches.open(store).then((c) => c.put(req, copy)); }
@@ -91,7 +92,7 @@ self.addEventListener('fetch', (event) => {
 self.addEventListener('push', (event) => {
   let n = {};
   try { n = event.data.json().notification || {}; } catch (e) {}
-  event.waitUntil(self.registration.showNotification(n.title || 'MCH', {
+  event.waitUntil(self.registration.showNotification(n.title || 'MCH Strong', {
     body: n.body || '', tag: n.tag || 'mch', renotify: true, icon: './icon-192.png', vibrate: [220, 90, 220], data: { url: n.navigate || './' }
   }));
 });

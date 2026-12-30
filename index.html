@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MCH</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>MCH Strong</title>
 <meta name="description" content="Tu libreta de entreno: rutina, pesos y progreso.">
 <meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="MCH">
+<meta name="apple-mobile-web-app-title" content="MCH Strong">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
@@ -47,12 +47,11 @@ LAYOUT: una columna alineada a la izquierda; las acciones abajo, donde llega el 
   --rf-mus:#363634;--rf-ol:#4E4E4B;
   --seg-on:#3A3A3A;--scrim:rgba(0,0,0,.62);--shadow:0 -1px 0 rgba(255,255,255,.07);
 }}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}
 html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:17px/1.4 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
-button{background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-label{touch-action:manipulation}
+button{background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-user-select:none;user-select:none}
 p{margin:0}
 [hidden]{display:none!important}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -123,7 +122,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .list>li:last-child{border-bottom:0}
 .row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 0;text-align:left;color:var(--ink);transition:opacity 160ms ease}
 button.row:active{opacity:.5}
-.row .main{flex:1;display:grid;gap:2px}
+.row .main{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
 .row .t{font-weight:600}
 .row .s{font-size:15px;color:var(--ink-2)}
 .row .num{font:400 17px var(--display);white-space:nowrap}
@@ -395,7 +394,7 @@ span.cam-ic{background:none}
 .vs-n small,.tl-v small{font:500 14px var(--text);color:var(--ink-2);margin-left:5px}
 .seg.sx{margin-top:8px}
 .onb{min-height:calc(100dvh - var(--st) - 60px);display:flex;flex-direction:column;padding-top:8vh}
-.onb-logo{font:700 15px var(--display);letter-spacing:.12em;color:var(--ink-2)}
+.onb-logo{font:700 16px var(--display);letter-spacing:.01em;white-space:nowrap;color:var(--ink-2)}
 .onb-t{font:700 38px/1.08 var(--display);margin:12px 0 0;letter-spacing:-.01em}
 .onb-f{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:22px}
 .onb-f li{display:flex;gap:16px;align-items:flex-start}
@@ -423,7 +422,7 @@ span.cam-ic{background:none}
 .qz-days.c3 .qz-day,.qz-days.c4 .qz-day{aspect-ratio:1/1.05}
 .sq-cta{display:flex;align-items:center;gap:14px;width:100%;margin-top:22px;padding:14px 16px;border-radius:18px;background:var(--field);color:var(--ink);text-align:left;transition:transform 160ms var(--ease-out)}
 .sq-cta:active{transform:scale(.98)}
-.sq-cta .main{flex:1;display:grid;gap:2px}
+.sq-cta .main{flex:1;min-width:0;display:grid;gap:2px}
 .sq-cta .t{font-weight:600;font-size:16px}
 .sq-cta .s{font-size:14px;color:var(--ink-2)}
 .sq-cta .chev{color:var(--ink-3)}
@@ -516,7 +515,7 @@ html.nb-on .wprog{top:calc(var(--st) + 44px)}
 .qz-tip .i{flex:none;width:17px;height:17px;margin-top:1px}
 .qz-unban{display:grid;margin-top:6px}
 .sw-list{margin:8px 0 0}
-.onb-hd{margin:-15px 0;display:flex;align-items:center;justify-content:space-between}.onb-hd .onb-logo{margin:0}.lang-l{display:flex;margin:0 -8px 0 0}.lang-l button{min-height:44px;padding:0 8px;font-size:14px;color:var(--ink-2)}.lang-l button[aria-pressed="true"]{color:var(--ink);font-weight:600}
+.onb-hd{margin:-15px 0;display:flex;align-items:center;justify-content:space-between}.onb-hd .onb-logo{margin:0}.lang-l{display:flex;margin:0 -8px 0 0}.lang-l button{min-height:44px;min-width:38px;padding:0 6px;font-size:14px;color:var(--ink-2)}.lang-l button[aria-pressed="true"]{color:var(--ink);font-weight:600}
 .unit-ft{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 /* elegir tu semana */
 .wk-l{display:grid;gap:12px;margin-top:24px}
@@ -633,7 +632,7 @@ span.chip{display:inline-flex;align-items:center;min-height:26px;padding:0 11px;
 .qz-dayc{border-radius:18px;background:var(--field);padding:0 16px}
 .qz-dayc summary,.qz-why summary{display:flex;align-items:center;gap:12px;min-height:66px;list-style:none;cursor:pointer}
 .qz-dayc summary::-webkit-details-marker,.qz-why summary::-webkit-details-marker{display:none}
-.qz-dayc summary .main{flex:1;display:grid;gap:2px}
+.qz-dayc summary .main{flex:1;min-width:0;display:grid;gap:2px}
 .qz-dayc summary .t{font-weight:600;font-size:16px}
 .qz-dayc summary .s{font-size:14px;color:var(--ink-2)}
 .qz-dayc .chev,.qz-why .chev{transition:transform 200ms var(--ease-out);color:var(--ink-3)}
@@ -802,9 +801,9 @@ button.ng-r:active{transform:scale(.98)}
 .tpls{list-style:none;margin:18px 0 4px;padding:0;display:grid;gap:8px}
 .tpl{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border-radius:16px;background:var(--field);text-align:left;transition:transform 160ms var(--ease-out)}
 .tpl:active{transform:scale(.98)}
-.tpl .main{flex:1;min-width:0;display:grid;gap:2px}
+.tpl .main{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
 .tpl .t{font-weight:600;font-size:17px}.tpl .s{font-size:14px;color:var(--ink-2)}
-.tpl-n{display:grid;justify-items:center;font:700 26px/1 var(--display);width:44px}
+.tpl-n{display:grid;justify-items:center;font:700 26px/1 var(--display);min-width:44px}
 .tpl-n i{font:400 12px var(--text,inherit);font-style:normal;color:var(--ink-2);margin-top:2px}
 .ph-grid{align-items:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .ph{display:block;position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--field);transition:transform 160ms var(--ease-out)}
@@ -934,7 +933,7 @@ button.ng-r:active{transform:scale(.98)}
 .hcard:active{transform:scale(.98)}
 .hc-fig{--bg:var(--field);flex:none;width:52px;min-height:20px;display:grid;place-items:center}
 .hc-fig .rf{width:52px;height:auto}
-.hc-m{flex:1;min-width:0;display:grid;gap:2px}
+.hc-m{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
 .hc-t{font-weight:600;font-size:16px;line-height:1.25}
 .hc-s{font-size:14px;color:var(--ink-2)}
 .hc-k{font-size:13px;color:var(--ink-2)}
@@ -1051,7 +1050,8 @@ svg.spark circle{fill:var(--blue)}
 /* Rutina y formularios */
 .day-block{margin-top:34px}
 .day-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.day-name{display:grid;gap:2px;text-align:left;padding-top:8px}
+.day-name{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;text-align:left;padding-top:8px}
+.day-head>.link,.day-head>.btn{flex:none;white-space:nowrap}
 .day-name .muted{font-size:15px}
 .item-row{display:flex;align-items:center}
 .item-row .row{flex:1}
@@ -1216,7 +1216,7 @@ button.rk-r:active{opacity:.55}
 .h2h{list-style:none;margin:8px 0 0;padding:0}
 .h2h>li{padding:16px 0;border-bottom:1px solid var(--line)}
 .h2h>li:last-child{border-bottom:0}
-.h2h-x{margin:0 0 6px;font-weight:600;font-size:16px}
+.h2h-x{display:flex;align-items:center;gap:12px;margin:0 0 8px;font-weight:600;font-size:16px;line-height:1.25}.h2h-x>span:last-child{min-width:0}
 .h2h-b{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:6px;font-size:14px;color:var(--ink-2)}
 .h2h-w{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h2h-b.me .h2h-w{color:var(--ink);font-weight:600}
@@ -1243,7 +1243,7 @@ button.rk-r:active{opacity:.55}
 .plain{list-style:none;margin:12px 0 0;padding:0}
 .plain li{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
 .plain li:last-child{border-bottom:0}
-.plain .grow{flex:1}
+.plain .grow{flex:1;min-width:0}
 .plain .num{font:400 16px var(--display);white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none;align-self:center}
 .toast{position:fixed;left:50%;bottom:calc(96px + var(--sb));z-index:60;width:max-content;max-width:calc(100vw - 40px);transform:translate(-50%,8px);opacity:0;pointer-events:none;background:var(--ink);color:var(--on-ink);padding:12px 18px;border-radius:14px;font-size:15px;font-weight:600;text-align:center;transition:opacity 200ms ease,transform 200ms var(--ease-out)}
@@ -1642,10 +1642,13 @@ button.ex-note.on{white-space:normal}
 .fx .fx-k{margin-top:22px}.fx .exf{margin-top:18px}
 /* dibujos de los ejercicios */
 :root{--xd:#EDEDEA}
-@media (prefers-color-scheme:dark){:root{--xd:#38383B}}
-.xd{flex:none;display:block;width:56px;height:56px;border-radius:14px;background:var(--xd);overflow:hidden;transition:transform 160ms var(--ease-out)}
+@media (prefers-color-scheme:dark){:root{--xd:#38383B}.dv-s{filter:brightness(.9)}}
+.xd{position:relative;flex:none;display:block;width:56px;height:56px;border-radius:14px;background:var(--xd);overflow:hidden;transition:transform 160ms var(--ease-out)}
 .xd img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-select:none;user-select:none;pointer-events:none}
 .xd[data-act]:active{transform:scale(.95)}
+.xm{position:absolute;right:4px;bottom:4px;display:grid;place-items:center;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#1C1C1E;color:#fff;font:700 10px/1 var(--text);pointer-events:none}
+.xm svg{width:10px;height:10px;margin:0 -2px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.sx-d{display:flex;align-items:center;gap:14px}.sx-m{flex:1;min-width:0}.sx-h{display:flex;align-items:center;gap:12px;margin-bottom:6px}.sx-h .ex-name{flex:1;min-width:0}
 .xd.s{width:44px;height:44px;border-radius:12px}
 .xd.l{width:84px;height:84px;border-radius:20px}
 .row:has(>.xd){min-height:72px;padding:8px 0}
@@ -1657,15 +1660,15 @@ button.ex-note.on{white-space:normal}
 .dv:focus{outline:none}.dv.on{opacity:1}
 .dv-c{width:min(100%,340px);padding:16px;border-radius:28px;background:var(--raised);text-align:center;transform:scale(.96);transition:transform 220ms var(--ease-out)}
 .dv.on .dv-c{transform:none}
-.dv-s{position:relative;aspect-ratio:1;border-radius:18px;background:var(--xd);overflow:hidden}
-.dv-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.dv-s.two img:last-child{animation:dvB 2.6s linear infinite}.dv-s.two img:first-child{animation:dvA 2.6s linear infinite}
-@keyframes dvA{0%,40%{opacity:1}48%,92%{opacity:0}100%{opacity:1}}
-@keyframes dvB{0%,40%{opacity:0}48%,92%{opacity:1}100%{opacity:0}}
+.dv-s{position:relative;aspect-ratio:1;border-radius:18px;background:#EDEDEA;overflow:hidden}
+.dv-s img,.dv-s video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.dv-s video{opacity:0;transition:opacity 160ms var(--ease-out)}.dv-s.on video{opacity:1}
+.dv-s video::-webkit-media-controls{display:none!important}
+.dv-s .xm{right:12px;bottom:12px;min-width:28px;height:28px;padding:0 6px;border-radius:14px;font-size:14px}.dv-s .xm svg{width:17px;height:17px}
 .dv-n{margin:16px 0 0;font:700 21px/1.2 var(--display);overflow-wrap:anywhere}
 .dv-m{margin:4px 0 16px;color:var(--ink-2);font-size:15px}
 .dv .btn{width:100%}
-@media (prefers-reduced-motion:reduce){.dv,.dv-c,.xd{transition:none}.dv-s.two{aspect-ratio:2/1.1}.dv-s.two img{animation:none;width:50%}.dv-s.two img:last-child{left:50%}}
+@media (prefers-reduced-motion:reduce){.dv,.dv-c,.xd,.dv-s video{transition:none}}
 /* cronómetro de descanso */
 .w-tb{display:flex;align-items:center;gap:8px;margin-right:10px}.w-tb .og-b{margin-right:0}
 .rs-b{display:grid;place-items:center;position:relative;width:44px;height:36px;border-radius:18px;background:var(--field);color:var(--ink-2);transition:background-color 200ms ease,color 200ms ease,transform 160ms var(--ease-out)}
@@ -1751,6 +1754,9 @@ button.ex-note.on{white-space:normal}
 .fit2 .qz-fig>div,.fit2 .qz-fig>.rf{max-width:118px}.fit2 .qz-chips .chip{min-height:40px}.fit2 .qz-t{margin-top:12px;font-size:29px}
 .fit2 .flv-f .fl{width:122px;height:142px}.fit2 .flv-n b{font-size:68px}.fit2 .flt{margin-top:14px;padding:11px 8px 9px}.fit2 .flv-s{margin-top:5px}.fit2 .flv-p{margin-top:11px}
 .fit2 .qz-chips{gap:6px;margin-top:9px}.fit2 .qz-chips .chip{min-height:38px;padding:0 13px}
+/* pantallas de 320: que ningún número toque al de al lado ni se parta una palabra */
+.pm-v small{display:inline-block}
+@media (max-width:340px){.stats .stat .v{font-size:24px}.md-l{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -1773,7 +1779,7 @@ button.ex-note.on{white-space:normal}
 (function(){var l=null,k='mch.lang';try{l=localStorage.getItem(k)}catch(e){}
 if(!/^(es|en|fr|de)$/.test(l)){var n=(navigator.language||'es').slice(0,2).toLowerCase(),old=false;try{old=!!localStorage.getItem('mch.v1')}catch(e){}
 l=n==='es'||n==='ca'||n==='gl'||n==='eu'?'es':/^(en|fr|de)$/.test(n)?n:old?'es':'en';if(n!==l)try{localStorage.setItem(k,l)}catch(e){}}
-window.MCH_LANG=l;if(l!=='es')document.write('<script src="mch-'+l+'.js?v=6.0.5"><\/script>')})();
+window.MCH_LANG=l;if(l!=='es')document.write('<script src="mch-'+l+'.js?v=6.0.6"><\/script>')})();
 </script>
 <script>
 {
@@ -2843,7 +2849,7 @@ function vSession(c){
     h+=`<div class="rec-big sx-fig"><div>${recFig('f',T,0,0)}</div><div>${recFig('b',T,0,0)}</div></div>`;
     h+=`<div class="stats">${stat(String(sets),$t("Series"))}${statTon(vol)}${stat(mn>=5?`${$t("{0} min",mn)}`:String(s.entries.length),mn>=5?$t("Duración"):(s.entries.length===1?$t("Ejercicio"):$t("Ejercicios")))}</div>`;}
   const rs=new Set(c.edit?[]:recordsSince(s.start).filter(r=>r.t===s.start).map(r=>r.ex));
-  h+=`<div class="sec first">${src.entries.map((en,i)=>`<section class="sx"><h2 class="ex-name">${esc(exName(en.ex))}${rs.has(en.ex)?`<span class="hc-r" role="img" aria-label="${$t("Récord")}">${icon('medal')}</span>`:''}</h2>${c.edit?en.sets.map((st,j)=>st.m?`<div class="eset mzs" data-i="${i}" data-j="${j}"><span class="n">${j+1}</span>${mField(st.m,EXMW.has(exKey(S.ex[en.ex]))).map(f=>`<input class="mz" data-f="${f}" data-m="${st.m}" inputmode="decimal" autocomplete="off" aria-label="${$t("{0}, serie {1}",mHead(st.m,f),j+1)}" value="${esc(mVal(st.m,f,st[f]||0))}">`).join('<span class="x" aria-hidden="true">·</span>')}<button class="ibtn" data-act="tmp-del-set" data-i="${i}" data-j="${j}" aria-label="${$t("Quitar la serie {0}",j+1)}">${icon('minus')}</button></div>`:`<div class="eset" data-i="${i}" data-j="${j}"><span class="n">${j+1}</span><input class="w" inputmode="decimal" autocomplete="off" aria-label="${$t("Peso de la serie {0}",j+1)}" value="${esc(kgi(st.w))}"><span class="x" aria-hidden="true">×</span><input class="r" inputmode="numeric" autocomplete="off" aria-label="${$t("Repeticiones de la serie {0}",j+1)}" value="${esc(st.r)}"><button class="ibtn" data-act="tmp-del-set" data-i="${i}" data-j="${j}" aria-label="${$t("Quitar la serie {0}",j+1)}">${icon('minus')}</button></div>`).join(''):`<div class="toks"><span class="tk">${esc(setsTxt(en.sets))}</span></div>`}</section>`).join('')}</div>`;
+  h+=`<div class="sec first">${src.entries.map((en,i)=>`<section class="sx${c.edit?'':' sx-d'}">${c.edit?'<div class="sx-h">':''}${dib(S.ex[en.ex],c.edit?'s':'')}${c.edit?'':'<div class="sx-m">'}<h2 class="ex-name">${esc(exName(en.ex))}${rs.has(en.ex)?`<span class="hc-r" role="img" aria-label="${$t("Récord")}">${icon('medal')}</span>`:''}</h2>${c.edit?'</div>':''}${c.edit?en.sets.map((st,j)=>st.m?`<div class="eset mzs" data-i="${i}" data-j="${j}"><span class="n">${j+1}</span>${mField(st.m,EXMW.has(exKey(S.ex[en.ex]))).map(f=>`<input class="mz" data-f="${f}" data-m="${st.m}" inputmode="decimal" autocomplete="off" aria-label="${$t("{0}, serie {1}",mHead(st.m,f),j+1)}" value="${esc(mVal(st.m,f,st[f]||0))}">`).join('<span class="x" aria-hidden="true">·</span>')}<button class="ibtn" data-act="tmp-del-set" data-i="${i}" data-j="${j}" aria-label="${$t("Quitar la serie {0}",j+1)}">${icon('minus')}</button></div>`:`<div class="eset" data-i="${i}" data-j="${j}"><span class="n">${j+1}</span><input class="w" inputmode="decimal" autocomplete="off" aria-label="${$t("Peso de la serie {0}",j+1)}" value="${esc(kgi(st.w))}"><span class="x" aria-hidden="true">×</span><input class="r" inputmode="numeric" autocomplete="off" aria-label="${$t("Repeticiones de la serie {0}",j+1)}" value="${esc(st.r)}"><button class="ibtn" data-act="tmp-del-set" data-i="${i}" data-j="${j}" aria-label="${$t("Quitar la serie {0}",j+1)}">${icon('minus')}</button></div>`).join(''):`<div class="toks"><span class="tk">${esc(setsTxt(en.sets))}</span></div></div>`}</section>`).join('')}</div>`;
   h+=c.edit?`<div class="form-acts"><button class="btn primary" data-act="session-save">${$t("Guardar cambios")}</button><button class="btn soft" data-act="session-cancel">${$t("Cancelar")}</button></div>`
     :`${ogRow(s)}<div class="form-acts"><button class="btn soft" data-act="session-edit">${$t("Editar entreno")}</button><button class="btn text danger" data-act="session-del">${$t("Borrar entreno")}</button></div>`;
   return h;
@@ -4308,7 +4314,7 @@ async function camStart(){
     if(cur().v!=='camera'||!document.body.contains(v)){st.getTracks().forEach(t=>t.stop());return}
     CAM.stream=st;v.srcObject=st;await v.play().catch(()=>{});err.hidden=true;
   }catch(e){
-    err.hidden=false;err.innerHTML=`<p>${$t("No se ha podido abrir la cámara.")}</p><p class="muted">${$t("Si al pedir permiso elegiste «No permitir», actívalo en los Ajustes del móvil, en Safari, Cámara. Después cierra MCH y vuelve a abrirla.")}</p>`;
+    err.hidden=false;err.innerHTML=`<p>${$t("No se ha podido abrir la cámara.")}</p><p class="muted">${$t("Si al pedir permiso elegiste «No permitir», actívalo en los Ajustes del móvil, en Safari, Cámara. Después cierra MCH Strong y vuelve a abrirla.")}</p>`;
     const b=document.querySelector('.cam-shut');if(b)b.disabled=true;
   }
 }
@@ -4388,7 +4394,7 @@ function vBodyEdit(c){
 let onbStep=0;
 function vWelcome(){
   const T=new Float32Array(REC_N);
-  return `<div class="onb"><div class="onb-hd"><p class="onb-logo">MCH</p>${langBtns()}</div>
+  return `<div class="onb"><div class="onb-hd"><p class="onb-logo">${$t("MCH Strong")}</p>${langBtns()}</div>
   <div class="qz-fig lit onb-fig" aria-hidden="true">${recFig('f',T,0,0,1)}${recFig('b',T,0,0,1)}</div>
   <h1 class="onb-t">${$t("Tu rutina, hecha para ti.")}</h1>
   <p class="onb-p">${$t("Unas preguntas y la tienes.")}</p>
@@ -4406,7 +4412,7 @@ function vSettings(){
     <ul class="list"><li><button class="row" data-act="who" data-edit="1"><span class="main"><span class="t">${$t("Nombre")}</span></span><span class="num">${S.name?esc(S.name):$t("Añadir")}</span>${icon('right','i chev')}</button></li><li><button class="row" data-act="measure" data-k="height"><span class="main"><span class="t">${$t("Altura")}</span></span><span class="num">${S.height?hFmt(S.height):$t("Añadir")}</span>${icon('right','i chev')}</button></li><li><button class="row" data-act="lang"><span class="main"><span class="t">${$t("Idioma")}</span></span><span class="num">${LANGS.find(x=>x[0]===LANG)[1]}</span>${icon('right','i chev')}</button></li><li><button class="row" data-act="units"><span class="main"><span class="t">${$t("Unidades")}</span></span><span class="num">${isLb()?$t("Libras y pulgadas"):$t("Kilos y centímetros")}</span>${icon('right','i chev')}</button></li><li><button class="row" data-act="age"><span class="main"><span class="t">${$t("Edad")}</span></span><span class="num">${compAge()!=null?`${$t("{0} años",compAge())}`:$t("Añadir")}</span>${icon('right','i chev')}</button></li></ul></section>
   <section class="sec"><h2 class="h">${$t("Objetivo semanal")}</h2>
     <div class="stepper"><button class="ibtn sq" data-act="goal" data-d="-1" aria-label="${$t("Un día menos")}"${S.goal<=1?' disabled':''}>${icon('minus')}</button><output aria-live="polite"><b>${S.goal}</b>${S.goal===1?$t("día"):$t("días")}</output><button class="ibtn sq" data-act="goal" data-d="1" aria-label="${$t("Un día más")}"${S.goal>=7?' disabled':''}>${icon('plus')}</button></div></section>
-  <section class="sec"><h2 class="h">${$t("Ayuda")}</h2><ul class="list"><li><button class="row" data-act="tut-open"><span class="main"><span class="t">${$t("Ver el entreno de práctica")}</span></span>${icon('right','i chev')}</button></li><li><button class="row" data-act="about"><span class="main"><span class="t">${$t("Acerca de MCH")}</span></span>${icon('right','i chev')}</button></li></ul></section>
+  <section class="sec"><h2 class="h">${$t("Ayuda")}</h2><ul class="list"><li><button class="row" data-act="tut-open"><span class="main"><span class="t">${$t("Ver el entreno de práctica")}</span></span>${icon('right','i chev')}</button></li><li><button class="row" data-act="about"><span class="main"><span class="t">${$t("Acerca de MCH Strong")}</span></span>${icon('right','i chev')}</button></li></ul></section>
   <section class="sec"><h2 class="h">${$t("Tu cuenta")}</h2>${accOk()?`<p class="cl-st${clErr?' off':''}"><i aria-hidden="true"></i><span>${esc(cloudTxt())}</span></p><p class="help">${$t("Tus fotos no se copian.")}</p><ul class="list">
     <li><button class="row" data-act="soc-rename"><span class="main"><span class="t">${$t("Usuario")}</span></span><span class="num">@${esc(S.social.u)}</span>${icon('right','i chev')}</button></li>
     <li><button class="row" data-act="acc-pin"><span class="main"><span class="t">${$t("Cambiar el PIN")}</span></span>${icon('right','i chev')}</button></li>
@@ -4415,12 +4421,12 @@ function vSettings(){
     <input type="file" id="import-file" class="vh" tabindex="-1"></section>
   ${S.sample?`<section class="sec"><h2 class="h">${$t("Datos de ejemplo")}</h2><p class="help">${$t("Son entrenos inventados.")}</p><div class="form-acts"><button class="btn soft danger" data-act="clear-sample">${$t("Borrar datos de ejemplo")}</button></div></section>`:''}
   <div class="form-acts sec"><button class="btn text danger" data-act="wipe">${$t("Borrar mi cuenta y mis datos")}</button></div>
-  <p class="small foot">MCH ${APP_VER}</p>`;
+  <p class="small foot">${$t("MCH Strong {0}",APP_VER)}</p>`;
 }
 /* todo lo que antes explicaba cada pantalla: privacidad, licencias y los estudios de donde salen los datos */
 const STUDIES=[[$t("Rutinas"),$t("Schoenfeld 2016, 2017 y 2019. Kubo 2019. Maeo 2021 y 2023. Haugen 2023. Kinoshita 2023. Robinson 2024. Kassiano 2025. Larsen 2025. Pelland 2026.")],[$t("Cardio"),$t("OMS 2020. Eddens 2018. Schumann 2022.")],[$t("Descanso"),$t("Grgic 2018. Singer 2024.")],[$t("Recuperación"),$t("Ratamess 2007. Soares 2015. Morán-Navarro 2017. Grgic 2020. Pareja-Blanco 2020. Vieira 2022.")],[$t("Cuerpo"),$t("Hodgdon y Beckett 1984. ANSUR II, 2012. Kouri 1995. Harty 2019.")],[$t("Suplementos"),$t("ISSN 2015, 2017 y 2021. Morton 2018. Wolfe 2017. EFSA. NHS. PreEvid.")],[$t("Constancia"),$t("Milkman 2021.")]];
 function vAbout(){
-  return `<div class="top">${backBtn()}</div><h1 class="title">${$t("Acerca de MCH")}</h1>
+  return `<div class="top">${backBtn()}</div><h1 class="title">${$t("Acerca de MCH Strong")}</h1>
   <section class="sec first"><h2 class="h">${$t("Privacidad")}</h2><p class="help">${$t("Tus datos se guardan en este móvil y en tu cuenta, en un servidor de Supabase en la Unión Europea. Tus amigos solo ven tus entrenos, tu rutina y tu llama. Las fotos no salen del móvil. Para avisarte del descanso, el servidor recibe el ejercicio, la serie y la hora, y los borra al terminar.")}</p></section>
   <section class="sec"><h2 class="h">${$t("Estudios")}</h2>${STUDIES.map(([t,x])=>`<p class="help ab"><b>${t}</b>${x}</p>`).join('')}</section>
   <section class="sec"><h2 class="h">${$t("Créditos")}</h2><p class="help">${$t("Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D: cuerpo de MakeHuman (dominio público) y músculos de human-muscle-rig © 2026 Robin Neubauer, con licencia CC BY 4.0 (creativecommons.org/licenses/by/4.0), adaptado de BodyParts3D, © The Database Center for Life Science, con licencia CC BY 4.0. Comparación con gente que entrena: tablas de Clark, Latella y van den Hoek (2026), BMC Sports Science, Medicine and Rehabilitation, doi:10.1186/s13102-026-02195-6, con licencia CC BY-NC-ND 4.0.")}</p></section>`;
@@ -5571,7 +5577,7 @@ function socSnap(){
   const all=byTime(),recent=all.filter(x=>x.start>=addDays(ws,-84)).slice(-60).reverse(),recBy=new Map();if(!recent.length)recent.push(...all.slice(-5).reverse());
   if(recent.length)for(const r of recordsSince(recent[recent.length-1].start)){if(!recBy.has(r.t))recBy.set(r.t,[]);recBy.get(r.t).push(exName(r.ex).slice(0,40))}
   const ses=recent.map(x=>({t:x.start,n:String(x.dayLabel||x.dayName||$t("Entreno")).slice(0,40),m:sessMin(x),f:sideOf(x),M:sessMus(x).map(v=>Math.round(v*100)/100),
-    e:x.entries.filter(en=>en.sets.length).slice(0,16).map(en=>({x:exName(en.ex).slice(0,40),s:en.sets.slice(0,12).map(st=>st.m?[rC(+st.w||0),Math.round(+st.r||0),st.m,Math.round(+st.d||0)]:[rC(+st.w||0),Math.round(+st.r||0)])})),
+    e:x.entries.filter(en=>en.sets.length).slice(0,16).map(en=>Object.assign({x:exName(en.ex).slice(0,40)},exKey(S.ex[en.ex])?{k:exKey(S.ex[en.ex])}:{},{s:en.sets.slice(0,12).map(st=>st.m?[rC(+st.w||0),Math.round(+st.r||0),st.m,Math.round(+st.d||0)]:[rC(+st.w||0),Math.round(+st.r||0)])})),
     r:(recBy.get(x.start)||[]).slice(0,10)}));
   /* tu mejor serie de cada ejercicio: con peso manda el 1RM estimado; sin peso, las repeticiones */
   const best=new Map();
@@ -5595,10 +5601,14 @@ function socParse(d){
   const days=new Set();for(const x of sArr(d.days,120))if(typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x))days.add(dateNum(x));
   const ses=sArr(d.ses,70).map(x=>x&&typeof x==='object'?{t:sNum(x.t,0,9e15),n:sStr(x.n,40)||$t("Entreno"),m:Math.round(sNum(x.m,0,600)),f:x.f==='b'?'b':'f',
       M:Array.from({length:REC_N},(_,i)=>i?sNum(sArr(x.M,REC_N)[i],0,1):0),
-      e:sArr(x.e,20).map(en=>({x:sStr(en&&en.x,40)||$t("Ejercicio"),s:sArr(en&&en.s,20).map(q=>{q=Array.isArray(q)?q:[];const m=['s','k','d','D'].includes(q[2])?q[2]:'';return m?{w:rC(sNum(q[0],0,1000)),r:Math.round(sNum(q[1],0,360000)),m,d:Math.round(sNum(q[3],0,1e6))}:{w:rC(sNum(q[0],0,1000)),r:Math.round(sNum(q[1],0,500))}}).filter(q=>q.r>0||q.d>0)})).filter(en=>en.s.length),
+      e:sArr(x.e,20).map(en=>({x:sStr(en&&en.x,40)||$t("Ejercicio"),k:en&&typeof en.k==='string'&&libE(en.k)?en.k:'',s:sArr(en&&en.s,20).map(q=>{q=Array.isArray(q)?q:[];const m=['s','k','d','D'].includes(q[2])?q[2]:'';return m?{w:rC(sNum(q[0],0,1000)),r:Math.round(sNum(q[1],0,360000)),m,d:Math.round(sNum(q[3],0,1e6))}:{w:rC(sNum(q[0],0,1000)),r:Math.round(sNum(q[1],0,500))}}).filter(q=>q.r>0||q.d>0)})).filter(en=>en.s.length),
       r:sArr(x.r,20).map(v=>sStr(v,40)).filter(Boolean)}:null).filter(x=>x&&x.t>0).sort((a,b)=>b.t-a.t);
   const lifts=sArr(d.lifts,60).map(l=>l&&typeof l==='object'?{x:sStr(l.x,40),k:typeof l.k==='string'&&/^[a-z0-9-]{1,60}$/.test(l.k)?l.k:'',w:rC(sNum(l.w,0,1000)),r:Math.round(sNum(l.r,0,500)),c:Math.round(sNum(l.c,0,1e5))}:null).filter(l=>l&&l.x&&l.r>0);
   const P={rt:rtParse(d.rt),fl:Math.round(sNum(d.fl,0,20000)),g:Math.round(sNum(d.g,1,7)),st:Math.round(sNum(d.st,0,5000)),sx:d.sx==='m'?'m':'h',days,ses,lifts};
+  /* versiones anteriores no mandaban de qué ejercicio era: se saca de su rutina, de sus marcas o del nombre (venía cortado a 40 letras) */
+  const kn=new Map(),kp=(x,k)=>{if(k&&libE(k))kn.set(x,kn.has(x)&&kn.get(x)!==k?'':k)};for(const y of P.rt||[])for(const i of y.i)kp(i.x.slice(0,40),i.k);for(const l of lifts)kp(l.x,l.k);
+  const lc=x=>{const m=x.length>38?EXL.filter(e=>e[1].slice(0,40)===x):[];return m.length===1?m[0][0]:''};
+  for(const z of ses)for(const en of z.e)if(!en.k)en.k=kn.get(en.x)||libExact(en.x)||lc(en.x);
   socParsed.set(d,P);return P;
 }
 const wkSet=(set,ws)=>{const o=new Set();for(let i=0;i<7;i++){const t=addDays(ws,i);if(set.has(t))o.add(t)}return o};
@@ -5723,7 +5733,7 @@ function h2hSection(u,P){
   const bar=(r,mine)=>{const st=mine?r.a:r.b,win=mine?r.va>r.vb+1e-9:r.vb>r.va+1e-9;return `<div class="h2h-b${mine?' me':''}${win?' win':''}"><span class="h2h-w">${mine?$t("Tú"):nm}</span><span class="h2h-t"><i style="transform:scaleX(${frac(r,mine).toFixed(3)})"></i></span><b>${esc(tok(st))}</b></div>`};
   return `<section class="sec">${secHead($t("Cara a cara"),'h2h')}
   <div class="h2h-sc" role="img" aria-label="${$t("Tú ganas en {0}, {1} en {2}",wa,nm,wb)}"><div class="${wa>=wb?'up':''}"><b>${wa}</b><span>${$t("Tú")}</span></div><i></i><div class="${wb>=wa?'up':''}"><b>${wb}</b><span>${nm}</span></div></div>
-  <ul class="h2h">${R.map(r=>`<li><p class="h2h-x">${esc(r.x)}</p>${bar(r,true)}${bar(r,false)}</li>`).join('')}</ul></section>`;
+  <ul class="h2h">${R.map(r=>`<li><p class="h2h-x">${dib(r.x,'s')}<span>${esc(r.x)}</span></p>${bar(r,true)}${bar(r,false)}</li>`).join('')}</ul></section>`;
 }
 const fSets=x=>x.e.reduce((n,en)=>n+en.s.length,0),fVol=x=>x.e.reduce((n,en)=>n+en.s.reduce((m,q)=>m+sv(q),0),0);
 function vFriend(c){
@@ -5751,7 +5761,7 @@ function vFSess(c){
   h+=`<div class="rec-big sx-fig"><div>${recFig('f',z.M,0,0,0,P.sx)}</div><div>${recFig('b',z.M,0,0,0,P.sx)}</div></div>`;
   h+=`<div class="stats">${stat(String(fSets(z)),$t("Series"))}${statTon(fVol(z))}${stat(z.m>=5?`${$t("{0} min",z.m)}`:String(z.e.length),z.m>=5?$t("Duración"):(z.e.length===1?$t("Ejercicio"):$t("Ejercicios")))}</div>`;
   if(x.friend)h+=`<div class="fst-w">${fistBtn(x.u,z.t)}</div>`;
-  h+=`<div class="sec first">${z.e.map(en=>`<section class="sx"><h2 class="ex-name">${esc(en.x)}${z.r.includes(en.x)?`<span class="hc-r" role="img" aria-label="${$t("Récord")}">${icon('medal')}</span>`:''}</h2><div class="toks"><span class="tk">${esc(setsTxt(en.s))}</span></div></section>`).join('')}</div>`;
+  h+=`<div class="sec first">${z.e.map(en=>`<section class="sx sx-d">${dib(en.k||en.x)}<div class="sx-m"><h2 class="ex-name">${esc(en.k?libE(en.k)[1]:en.x)}${z.r.includes(en.x)?`<span class="hc-r" role="img" aria-label="${$t("Récord")}">${icon('medal')}</span>`:''}</h2><div class="toks"><span class="tk">${esc(setsTxt(en.s))}</span></div></div></section>`).join('')}</div>`;
   return h;
 }
 
@@ -5775,7 +5785,7 @@ function grpH2H(g){
   const nm=u=>u===me?$t("Tú"):esc(socName(u));
   const bars=r=>{const same=r.p.every(q=>q.w>0)||r.p.every(q=>!(q.w>0)),mx=Math.max(...r.p.map(q=>same?liftMag(q.w,q.r):q.v))||1;
     return r.p.map((q,i)=>{const win=i===0&&q.v>r.p[1].v+1e-9,f=same?liftMag(q.w,q.r)/mx:(i===0?1:.6);return `<div class="h2h-b${q.u===me?' me':''}${win?' win':''}"><span class="h2h-w">${nm(q.u)}</span><span class="h2h-t"><i style="transform:scaleX(${Math.max(.06,f).toFixed(3)})"></i></span><b>${esc(tok(q))}</b></div>`}).join('')};
-  return `<section class="sec">${secHead($t("Cara a cara del grupo"),'h2h')}<div class="h2h-sc g" role="img" aria-label="${$t("Ejercicios que gana cada uno")}">${ppl.map(u=>`<div class="${(wins[u]||0)===top&&top>0?'up':''}"><b>${wins[u]||0}</b><span>${nm(u)}</span></div>`).join('<i></i>')}</div><ul class="h2h">${R.map(r=>`<li><p class="h2h-x">${esc(r.x)}</p>${bars(r)}</li>`).join('')}</ul></section>`;
+  return `<section class="sec">${secHead($t("Cara a cara del grupo"),'h2h')}<div class="h2h-sc g" role="img" aria-label="${$t("Ejercicios que gana cada uno")}">${ppl.map(u=>`<div class="${(wins[u]||0)===top&&top>0?'up':''}"><b>${wins[u]||0}</b><span>${nm(u)}</span></div>`).join('<i></i>')}</div><ul class="h2h">${R.map(r=>`<li><p class="h2h-x">${dib(r.x,'s')}<span>${esc(r.x)}</span></p>${bars(r)}</li>`).join('')}</ul></section>`;
 }
 function vGrp(c){
   const C=socC(),g=C.g.find(x=>x.id===c.id);
@@ -5848,8 +5858,8 @@ async function socSearch(v){
 }
 async function socShare(){
   if(!socOn())return;
-  const u=S.social.u,url=location.protocol==='https:'?location.origin+location.pathname:'https://nomo-studios.github.io/MCH/',text=`${$t("Agrégame en MCH. Mi usuario es {0}",u)}`;
-  try{if(navigator.share){await navigator.share({title:'MCH',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const u=S.social.u,url=location.protocol==='https:'?location.origin+location.pathname:'https://nomo-studios.github.io/MCH/',text=`${$t("Agrégame en MCH Strong. Mi usuario es {0}",u)}`;
+  try{if(navigator.share){await navigator.share({title:$t("MCH Strong"),text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(`${text}: ${url}`);toast($t("Copiado"))}catch(e){toast(`${$t("Tu usuario es {0}",u)}`)}
 }
 /* ───────── Entrada: tu nombre y tu usuario ─────────
@@ -5980,11 +5990,15 @@ function fixYes(k){if(!FIX)return;const e=S.ex[FIX.ids[FIX.i]];if(!e||!libE(k))r
   if(S.reto&&S.reto.ex===e.id)S.reto=null;exLinkTo(e,k);FIX.ok++;FIX.i++;haptic();save();renderKeep();scrollTo(0,0)}
 function fixBack(){if(!FIX||!FIX.h.length)return;const [i,j]=FIX.h.pop(),[a,b,c,r]=JSON.parse(j);S.ex=a;S.sessions=b;S.days=c;S.reto=r;FIX.i=i;FIX.ok--;save();renderKeep();scrollTo(0,0)}
 /* ───────── Dibujos de los ejercicios ─────────
-   Uno pequeño junto a cada nombre y, al tocarlo, en grande con los dos momentos del movimiento. Los pequeños van
-   todos en un archivo; de los grandes se pide solo el trozo que hace falta. */
+   Uno pequeño junto a cada nombre y, al tocarlo, en grande y en movimiento (vídeos cortos sin sonido). Los pequeños
+   van todos en un archivo; de los movimientos se pide solo el trozo que hace falta. */
 let DIB=null,DIBW=null,DIBT=0,DIBV=null;const DIBU={},DIBG={};
-const DIB_F='mch-dibujos.bin',DIB_G='mch-dibujos-2.bin';
-const dibBlob=b=>URL.createObjectURL(new Blob([b],{type:'image/webp'}));
+const DIB_F='mch-ejercicios.bin',DIB_G='mch-movimientos.bin';
+const dibBlob=(b,t)=>URL.createObjectURL(new Blob([b],{type:t||'image/webp'}));
+/* marca en la esquina de los que solo cambian en cómo se hace: pausa, bajar, subir, girar, medias repeticiones, hacia delante o hacia atrás */
+const DIBM=/*MK*/{'press-banca-con-pausa':'p','press-inclinado-con-pausa':'p','press-spoto':'p','press-banca-con-mancuernas-giro':'r','dominadas-negativas':'d','dominadas-isometricas':'p','peso-muerto-con-pausa':'p','push-press':'u','curl-21':'21','plancha-lateral-con-elevacion-de-cadera':'u','pronacion-y-supinacion-con-mancuerna':'r','sentadilla-con-pausa':'p','zancadas-caminando':'f','zancadas-atras':'b','zancadas-caminando-con-barra':'f','zancadas-atras-con-barra':'b','hip-thrust-con-pausa':'p'};
+const DIBI={p:'<path d="M9 6v12M15 6v12"/>',d:'<path d="M12 5v14M6 13l6 6 6-6"/>',u:'<path d="M12 19V5M6 11l6-6 6 6"/>',r:'<path d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4"/>',f:'<path d="M19 12H5M11 6l-6 6 6 6"/>',b:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
+const dibMk=k=>{const m=DIBM[k];return m?`<i class="xm">${DIBI[m]?`<svg viewBox="0 0 24 24">${DIBI[m]}</svg>`:m}</i>`:''};
 function dibLoad(){
   if(DIB||DIBW||Date.now()-DIBT<15e3)return;DIBT=Date.now();
   DIBW=fetch(DIB_F).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{const n=new DataView(b).getUint32(0,true);
@@ -5999,41 +6013,43 @@ const dibKey=x=>!x?'':typeof x==='string'?(libE(x)?x:libExact(x)||libKey(x)||'')
 const dibImg=u=>`<img src="${u}" alt="" decoding="sync" draggable="false">`;
 /* cl: s pequeño, l grande; quieto = sin abrir al tocar */
 function dib(x,cl){const k=dibKey(x);if(!k)return `<span class="xd ${cl||''}" aria-hidden="true"></span>`;const u=dibUrl(k);if(!u)dibLoad();
-  return `<span class="xd ${cl||''}" data-act="dib" data-k="${k}" aria-hidden="true">${u?dibImg(u):''}</span>`}
-function dibPaint(){for(const e of document.querySelectorAll('.xd[data-k]:empty')){const u=dibUrl(e.dataset.k);if(u)e.innerHTML=dibImg(u)}}
+  return `<span class="xd ${cl||''}" data-act="dib" data-k="${k}" aria-hidden="true">${u?dibImg(u)+dibMk(k):''}</span>`}
+function dibPaint(){for(const e of document.querySelectorAll('.xd[data-k]:empty')){const u=dibUrl(e.dataset.k);if(u)e.innerHTML=dibImg(u)+dibMk(e.dataset.k)}}
 async function dibBig(k){
-  if(DIBG[k])return DIBG[k];const h=DIB&&DIB.h[k];if(!h)return null;const a=Math.min(h[2],h[4]),z=Math.max(h[2]+h[3],h[4]+h[5]);
-  const r=await fetch(DIB_G,{headers:{Range:'bytes='+a+'-'+(z-1)}});if(!r.ok)throw 0;const b=await r.arrayBuffer(),o=r.status===206?a:0;
-  return DIBG[k]=[dibBlob(new Uint8Array(b,h[2]-o,h[3])),dibBlob(new Uint8Array(b,h[4]-o,h[5]))];
+  if(DIBG[k])return DIBG[k];const h=DIB&&DIB.h[k];if(!h)return null;
+  const r=await fetch(DIB_G,{headers:{Range:'bytes='+h[2]+'-'+(h[2]+h[3]-1)}});if(!r.ok)throw 0;const b=await r.arrayBuffer(),o=r.status===206?0:h[2];
+  return DIBG[k]=dibBlob(new Uint8Array(b,o,h[3]),'video/mp4');
 }
 function dibOpen(k){
   const L=libE(k);if(!L)return;dibClose();const v=document.createElement('div'),back=document.activeElement;v.className='dv';v.tabIndex=-1;v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label',td(L[1]));
-  v.innerHTML=`<div class="dv-c"><div class="dv-s">${dibImg(dibUrl(k))}</div><p class="dv-n">${esc(L[1])}</p><p class="dv-m">${esc(exSub(L))}</p><button class="btn soft" data-dv>${$t("Cerrar")}</button></div>`;
+  v.innerHTML=`<div class="dv-c"><div class="dv-s">${dibImg(dibUrl(k))}<video muted playsinline loop disableremoteplayback disablepictureinpicture tabindex="-1"></video>${dibMk(k)}</div><p class="dv-n">${esc(L[1])}</p><p class="dv-m">${esc(exSub(L))}</p><button class="btn soft" data-dv>${$t("Cerrar")}</button></div>`;
   document.body.appendChild(v);DIBV={v,back};v.addEventListener('click',e=>{e.stopPropagation();if(!e.target.closest('.dv-c')||e.target.closest('[data-dv]'))dibClose()});
   void v.offsetHeight;v.classList.add('on');v.focus({preventScroll:true});
-  dibBig(k).then(g=>{if(!g||!DIBV||DIBV.v!==v)return;const im=g.map(u=>{const i=new Image();i.src=u;i.alt='';i.draggable=false;return i});
-    Promise.all(im.map(i=>i.decode?i.decode().catch(()=>{}):0)).then(()=>{const s=v.querySelector('.dv-s');s.classList.add('two');s.replaceChildren(...im)})}).catch(()=>{});
+  /* se prepara dentro del toque para que el iPhone deje moverlo aunque esté en ahorro de batería; si no deja, se queda quieto y un toque lo mueve */
+  const m=v.querySelector('video'),s=v.querySelector('.dv-s'),go=()=>{const p=m.play();if(p)p.catch(()=>{})};m.muted=true;m.load();
+  s.addEventListener('click',()=>{if(m.src)m.paused?go():m.pause()});
+  dibBig(k).then(u=>{if(!u||!DIBV||DIBV.v!==v)return;m.addEventListener('loadeddata',()=>s.classList.add('on'),{once:true});m.src=u;m.load();if(motionOK())go();else m.addEventListener('loadedmetadata',()=>{m.currentTime=m.duration*.45},{once:true})}).catch(()=>{});
 }
-function dibClose(){if(!DIBV)return false;const {v,back}=DIBV;DIBV=null;v.classList.remove('on');setTimeout(()=>v.remove(),motionOK()?180:0);if(back&&back.isConnected)back.focus({preventScroll:true});return true}
+function dibClose(){if(!DIBV)return false;const {v,back}=DIBV,m=v.querySelector('video');DIBV=null;if(m)m.pause();v.classList.remove('on');setTimeout(()=>v.remove(),motionOK()?180:0);if(back&&back.isConnected)back.focus({preventScroll:true});return true}
 addEventListener('keydown',e=>{if(!DIBV)return;if(e.key==='Escape'){e.stopPropagation();dibClose()}else if(e.key==='Tab')e.preventDefault()},true);
 /* ───────── Novedades: una vez por versión, solo a quien ya usaba la app ───────── */
-const APP_VER='6.0'; /* si cambia, cambia también en la carga del idioma y en sw.js */
+const APP_VER='6.1',NEWS_VER='6.0'; /* la que sale en Ajustes, y la última que enseñó Novedades */
 function newsCheck(){
-  if(S.newsSeen===APP_VER||S.sample)return;
-  if(!S.sessions.length){S.newsSeen=APP_VER;save();return}
+  if(S.newsSeen===NEWS_VER||S.sample)return;
+  if(!S.sessions.length){S.newsSeen=NEWS_VER;save();return}
   if(cur().v!=='hoy'||nav.length!==1||sheetOpen)return;
-  S.newsSeen=APP_VER;save();setTimeout(()=>{if(cur().v==='hoy'&&!sheetOpen)go({v:'news'})},400);
+  S.newsSeen=NEWS_VER;save();setTimeout(()=>{if(cur().v==='hoy'&&!sheetOpen)go({v:'news'})},400);
 }
 function vNews(){
   const f=flameInfo(),on=f.n>0&&!f.emb;
   const it=(v,t,d)=>`<li><span class="nw-v" aria-hidden="true">${v}</span><span class="nw-tx"><b>${t}</b><span>${d}</span></span></li>`;
-  return `<div class="top"></div><div class="nw nw6"><p class="nw-k">${$t("Novedades de MCH {0}",APP_VER)}</p><div class="nw-f">${flameSvg(Math.max(1,f.tier),{emb:f.emb})}</div>
+  return `<div class="top"></div><div class="nw nw6"><p class="nw-k">${$t("Novedades de MCH Strong {0}",APP_VER)}</p><div class="nw-f">${flameSvg(Math.max(1,f.tier),{emb:f.emb})}</div>
   <h1 class="onb-t">${on?`${$t("Tu llama ya tiene {0}",plural(f.n,$t("día"),$t("días")))}`:$t("Ahora tienes una llama")}</h1><p class="onb-p">${$t("Y la app coge su color")}</p>
   <ul class="nw-l">${it(dib('sentadilla','s'),$t("Un dibujo en cada ejercicio"),$t("Tócalo para verlo en grande"))}${it(icon('timer'),$t("Cronómetro de descanso"),$t("Actívalo arriba, en el entreno"))}${it(icon('bolt'),$t("Algo nuevo cada día"),$t("Retos, amigos y tu semana"))}${it(icon('body'),$t("Tu cuerpo, de verdad"),$t("Con músculos y zoom"))}${it(icon('fist'),$t("Más amigos"),$t("Veis vuestras rutinas. Puedes ocultar la tuya."))}${it(icon('plus'),$t("Añadir a mi rutina"),$t("Hyrox, cardio, abdomen o agarre"))}${it(icon('shield'),$t("Nada se pierde"),$t("Tus entrenos se guardan solos"))}</ul>
   <div class="form-acts"><button class="btn primary" data-act="news-ok">${$t("A por ello")}</button></div></div>`;
 }
 /* ───────── Solo desde el icono ─────────
-   En el navegador, MCH solo se instala. En el ordenador, un QR para abrirlo en el móvil. */
+   En el navegador, MCH Strong solo se instala. En el ordenador, un QR para abrirlo en el móvil. */
 const UA=navigator.userAgent||'',IOS=/iPhone|iPod|iPad/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/.test(UA),MOB=IOS||AND;
 const isApp=()=>{/*@test-app*/try{return navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(m=>matchMedia(`(display-mode: ${m})`).matches)}catch(e){return navigator.standalone===true}};
 const IN_APP=/Instagram|FBAN|FBAV|FB_IAB|Line\/|Twitter|TikTok|musical_ly|BytedanceWebview|Snapchat|LinkedInApp|Pinterest|; wv\)/.test(UA)||(IOS&&!/Safari\//.test(UA));
@@ -6046,13 +6062,13 @@ addEventListener('appinstalled',()=>{INST=true;if(cur().v==='install')render()})
 let INST=false;
 const SHARE_I='<path d="M12 14.5V3.8M8.2 7.4L12 3.6l3.8 3.8"/><path d="M8.5 10.5H6.8a1.3 1.3 0 0 0-1.3 1.3v7.4a1.3 1.3 0 0 0 1.3 1.3h10.4a1.3 1.3 0 0 0 1.3-1.3v-7.4a1.3 1.3 0 0 0-1.3-1.3h-1.7"/>';
 function vInstall(){
-  const head=(t,p)=>`<div class="ins"><div class="onb-hd"><p class="onb-logo">MCH</p>${langBtns()}</div><h1 class="onb-t">${t}</h1>${p?`<p class="onb-p">${p}</p>`:''}`;
-  if(!MOB)return head($t("MCH va en el móvil"),$t("Apunta con la cámara y ábrelo en tu teléfono."))+`<div class="ins-qr">${qrSvg(location.origin+location.pathname)}</div><p class="ins-u">${esc(location.host+location.pathname.replace(/\/$/,''))}</p></div>`;
-  if(INST)return head($t("Ya la tienes"),$t("Busca el icono de MCH en tu móvil y ábrela desde ahí."))+`<div class="ins-ic" aria-hidden="true"><img src="icon-192.png" alt=""><span>MCH</span></div></div>`;
+  const head=(t,p)=>`<div class="ins"><div class="onb-hd"><p class="onb-logo">${$t("MCH Strong")}</p>${langBtns()}</div><h1 class="onb-t">${t}</h1>${p?`<p class="onb-p">${p}</p>`:''}`;
+  if(!MOB)return head($t("MCH Strong va en el móvil"),$t("Apunta con la cámara y ábrelo en tu teléfono."))+`<div class="ins-qr">${qrSvg(location.origin+location.pathname)}</div><p class="ins-u">${esc(location.host+location.pathname.replace(/\/$/,''))}</p></div>`;
+  if(INST)return head($t("Ya la tienes"),$t("Busca el icono de MCH Strong en tu móvil y ábrela desde ahí."))+`<div class="ins-ic" aria-hidden="true"><img src="icon-192.png" alt=""><span>${$t("MCH Strong")}</span></div></div>`;
   if(IN_APP)return head($t("Ábrela en el navegador"),IOS?$t("Desde esta app no se puede instalar. Toca los tres puntos y elige «Abrir en Safari»."):$t("Desde esta app no se puede instalar. Toca los tres puntos y elige «Abrir en el navegador»."))+`<div class="form-acts"><button class="btn primary" data-act="ins-copy">${$t("Copiar el enlace")}</button></div></div>`;
-  if(AND)return head($t("Instala MCH"),'')+`<div class="ins-ic" aria-hidden="true"><img src="icon-192.png" alt=""><span>MCH</span></div>${BIP?`<div class="form-acts"><button class="btn primary" data-act="ins-go">${$t("Instalar")}</button></div>`:`<ol class="ins-l">${[['more',$t("Abre el menú del navegador, los tres puntos")],['plus',$t("Toca «Instalar app» o «Añadir a pantalla de inicio»")],['check',$t("Acepta")]].map(([i,t],k)=>`<li><span>${icon(i)}</span><p><b>${k+1}.</b> ${t}</p></li>`).join('')}</ol>`}<p class="ins-ya">${$t("¿Ya la tienes? Ábrela desde su icono.")}</p></div>`;
+  if(AND)return head($t("Instala MCH Strong"),'')+`<div class="ins-ic" aria-hidden="true"><img src="icon-192.png" alt=""><span>${$t("MCH Strong")}</span></div>${BIP?`<div class="form-acts"><button class="btn primary" data-act="ins-go">${$t("Instalar")}</button></div>`:`<ol class="ins-l">${[['more',$t("Abre el menú del navegador, los tres puntos")],['plus',$t("Toca «Instalar app» o «Añadir a pantalla de inicio»")],['check',$t("Acepta")]].map(([i,t],k)=>`<li><span>${icon(i)}</span><p><b>${k+1}.</b> ${t}</p></li>`).join('')}</ol>`}<p class="ins-ya">${$t("¿Ya la tienes? Ábrela desde su icono.")}</p></div>`;
   const p27=IBR==='safari'&&SAFV>=27,dots=IBR==='safari'&&SAFV>=26,st=[...(p27?[['pgm',$t("Toca este menú, a la izquierda de la dirección")]]:dots?[['more',$t("Toca los tres puntos, abajo a la derecha")]]:[]),['share',dots?$t("Toca «Compartir»"):IBR==='safari'?$t("Toca «Compartir», abajo"):$t("Toca «Compartir», junto a la dirección")],['plusq',$t("Elige «Añadir a pantalla de inicio»")],['check',SAFV>=26?$t("Deja activado «Abrir como app web» y toca «Añadir»"):$t("Toca «Añadir»")]];
-  return head($t("Instala MCH"),'')+insFig(p27?'p':dots?'c':IBR==='safari'?'b':'t')+`<ol class="ins-l">${st.map(([i,t],k)=>`<li style="--k:${k};--n:${st.length}"><span>${i==='pgm'?'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12"/><path stroke-width="2.6" d="M7 15h.01M12 15h.01M17 15h.01"/></svg>':i==='plusq'?'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>':icon(i)}</span><p><b>${k+1}.</b> ${t}</p></li>`).join('')}</ol><p class="ins-ya">${$t("{0}¿Ya la tienes? Ábrela desde su icono.",dots?($t("¿No lo ves? Busca el botón de compartir en la barra.")+" "):'')}</p></div>${IBR==='safari'?`<span class="ins-ar${p27?' l':dots?' r':''}" aria-hidden="true">${icon('chevDown')}</span>`:''}`;
+  return head($t("Instala MCH Strong"),'')+insFig(p27?'p':dots?'c':IBR==='safari'?'b':'t')+`<ol class="ins-l">${st.map(([i,t],k)=>`<li style="--k:${k};--n:${st.length}"><span>${i==='pgm'?'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12"/><path stroke-width="2.6" d="M7 15h.01M12 15h.01M17 15h.01"/></svg>':i==='plusq'?'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>':icon(i)}</span><p><b>${k+1}.</b> ${t}</p></li>`).join('')}</ol><p class="ins-ya">${$t("{0}¿Ya la tienes? Ábrela desde su icono.",dots?($t("¿No lo ves? Busca el botón de compartir en la barra.")+" "):'')}</p></div>${IBR==='safari'?`<span class="ins-ar${p27?' l':dots?' r':''}" aria-hidden="true">${icon('chevDown')}</span>`:''}`;
 }
 /* un móvil pequeño que enseña los toques, uno detrás de otro */
 function insFig(m){
@@ -6060,9 +6076,9 @@ function insFig(m){
     :m==='p'?'<rect class="ib" x="20" y="176" width="16" height="14" rx="7"/><rect class="ib" x="40" y="176" width="60" height="14" rx="7"/><rect class="ib" x="104" y="176" width="16" height="14" rx="7"/><g class="tap t1"><rect class="ib" x="41" y="177" width="15" height="12" rx="6"/><path class="id2" d="M45 181h7"/><path class="id" style="stroke-width:1.9" d="M45.6 185h.01M48.5 185h.01M51.4 185h.01"/></g>'
     :m==='b'?'<path class="il" d="M12 172h116"/><path class="id2" d="M26 180l-4 4 4 4M46 180l4 4-4 4"/><g class="tap t1"><path class="id2" d="M70 186v-9M66.8 180l3.2-3.2 3.2 3.2M66 183v7h8v-7"/></g><path class="id2" d="M91 179h8v9h-8zM112 179h8v9h-8z"/>'
     :'<rect class="ib" x="20" y="18" width="84" height="12" rx="6"/><g class="tap t1"><path class="id2" d="M114 28v-9M110.8 22l3.2-3.2 3.2 3.2M110 25v7h8v-7"/></g>';
-  return `<div class="ins-fig" aria-hidden="true"><svg viewBox="0 0 140 206"><defs><clipPath id="icp"><rect x="8" y="6" width="124" height="194" rx="20"/></clipPath></defs><rect class="ip" x="8" y="6" width="124" height="194" rx="20"/><g clip-path="url(#icp)"><g class="ia"><text class="it" x="70" y="96" text-anchor="middle">MCH</text>${bar}</g><g class="is"><rect class="isb" x="8" y="92" width="124" height="120" rx="14"/><rect class="ir" x="20" y="106" width="100" height="16" rx="6"/><g class="tap t2"><rect class="ir on" x="20" y="127" width="100" height="18" rx="6"/><path class="ix" d="M107 132v8M103 136h8"/></g><rect class="ir" x="20" y="150" width="100" height="16" rx="6"/><rect class="ir" x="20" y="171" width="100" height="16" rx="6"/></g><g class="ih"><rect class="isb" x="8" y="6" width="124" height="194"/>${[0,1,2,3,4,5,6].map(k=>`<rect class="ir" x="${22+(k%4)*26}" y="${34+Math.floor(k/4)*30}" width="18" height="18" rx="5"/>`).join('')}<g class="ii"><rect x="100" y="64" width="18" height="18" rx="5"/><text x="109" y="76" text-anchor="middle">${$t("M")}</text></g></g></g></svg></div>`;
+  return `<div class="ins-fig" aria-hidden="true"><svg viewBox="0 0 140 206"><defs><clipPath id="icp"><rect x="8" y="6" width="124" height="194" rx="20"/></clipPath></defs><rect class="ip" x="8" y="6" width="124" height="194" rx="20"/><g clip-path="url(#icp)"><g class="ia"><text class="it" x="70" y="96" text-anchor="middle">${$t("MCH Strong")}</text>${bar}</g><g class="is"><rect class="isb" x="8" y="92" width="124" height="120" rx="14"/><rect class="ir" x="20" y="106" width="100" height="16" rx="6"/><g class="tap t2"><rect class="ir on" x="20" y="127" width="100" height="18" rx="6"/><path class="ix" d="M107 132v8M103 136h8"/></g><rect class="ir" x="20" y="150" width="100" height="16" rx="6"/><rect class="ir" x="20" y="171" width="100" height="16" rx="6"/></g><g class="ih"><rect class="isb" x="8" y="6" width="124" height="194"/>${[0,1,2,3,4,5,6].map(k=>`<rect class="ir" x="${22+(k%4)*26}" y="${34+Math.floor(k/4)*30}" width="18" height="18" rx="5"/>`).join('')}<g class="ii"><rect x="100" y="64" width="18" height="18" rx="5"/><text x="109" y="76" text-anchor="middle">${$t("M")}</text></g></g></g></svg></div>`;
 }
-const langBtns=()=>`<p class="lang-l">${LANGS.map(([l,n])=>`<button type="button" data-act="lang-set" data-l="${l}" lang="${l}" aria-pressed="${l===LANG}">${n}</button>`).join('')}</p>`;
+const langBtns=()=>`<p class="lang-l">${LANGS.map(([l,n])=>`<button type="button" data-act="lang-set" data-l="${l}" lang="${l}" aria-label="${n}" aria-pressed="${l===LANG}">${l.toUpperCase()}</button>`).join('')}</p>`;
 
 /* QR (modo bytes, corrección M, versiones 1 a 6) */
 function qrSvg(txt){
@@ -6083,7 +6099,7 @@ function qrSvg(txt){
   for(let i=0;i<15;i++){const b=fb(i);if(i<6)M[i][8]=b;else if(i<8)M[i+1][8]=b;else M[N-15+i][8]=b;if(i<8)M[8][N-1-i]=b;else if(i<9)M[8][7]=b;else M[8][14-i]=b}M[N-8][8]=1;
   let k=0;for(let c=N-1,up=true;c>0;c-=2,up=!up){if(c===6)c--;for(let i=0;i<N;i++){const r=up?N-1-i:i;for(const x of [c,c-1])if(M[r][x]===null){const b=k<out.length*8?out[k>>3]>>(7-k%8)&1:0;k++;M[r][x]=b^((r+x)%2===0?1:0)}}}
   let p='';for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(M[r][c])p+=`M${c+4} ${r+4}h1v1h-1z`;
-  return `<svg viewBox="0 0 ${N+8} ${N+8}" shape-rendering="crispEdges" role="img" aria-label="${$t("Código QR para abrir MCH en el móvil")}"><rect width="100%" height="100%" fill="#fff"/><path d="${p}" fill="#161616"/></svg>`;
+  return `<svg viewBox="0 0 ${N+8} ${N+8}" shape-rendering="crispEdges" role="img" aria-label="${$t("Código QR para abrir MCH Strong en el móvil")}"><rect width="100%" height="100%" fill="#fff"/><path d="${p}" fill="#161616"/></svg>`;
 }
 
 /* ───────── Siempre en vertical ─────────
@@ -6092,7 +6108,7 @@ function qrSvg(txt){
 (function(){
   if(!IOS||!isApp()||Math.max(screen.width,screen.height)>1000)return;
   const el=document.createElement('div');el.className='rot';el.setAttribute('role','status');
-  el.innerHTML=`<p class="onb-logo">MCH</p><svg viewBox="0 0 120 120" aria-hidden="true"><g class="rp"><rect x="38" y="18" width="44" height="84" rx="10"/><path d="M54 27h12"/></g><path class="ra" d="M22 44A44 44 0 0 1 44 20M36 17l9 2-3 9"/></svg><p class="rt-t">${$t("Pon el móvil en vertical")}</p>`;
+  el.innerHTML=`<p class="onb-logo">${$t("MCH Strong")}</p><svg viewBox="0 0 120 120" aria-hidden="true"><g class="rp"><rect x="38" y="18" width="44" height="84" rx="10"/><path d="M54 27h12"/></g><path class="ra" d="M22 44A44 44 0 0 1 44 20M36 17l9 2-3 9"/></svg><p class="rt-t">${$t("Pon el móvil en vertical")}</p>`;
   document.body.appendChild(el);
   const chk=()=>{const a=typeof window.orientation==='number'?window.orientation:screen.orientation?screen.orientation.angle:0;document.documentElement.classList.toggle('land',Math.abs(a)===90||a===270)};
   addEventListener('orientationchange',chk);if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',chk);chk();
@@ -6131,10 +6147,10 @@ let history0=false;
 function splashInit(){
   if(!IOS||isApp())return;
   try{const w=Math.min(screen.width,screen.height),h=Math.max(screen.width,screen.height),d=devicePixelRatio||3;
-    const mk=(bg,fg,mq)=>{const c=document.createElement('canvas');c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.font=`700 ${46*d}px "MCH Display",sans-serif`;try{g.letterSpacing=`${$t("{0}px",4*d)}`}catch(e){}g.fillText('MCH',c.width/2,c.height/2);
+    const mk=(bg,fg,mq)=>{const c=document.createElement('canvas');c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.font=`700 ${36*d}px "MCH Display",sans-serif`;g.fillText($t("MCH Strong"),c.width/2,c.height/2);
       const l=document.createElement('link');l.rel='apple-touch-startup-image';l.media=`(device-width:${w}px) and (device-height:${h}px) and (-webkit-device-pixel-ratio:${d}) and (orientation:portrait)${mq}`;l.href=c.toDataURL('image/png');document.head.appendChild(l)};
     const go=()=>{mk('#FBFBFA','#161616',' and (prefers-color-scheme:light)');mk('#000000','#F2F2EE',' and (prefers-color-scheme:dark)')};
-    (document.fonts&&document.fonts.load?document.fonts.load('700 46px "MCH Display"','MCH'):Promise.resolve()).then(go,go)}catch(e){}
+    (document.fonts&&document.fonts.load?document.fonts.load('700 36px "MCH Display"',$t("MCH Strong")):Promise.resolve()).then(go,go)}catch(e){}
 }
 /* ───────── Tu cuenta ─────────
    Usuario y PIN de 6 números. Quien entra por primera vez necesita un código; quien ya usaba la app solo pone su PIN.
@@ -6160,16 +6176,16 @@ const atInp=(v,ph)=>`<label class="field at"><span class="vh">${$t("Usuario")}</
 function vGate(c){
   const s=c.s,nm=S.name||GT.nm||'';
   if(s==='start'){const T=new Float32Array(REC_N),d=hasData();
-    return `<div class="onb"><div class="onb-hd"><p class="onb-logo">MCH</p>${langBtns()}</div>
+    return `<div class="onb"><div class="onb-hd"><p class="onb-logo">${$t("MCH Strong")}</p>${langBtns()}</div>
     <div class="qz-fig lit onb-fig" aria-hidden="true">${recFig('f',T,0,0,1)}${recFig('b',T,0,0,1)}</div>
     <h1 class="onb-t">${d?$t("Crea tu cuenta."):$t("Tu rutina, hecha para ti.")}</h1><p class="onb-p">${d?$t("Tus entrenos siguen aquí."):$t("Apunta, progresa y pícate con tus amigos.")}</p>
     <div class="onb-acts"><button class="btn primary" data-act="gt-go" data-s="code">${$t("Tengo un código")}</button><button class="btn soft" data-act="gt-go" data-s="login">${$t("Ya tengo cuenta")}</button></div></div>`}
   if(s==='code')return gtTop()+gtForm(s,$t("Escribe tu código"),$t("Te lo da quien te ha invitado."),`<label class="field"><span class="vh">${$t("Código")}</span><input id="gt-c" class="cod" autocomplete="one-time-code" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="go" placeholder="${$t("CÓDIGO")}" value="${esc(GT.code||'')}"></label>`,$t("Seguir"));
-  if(s==='hi')return `<div class="gta"><div class="gt-ok"><p class="onb-logo">MCH</p><h1 class="gt-hi">${$t("Hola, {0}",esc(GT.nm))}</h1><p class="onb-p">${GT.by?`${$t("{0} te ha preparado MCH.",esc(GT.by))}`:$t("Bienvenido a MCH.")}</p></div><div class="onb-acts"><button class="btn primary" data-act="gt-go" data-s="user">${$t("Empezar")}</button></div></div>`;
+  if(s==='hi')return `<div class="gta"><div class="gt-ok"><p class="onb-logo">${$t("MCH Strong")}</p><h1 class="gt-hi">${$t("Hola, {0}",esc(GT.nm))}</h1><p class="onb-p">${GT.by?`${$t("{0} te ha preparado MCH Strong.",esc(GT.by))}`:$t("Bienvenido a MCH Strong.")}</p></div><div class="onb-acts"><button class="btn primary" data-act="gt-go" data-s="user">${$t("Empezar")}</button></div></div>`;
   if(s==='name')return gtTop()+gtForm(s,$t("¿Cómo te llamas?"),'',`<label class="field"><span class="vh">${$t("Tu nombre")}</span><input id="gt-n" autocomplete="given-name" autocapitalize="words" maxlength="30" enterkeyhint="next" placeholder="${$t("Tu nombre")}" value="${esc(nm)}"></label>`,$t("Seguir"));
   if(s==='user')return gtTop()+gtForm(s,$t("Elige tu usuario"),$t("Así te encuentran tus amigos."),atInp(GT.u!=null?GT.u:socClean(nm),$t('tunombre'))+'<p class="u-st" id="u-st" role="status"></p>',$t("Seguir"));
   if(s==='login')return gtTop()+gtForm(s,$t("Tu usuario"),$t("Entra y recupera todo lo que tenías."),atInp(GT.u||'',$t('tunombre')),$t("Seguir"));
-  if(s==='xpin')return `<div class="gta"><div class="onb-hd"><p class="onb-logo">MCH</p>${langBtns()}</div><div class="gt-ok"><span class="gt-cl" aria-hidden="true">${icon('shield')}</span><h1 class="gt-hi">${nm?`${$t("{0}, protege tu cuenta",esc(nm))}`:$t("Protege tu cuenta")}</h1><p class="onb-p">${$t("Con un PIN recuperas")} <b>@${esc(S.social.u)}</b> ${$t("en cualquier móvil.")}</p></div><p class="pin-s">${$t("Se guarda todo menos tus fotos.")}</p><div class="onb-acts"><button class="btn primary" data-act="gt-go" data-s="pin">${$t("Elegir mi PIN")}</button></div></div>`;
+  if(s==='xpin')return `<div class="gta"><div class="onb-hd"><p class="onb-logo">${$t("MCH Strong")}</p>${langBtns()}</div><div class="gt-ok"><span class="gt-cl" aria-hidden="true">${icon('shield')}</span><h1 class="gt-hi">${nm?`${$t("{0}, protege tu cuenta",esc(nm))}`:$t("Protege tu cuenta")}</h1><p class="onb-p">${$t("Con un PIN recuperas")} <b>@${esc(S.social.u)}</b> ${$t("en cualquier móvil.")}</p></div><p class="pin-s">${$t("Se guarda todo menos tus fotos.")}</p><div class="onb-acts"><button class="btn primary" data-act="gt-go" data-s="pin">${$t("Elegir mi PIN")}</button></div></div>`;
   if(s==='pin'||s==='pin2'||s==='lpin'){GT.p='';
     const t=s==='pin2'?$t("Repite el PIN"):s==='lpin'?$t("Tu PIN"):$t("Elige un PIN"),p=s==='lpin'?`${$t("Para entrar en @{0}.",esc(GT.u))}`:s==='pin2'?$t("Para estar seguros."):$t("6 números que recuerdes.");
     return gtTop()+`<div class="gta pin"><h1 class="onb-t">${t}</h1><p class="onb-p">${p}</p><div class="pin-d" id="pin-d" role="status" aria-label="${$t("0 de 6 números")}">${'<i></i>'.repeat(6)}</div><p class="gt-e" id="gt-e" role="alert"></p>
@@ -6181,7 +6197,7 @@ function vGate(c){
 /* acceso cerrado, o mucho tiempo sin internet (solo clientes) */
 function vClosed(c){
   const by=S.acc&&S.acc.by,net=c.k==='net';
-  return `<div class="gta"><p class="onb-logo">MCH</p><div class="gt-ok"><h1 class="gt-hi">${net?$t("Conéctate un momento"):$t("Tu acceso está cerrado")}</h1><p class="onb-p">${net?$t("Hace más de un mes que MCH no se conecta a internet."):by?`${$t("Habla con {0} para volver a entrar. Tus entrenos siguen guardados.",esc(by))}`:$t("Tus entrenos siguen guardados.")}</p></div><div class="onb-acts"><button class="btn primary" data-act="acc-retry">${$t("Volver a probar")}</button>${net?'':`<button class="btn text danger" data-act="wipe">${$t("Borrar mi cuenta y mis datos")}</button>`}</div></div>`;
+  return `<div class="gta"><p class="onb-logo">${$t("MCH Strong")}</p><div class="gt-ok"><h1 class="gt-hi">${net?$t("Conéctate un momento"):$t("Tu acceso está cerrado")}</h1><p class="onb-p">${net?$t("Hace más de un mes que MCH Strong no se conecta a internet."):by?`${$t("Habla con {0} para volver a entrar. Tus entrenos siguen guardados.",esc(by))}`:$t("Tus entrenos siguen guardados.")}</p></div><div class="onb-acts"><button class="btn primary" data-act="acc-retry">${$t("Volver a probar")}</button>${net?'':`<button class="btn text danger" data-act="wipe">${$t("Borrar mi cuenta y mis datos")}</button>`}</div></div>`;
 }
 const gtErr=(t,shake)=>{const e=$('#gt-e');if(e)e.textContent=t||'';if(shake){const d=$('#pin-d');if(d){d.classList.remove('no');void d.offsetWidth;d.classList.add('no');GT.p='';setTimeout(pinDots,260)}try{if(navigator.vibrate)navigator.vibrate([20,40,20])}catch(_){}}};
 function pinDots(){const d=$('#pin-d');if(!d)return;const n=(GT.p||'').length;[...d.children].forEach((x,k)=>x.classList.toggle('on',k<n));d.setAttribute('aria-label',`${$t("{0} de 6 números",n)}`)}
@@ -6527,7 +6543,7 @@ async function wkShare(){
   try{await Promise.all([document.fonts.load('700 80px "MCH Display"'),document.fonts.load('400 80px "MCH Display"')])}catch(e){}
   const bg=f.tier?['','#D6381F','#E0690A','#F0B21A','#8FD3EE','#2A4CF0'][f.tier]:'#161616',ink=f.tier===3||f.tier===4?'#161616':'#FFFFFF',D='"MCH Display",sans-serif';
   g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=ink;g.textBaseline='alphabetic';
-  g.font=`700 44px ${D}`;g.fillText('MCH',90,150);g.textAlign='right';g.font=`400 44px ${D}`;g.fillText(wkRange(ws),w-90,150);g.textAlign='left';
+  g.font=`700 44px ${D}`;g.fillText($t("MCH Strong"),90,150);g.textAlign='right';g.font=`400 44px ${D}`;g.fillText(wkRange(ws),w-90,150);g.textAlign='left';
   g.font=`700 104px ${D}`;g.fillText($t('Mi semana'),86,330);
   for(let i=0;i<7;i++){const x=90+58+i*131,on=W.days.has(addDays(ws,i));g.beginPath();g.arc(x,470,46,0,7);if(on){g.fill()}else{g.globalAlpha=.4;g.lineWidth=5;g.strokeStyle=ink;g.stroke();g.globalAlpha=1}}
   const row=(y,n,l)=>{let z=190;g.font=`400 ${z}px ${D}`;while(g.measureText(n).width>w-180&&z>70){z-=8;g.font=`400 ${z}px ${D}`}g.fillText(n,82,y);g.globalAlpha=.8;g.font=`400 50px ${D}`;g.fillText(l,90,y+74);g.globalAlpha=1};
@@ -6932,7 +6948,7 @@ async function exportBackup(){
   const done=()=>{S.backup=Date.now();save();toast($t("Copia exportada"));renderKeep()};
   let file=null;try{file=new File([data],name,{type:'application/json'})}catch(e){}
   try{
-    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:$t("Copia de MCH")});done();return}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:$t("Copia de MCH Strong")});done();return}
   }catch(err){if(err&&err.name==='AbortError')return}
   try{
     const url=URL.createObjectURL(file||new Blob([data],{type:'application/json'}));
@@ -6946,7 +6962,7 @@ function importFile(file){
   rd.onload=()=>{
     let obj=null;try{obj=JSON.parse(rd.result)}catch(e){}
     const d=obj&&(obj.app==='mch'||obj.app==='hierro')&&obj.data;
-    if(!d||!Array.isArray(d.sessions)||!Array.isArray(d.days)||!d.ex||typeof d.ex!=='object'){toast($t("Ese archivo no es una copia de MCH."));return}
+    if(!d||!Array.isArray(d.sessions)||!Array.isArray(d.days)||!d.ex||typeof d.ex!=='object'){toast($t("Ese archivo no es una copia de MCH Strong."));return}
     const when=obj.exported?F.short.format(new Date(obj.exported)):'';
     actionSheet($t("¿Recuperar esta copia?"),`${$t("{0}{1}. Sustituirá todo lo que hay ahora en la app.",when?`${$t("Es del {0} y tiene",when)} `:($t("Tiene")+" "),plural(d.sessions.length,$t("entreno"),$t("entrenos")))}`,[
       {label:$t("Recuperar copia"),kind:'primary',run:()=>{const prev=S.social,ac=S.acc;S=Object.assign(fresh(),d,{v:1});delete S.acc;if(prev&&prev.k)S.social=prev;if(ac)S.acc=ac;if(S.social)S.social.h='';save();setTimeout(()=>socSync({force:true}),300);nav=[{v:'hoy'}];render();scrollTo(0,0);toast($t("Copia recuperada"))}},
@@ -7955,7 +7971,7 @@ function restPush(){
 }
 function restPushOff(){RSP.on=false;pushQ(async()=>{if(RSP.on||!RSU||!RSP.k)return;await sbCall('mch_rest_off',{p_key:RSP.k,p_ep:RSU.endpoint})})}
 async function pushAsk(){
-  if(Notification.permission==='denied'){toast($t("Permítelas en los ajustes del móvil: Notificaciones, MCH."));return false}
+  if(Notification.permission==='denied'){toast($t("Permítelas en los ajustes del móvil: Notificaciones, MCH Strong."));return false}
   let p='';try{p=await Notification.requestPermission()}catch(e){}if(p!=='granted')return false;
   try{await pushSub();return true}catch(e){toast($t("Ahora mismo no se pueden activar. Prueba con conexión."));return false}
 }
@@ -7999,6 +8015,16 @@ Object.assign(ACT,{
   'rest-open':()=>{if(cur().v!=='workout'){nav=[{v:'hoy'},{v:'workout'}];render();scrollTo(0,S.draft.y||0);return}restMax()},'rest-min':()=>restMin(),
   'rest-add':d=>restAdd(+d.s),'rest-skip':()=>{haptic();restEnd()}
 });
+/* ───────── Sin zoom, como una app ─────────
+   Ni con dos dedos ni con dos toques. La figura 3D conserva el suyo: lo hace ella por su cuenta. */
+{const no=e=>{if(e.cancelable)e.preventDefault()},hard={passive:false};
+  for(const t of ['gesturestart','gesturechange','gestureend'])document.addEventListener(t,no,hard);
+  document.addEventListener('touchmove',e=>{if(e.touches.length>1)no(e)},hard);
+  document.addEventListener('dblclick',no,hard);
+  /* un segundo toque rápido sobre texto o fondo no hace nada; lo que se pulsa o se arrastra sigue igual */
+  const live='button,a,label,input,select,textarea,summary,[data-act],[role="button"],[role="switch"],.f3-stage,.chart,.cmp,.rng,.grab,.scrim,.dv';let last=0;
+  document.addEventListener('touchend',e=>{const n=performance.now(),fast=n-last<300;last=n;if(fast&&!(e.target.closest&&e.target.closest(live)))no(e)},hard);
+}
 /* ───────── Arranque ───────── */
 if(!S.m28){migMuscles();S.m28=1;save()}
 if(!S.m29){neckFix();S.m29=1;save()}
@@ -8011,7 +8037,7 @@ if(cur().v==='workout')scrollTo(0,S.draft.y||0);
 else if(cur().v==='hoy'&&nav.length===1)storyCheck();
 if(isApp()){setTimeout(()=>{socByeRetry();socSync();accBoot()},700);addEventListener('online',()=>socSync({force:true}))}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
-  addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(MX)return fetch('mch-'+LANG+'.js?v=6.0.5')}).catch(()=>{})});
+  addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(MX)return fetch('mch-'+LANG+'.js?v=6.0.6')}).catch(()=>{})});
 }
 }
 </script>
