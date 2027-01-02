@@ -1761,6 +1761,24 @@ button.ex-note.on{white-space:normal}
 /* pantallas de 320: que ningún número toque al de al lado ni se parta una palabra */
 .pm-v small{display:inline-block}
 @media (max-width:340px){.stats .stat .v{font-size:24px}.md-l{font-size:12.5px}}
+/* pegar tu rutina */
+.pg-src{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.pg-src .btn{gap:8px;padding-inline:6px;white-space:nowrap;font-size:clamp(14px,4.3vw,17px)}
+.pg-src .btn .i{width:20px;height:20px}
+.field.pg-tx{margin-top:12px}
+.field.pg-tx textarea{min-height:min(300px,38vh);line-height:1.5}
+.pg-rd{margin-top:28px;display:grid;gap:10px;font-weight:600}
+.pg-rd i{display:block;height:6px;border-radius:3px;background:var(--field);overflow:hidden}
+.pg-rd b{display:block;height:100%;border-radius:3px;background:var(--ink);transform:scaleX(.03);transform-origin:left;transition:transform 260ms linear}
+.pgr-l .num{color:var(--ink)}
+.pgr-l .num.df{color:var(--ink-2)}
+.pgr-l .s{overflow-wrap:anywhere}
+.pg-q{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:400 20px var(--display)}
+.pg-no .t{overflow-wrap:anywhere}
+.pg-no.hit{animation:pgHit 700ms var(--ease-out)}
+@keyframes pgHit{0%,60%{background:var(--field)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.pg-no.hit{animation:none}.pg-rd b{transition:none}}
+.qz-chips.big .chip{white-space:normal;padding-block:8px;max-width:100%}
 </style>
 </head>
 <body>
@@ -1783,7 +1801,7 @@ button.ex-note.on{white-space:normal}
 (function(){var l=null,k='mch.lang';try{l=localStorage.getItem(k)}catch(e){}
 if(!/^(es|en|fr|de)$/.test(l)){var n=(navigator.language||'es').slice(0,2).toLowerCase(),old=false;try{old=!!localStorage.getItem('mch.v1')}catch(e){}
 l=n==='es'||n==='ca'||n==='gl'||n==='eu'?'es':/^(en|fr|de)$/.test(n)?n:old?'es':'en';if(n!==l)try{localStorage.setItem(k,l)}catch(e){}}
-window.MCH_LANG=l;if(l!=='es')document.write('<script src="mch-'+l+'.js?v=6.0.7"><\/script>')})();
+window.MCH_LANG=l;if(l!=='es')document.write('<script src="mch-'+l+'.js?v=6.0.8"><\/script>')})();
 </script>
 <script>
 {
@@ -4435,19 +4453,19 @@ function vAbout(){
   return `<div class="top">${backBtn()}</div><h1 class="title">${$t("Acerca de MCH Strong")}</h1>
   <section class="sec first"><h2 class="h">${$t("Privacidad")}</h2><p class="help">${$t("Tus datos se guardan en este móvil y en tu cuenta, en un servidor de Supabase en la Unión Europea. Tus amigos solo ven tus entrenos, tu rutina y tu llama. Las fotos no salen del móvil. Para avisarte del descanso, el servidor recibe el ejercicio, la serie y la hora, y los borra al terminar.")}</p></section>
   <section class="sec"><h2 class="h">${$t("Estudios")}</h2>${STUDIES.map(([t,x])=>`<p class="help ab"><b>${t}</b>${x}</p>`).join('')}</section>
-  <section class="sec"><h2 class="h">${$t("Créditos")}</h2><p class="help">${$t("Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D: cuerpo de MakeHuman (dominio público) y músculos de human-muscle-rig © 2026 Robin Neubauer, con licencia CC BY 4.0 (creativecommons.org/licenses/by/4.0), adaptado de BodyParts3D, © The Database Center for Life Science, con licencia CC BY 4.0. Comparación con gente que entrena: tablas de Clark, Latella y van den Hoek (2026), BMC Sports Science, Medicine and Rehabilitation, doi:10.1186/s13102-026-02195-6, con licencia CC BY-NC-ND 4.0.")}</p></section>`;
+  <section class="sec"><h2 class="h">${$t("Créditos")}</h2><p class="help">${$t("Tipografía: TeX Gyre Adventor, de GUST e-foundry. Figura 3D: cuerpo de MakeHuman (dominio público) y músculos de human-muscle-rig © 2026 Robin Neubauer, con licencia CC BY 4.0 (creativecommons.org/licenses/by/4.0), adaptado de BodyParts3D, © The Database Center for Life Science, con licencia CC BY 4.0. Comparación con gente que entrena: tablas de Clark, Latella y van den Hoek (2026), BMC Sports Science, Medicine and Rehabilitation, doi:10.1186/s13102-026-02195-6, con licencia CC BY-NC-ND 4.0.")}</p><p class="help">${$t("Lectura de fotos: Tesseract.js y Tesseract OCR, con licencia Apache 2.0 (apache.org/licenses/LICENSE-2.0).")}</p></section>`;
 }
 
 function vRoutine(){
   let h=`<div class="top">${backBtn()}</div><h1 class="title">${$t("Rutina")}</h1>`;
   {const n=impCount();if(n)h+=`<button class="tpl imp-card" data-act="imp-open"><span class="tpl-n">${n}<i>${n===1?$t("cambio"):$t("cambios")}</i></span><span class="main"><span class="t">${$t("Mejorar mi rutina")}</span></span>${icon('right','i chev')}</button>`}
   if(S.days.some(d=>d.items.length))h+=`<button class="tpl imp-card" data-act="ap-open"><span class="tpl-n">${icon('plus')}</span><span class="main"><span class="t">${$t("Añadir a mi rutina")}</span><span class="s">${$t("Hyrox, cardio, abdomen o agarre")}</span></span>${icon('right','i chev')}</button>`;
-  if(!S.days.length)h+=`<p class="lead">${$t("Empieza por tu primer día.")}</p>`;
+  if(!S.days.length)h+=`<div class="imp-card">${pgCard()}</div>`;
   h+=S.days.map(d=>`<section class="day-block"><div class="day-head"><button class="day-name" data-act="edit-day" data-id="${escA(d.id)}"><span class="h">${esc(d.name)}</span>${d.label?`<span class="muted">${esc(d.label)}</span>`:''}</button><button class="link" data-act="edit-day" data-id="${escA(d.id)}">${$t("Editar día")}</button></div>
   ${d.items.length?`<ul class="list">${d.items.map((it,ii)=>`<li class="item-row"><button class="row" data-act="edit-item" data-day="${escA(d.id)}" data-id="${escA(it.id)}">${dib(S.ex[it.ex])}<span class="main"><span class="t">${esc(exName(it.ex))}</span><span class="s nums">${itTxt(it)}</span></span></button><span class="mv"><button class="ibtn" data-act="mv-item" data-day="${escA(d.id)}" data-id="${escA(it.id)}" data-d="-1" aria-label="${$t("Subir {0}",esc(exName(it.ex)))}"${ii===0?' disabled':''}>${icon('chevUp')}</button><button class="ibtn" data-act="mv-item" data-day="${escA(d.id)}" data-id="${escA(it.id)}" data-d="1" aria-label="${$t("Bajar {0}",esc(exName(it.ex)))}"${ii===d.items.length-1?' disabled':''}>${icon('chevDown')}</button></span></li>`).join('')}</ul>`:''}
   <button class="link" data-act="new-item" data-day="${escA(d.id)}">${icon('plus')}${$t("Añadir ejercicio")}</button></section>`).join('');
-  h+=`<div class="w-end"><button class="btn ${S.days.length?'soft':'primary'}" data-act="new-day">${icon('plus')}${$t("Añadir día")}</button></div>`;
-  h+=`<section class="sec"><h2 class="h">${$t("Rutina nueva")}</h2><ul class="tpls">${S.plan&&S.plan.a&&!S.sample&&qzWeeks(S.plan.a).length>1?`<li><button class="tpl" data-act="week-redo"><span class="tpl-n">${qi('cal')}</span><span class="main"><span class="t">${$t("Cambiar la semana")}</span></span>${icon('right','i chev')}</button></li>`:''}<li><button class="tpl" data-act="quiz-redo"><span class="tpl-n">${qi('list')}</span><span class="main"><span class="t">${$t("Hacer el cuestionario")}</span></span>${icon('right','i chev')}</button></li>${[TPL_V2].map(T=>`<li><button class="tpl" data-act="tpl" data-id="${T.id}"><span class="tpl-n">${T.days.length}<i>${$t("días")}</i></span><span class="main"><span class="t">${esc(T.title)}</span><span class="s">${esc(T.sub)}</span></span>${icon('right','i chev')}</button></li>`).join('')}</ul></section>`;
+  h+=`<div class="w-end"><button class="btn soft" data-act="new-day">${icon('plus')}${$t("Añadir día")}</button></div>`;
+  h+=`<section class="sec"><h2 class="h">${$t("Rutina nueva")}</h2><ul class="tpls">${S.plan&&S.plan.a&&!S.sample&&qzWeeks(S.plan.a).length>1?`<li><button class="tpl" data-act="week-redo"><span class="tpl-n">${qi('cal')}</span><span class="main"><span class="t">${$t("Cambiar la semana")}</span></span>${icon('right','i chev')}</button></li>`:''}<li><button class="tpl" data-act="quiz-redo"><span class="tpl-n">${qi('list')}</span><span class="main"><span class="t">${$t("Hacer el cuestionario")}</span></span>${icon('right','i chev')}</button></li>${S.days.length?`<li>${pgCard()}</li>`:''}${[TPL_V2].map(T=>`<li><button class="tpl" data-act="tpl" data-id="${T.id}"><span class="tpl-n">${T.days.length}<i>${$t("días")}</i></span><span class="main"><span class="t">${esc(T.title)}</span><span class="s">${esc(T.sub)}</span></span>${icon('right','i chev')}</button></li>`).join('')}</ul></section>`;
   return h;
 }
 
@@ -4474,7 +4492,7 @@ function amtFields(ex,it,uF){
   return `<div class="seg" role="group" aria-label="${$t("Objetivo")}"><button type="button" data-act="amt-u" data-u="m" aria-pressed="${u==='m'}">${$t("Por distancia")}</button><button type="button" data-act="amt-u" data-u="s" aria-pressed="${u==='s'}">${$t("Por tiempo")}</button></div><div class="pair" data-u="${u}">${f('f-sets',$t("Series"),a[0])}${f('f-max',u==='s'?$t("Minutos"):m==='D'?(isLb()?$t("Millas"):$t("Kilómetros")):$t("Metros"),u==='s'?NFI.format(a[2]/60):dOut(a[2],m))}</div>`;
 }
 /* el ejercicio que hay escrito ahora en el formulario, aunque aún no exista */
-const amtEx=()=>{const inp=$('#f-name');if(!inp)return null;const pk=inp.dataset.pick||'';if(pk.startsWith('L:')){const L=libE(pk.slice(2));return {name:L[1],lib:L[0]}}if(pk.startsWith('I:'))return S.ex[pk.slice(2)];return inp.value.trim()?findEx(inp.value)||{name:inp.value}:null};
+const amtEx=()=>{if(sheetOpen&&pgE)return pgE.ex;const inp=$('#f-name');if(!inp)return null;const pk=inp.dataset.pick||'';if(pk.startsWith('L:')){const L=libE(pk.slice(2));return {name:L[1],lib:L[0]}}if(pk.startsWith('I:'))return S.ex[pk.slice(2)];return inp.value.trim()?findEx(inp.value)||{name:inp.value}:null};
 const amtIt=()=>{const c=cur(),day=S.days.find(x=>x.id===c.day);return day&&c.id?day.items.find(x=>x.id===c.id):null};
 function amtSync(){const w=$('#f-amt');if(!w)return;const ex=amtEx(),k=amtK(ex);if(w.dataset.k===k)return;w.dataset.k=k;w.innerHTML=amtFields(ex,amtIt());const i=$('#f-incw');if(i)i.hidden=!!k&&mzOf(ex)!=='k'}
 /* lo que hay en el formulario, ya en segundos o metros; con aviso si algo no cuadra */
@@ -4527,8 +4545,8 @@ function vExEdit(c){
 /* la misma pantalla sirve para cambiar un ejercicio de la rutina por cualquiera de la lista: c.swap={day,id} */
 function swapWho(c){const w=c&&c.swap,day=w&&S.days.find(x=>x.id===w.day),it=day&&day.items.find(x=>x.id===w.id),ex=it&&S.ex[it.ex];return ex?{day,it,ex}:null}
 function vPick(c){
-  const w=swapWho(c);
-  return `${w?`<div class="top">${backBtn($t("Volver"))}</div><h1 class="title">${$t("Cambiar {0}",esc(w.ex.name))}</h1><p class="sub">${$t("Tu historial se queda.")}</p>`:`<div class="top">${backBtn($t("Entreno"))}</div><h1 class="title">${$t("Añadir ejercicio")}</h1><p class="sub">${$t("Solo para hoy.")}</p>`}
+  const w=swapWho(c),pq=c.pg&&PGR&&PGR.D&&PGR.D[c.pg.i]&&PGR.D[c.pg.i].it[c.pg.j];
+  return `${pq?`<div class="top">${backBtn($t("Volver"))}</div><h1 class="title">${$t("¿Cuál es?")}</h1><p class="sub" translate="no">«${esc(pq.nm)}»</p>`:w?`<div class="top">${backBtn($t("Volver"))}</div><h1 class="title">${$t("Cambiar {0}",esc(w.ex.name))}</h1><p class="sub">${$t("Tu historial se queda.")}</p>`:`<div class="top">${backBtn($t("Entreno"))}</div><h1 class="title">${$t("Añadir ejercicio")}</h1><p class="sub">${$t("Solo para hoy.")}</p>`}
   <label class="field"><span class="vh">${$t("Buscar ejercicio")}</span><input id="pick-q" type="search" placeholder="${$t("Busca: press banca, jalón, sentadilla…")}" autocomplete="off" value="${esc(c.q||'')}"></label>
   <ul class="list" id="pick-list">${pickRows(c.q||'')}</ul>`;
 }
@@ -7341,7 +7359,7 @@ const ACT={
   },
   'add-ex':()=>go({v:'pick',q:''}),
   pick:d=>{
-    const w=swapWho(cur());if(!S.draft&&!w)return back();
+    const pg=cur().pg,w=pg?null:swapWho(cur());if(pg){const k=d.lib||d.id&&S.ex[d.id]&&S.ex[d.id].lib;nav.pop();if(k&&PGR&&PGR.D)pgIs(pg.i,pg.j,k);render();return}if(!S.draft&&!w)return back();
     const ex=d.id&&S.ex[d.id]?S.ex[d.id]:d.lib?libEx(d.lib):null;if(!ex)return;if(!w)return pickAdd(ex);nav.pop();swapTo(w.it,ex);
   },
   'mus-help':(d,el)=>{const on=el.getAttribute('aria-pressed')==='true';if(!on&&document.querySelectorAll('#'+d.p+'-helpw [aria-pressed="true"]').length>=3)return toast($t("Elige hasta 3."));el.setAttribute('aria-pressed',String(!on));musUI(d.p)},
@@ -8074,6 +8092,337 @@ Object.assign(ACT,{
   'sol-on':async()=>{const a=pushAsk();closeSheet();if(await a){delete S.pn;save();solReg();toast($t("Avisos activados"));renderKeep()}},
   'sol-sw':async(d,b)=>{if(solOn()){S.pn=0;save();b.setAttribute('aria-checked','false');haptic();solOff(S.social.k)}else if(await pushAsk()){delete S.pn;save();b.setAttribute('aria-checked','true');haptic();solReg()}}
 });
+/* ───────── Pegar tu rutina ─────────
+   De un texto (notas, WhatsApp, una tabla…) o de fotos saca los días, los ejercicios, las series y las repeticiones.
+   Todo pasa en el móvil: ni el texto ni las fotos salen de él. Nada se guarda hasta que lo apruebas. */
+/* mismo texto en minúsculas y sin acentos, letra a letra, para que las posiciones coincidan */
+const pgLow=s=>[...s].map(c=>{if(/[×✕✖хX]/.test(c))return 'x';if(/[–—−‒]/.test(c))return '-';if(/[’‘´`′]/.test(c))return "'";if(/[“”″]/.test(c))return '"';if(c==='ß')return 's';const n=c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return n.length===1?n:c.length===1?n[0]||c:' '.repeat(c.length)}).join('');
+const PG_WD='lunes|martes|miercoles|jueves|viernes|sabado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag';
+const PG_DAY=new RegExp(`^(?:(?:dia|day|jour|tag|sesion|session|seance|entreno|entrenamiento|entrainement|workout|training|einheit|rutina|routine)\\s*(?:n[º°o.]*\\s*)?[#.-]?\\s*([1-9]|10|[a-f]|iii|ii|iv|i|v|uno|dos|tres|cuatro|cinco|seis|one|two|three|four|five|six|un|deux|trois|quatre|eins|zwei|drei|vier)(?![\\p{L}\\d]|\\s*(?:de |dias|series|sets|semanas|min|x\\s*\\d))|(${PG_WD})(?![\\p{L}])|(\\d)(?:er|o|do|to|[º°])\\s+(?:dia|day))`,'u');
+const PG_NUM={a:1,b:2,c:3,d:4,e:5,f:6,i:1,ii:2,iii:3,iv:4,v:5,uno:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,one:1,two:2,three:3,four:4,five:5,six:6,un:1,deux:2,trois:3,quatre:4,eins:1,zwei:2,drei:3,vier:4};
+/* palabras que solas hacen de título de un día o de un grupo */
+const PG_MW=new Set('push pull leg legs pierna piernas torso full body fullbody cuerpo completo entero upper lower tren superior inferior empuje tiron traccion ganzkorper oberkorper unterkorper haut bas corps jambes jambe beine bein poussee tirage drucken ziehen pecho espalda hombro hombros biceps triceps brazo brazos gluteo gluteos cuadriceps cuadri femoral femorales isquios isquiotibiales gemelo gemelos abdomen abdominales abs core trapecio trapecios antebrazo antebrazos cuello lumbar lumbares dorsal dorsales deltoides deltoide pectoral pectorales chest back shoulder shoulders arms arm quads hamstrings hams glutes calves forearms traps neck poitrine pecs dos epaules epaule bras fessiers ischios mollets abdos brust rucken schulter schultern arme arm gesass waden bauch nacken unterarme cardio fuerza hipertrofia pesado ligero heavy light strength parte zona grupo musculo grupos dia day jour tag entreno rutina del de la el y e and et und con mas plus posterior lateral anterior medio'.split(' '));
+const PG_MAIN=new Set([...PG_MW].filter(w=>!/^(parte|zona|grupo|grupos|musculo|dia|day|jour|tag|entreno|rutina|del|de|la|el|y|e|and|et|und|con|mas|plus|posterior|lateral|anterior|medio|pesado|ligero|heavy|light|dos|entero|completo|body|corps|tren|haut|bas)$/.test(w)));
+const PG_NOI=/^(?:descans|rest\b|rest:|repos\b|pausa|pause|rir\b|rpe\b|nota|note|hinweis|calenta|warm|echauff|aufwarm|estira|stretch|dehn|tempo\b|cadencia|total|volumen|series\b(?!.*[a-z]{4,}.*\d\s*x)|ejercicio\b|ejercicios\b|exercise|exercice|ubung|progres|http|www|objetivo|goal|duracion|duration|semana\b|week\b|semaine\b|woche\b|peso\s*(?:[:=(\d]|$)|kg\b|reps?\b|copiar\b|editar\b)/;
+const pgL='(\\d{1,4}(?:\\s*(?:-|a|to|bis|hasta|ou|/|,|\\.(?=\\d))\\s*\\d{1,4})*)';
+const PG_U='(?:\\s*(segundos?|seconds?|secondes?|sekunden|segs?|secs?|sek|s|\'\'|"|minutos?|minutes?|minuten|mins?|\'|metros?|meters?|metres?|kilometros?|km|mts?|m)(?![\\p{L}]))?';
+const PG_SX=new RegExp(`(?<![\\d.,])(\\d{1,2})\\s*(?:(?:series?|sets?|satze?|seri\\w*|s)\\s*(?:x|\\*|por|de|of|a|d'|zu|mit|con)|x|\\*|por)\\s*(?:${pgL}${PG_U}|((?:al\\s+|hasta\\s+(?:el\\s+)?)?(?:fallo|max\\w*|amrap|failure|echec|versagen)))`,'u');
+const PG_SE=/(?<![\d.,])(\d{1,2})\s*(?:series?|sets?|satze?)(?![\p{L}])|(?:series?|sets?|satze?)\s*[:=]?\s*(\d{1,2})(?![\d.,]*\s*x)/u;
+const PG_RE=new RegExp(`${pgL}\\s*(?:repeticiones|repetitions?|repes?|reps?|rep|wdh|wiederholungen)(?![\\p{L}]|\\s*[:=]\\s*\\d)|(?:repeticiones|repetitions?|repes?|reps?|wdh|wiederholungen)\\s*[:=]?\\s*${pgL}`,'u');
+const PG_TB=/(?<=[\p{L})])\s+(\d{1,2})\s+(\d{1,3}\s*(?:-|a)\s*\d{1,3})(?![\d])/u,PG_TC=/(?<=[\p{L})])(?:\s{2,}|\t+)(\d{1,2})(?:\s+|\s*\|\s*)(\d{1,3}(?:\s*(?:-|a)\s*\d{1,3})?)(?![\d.,]*\s*(?:kg|min|'))/u;
+const PG_TD=/(?<=[\p{L})])(?:\s{2,}|\t+)(\d{1,2}\s*-\s*\d{1,2})(?!\d|[\d.,]*\s*(?:kg|min|m|s|'|"))/u;
+const PG_TM=new RegExp(`(?<![\\d.,])${pgL.replace('{1,4}','{1,5}')}${PG_U.slice(0,-1)}`,'u');
+const pgNums=s=>(s||'').match(/\d+/g)?.map(Number)||[];
+const pgUn=u=>!u?'':/^(s|seg|sec|sek|''|")/.test(u)?'s':/^(min|')/.test(u)?'n':/^(k)/.test(u)?'k':'m';
+/* series y cantidad de una línea ya limpia: {a,b: dónde está, sets, L: números, u} */
+function pgScheme(low){
+  let m=PG_SX.exec(low);
+  if(m){let s=+m[1],L=pgNums(m[2]),u=pgUn(m[3]);if(!u&&L.length===1&&s>6&&L[0]<=6&&L[0]>0){const t=s;s=L[0];L=[t]}
+    if(s>=1&&s<=12&&(m[4]||L.length&&L.every(x=>x>0)))return {a:m.index,b:m.index+m[0].length,sets:s,L,u}}
+  const a=PG_SE.exec(low),b=PG_RE.exec(low);
+  if(a||b){const s=a?+(a[1]||a[2]):0,L=b?pgNums(b[1]||b[2]):[];if((!a||s>=1&&s<=12)&&(!b||L.every(x=>x>0&&x<=100))&&(a||L.length))return {a:Math.min(a?a.index:1e9,b?b.index:1e9),b:Math.max(a?a.index+a[0].length:0,b?b.index+b[0].length:0),sets:s,L,u:''}}
+  m=PG_TB.exec(low)||PG_TC.exec(low);const tb=1;
+  if(m){const s=+m[1],L=pgNums(m[2]);if(s>=1&&s<=8&&L.every(x=>x>=3&&x<=60))return {a:m.index,b:m.index+m[0].length,sets:s,L,u:'',tb}}
+  m=PG_TD.exec(low);if(m){const L=pgNums(m[1]);if(L[0]>=3&&L[0]<L[1]&&L[1]<=60)return {a:m.index,b:m.index+m[0].length,sets:0,L,u:'',tb}}
+  return null;
+}
+/* quita lo que no es ni nombre ni series: pesos, descansos, RIR, porcentajes, enlaces */
+const pgWipe=(low,re)=>low.replace(re,x=>' '.repeat(x.length));
+function pgClean(low){
+  for(const re of [/https?:\/\/\S+/g,/^\s*\[?\d{1,2}[/.]\d{1,2}[/.]\d{2,4},?\s+\d{1,2}:\d{2}(?::\d{2})?\]?\s*(?:-\s*)?[^:]{1,40}:\s/,/(?:@\s*|(?<![\p{L}])a\s+)?(?<![\d.,])\d+(?:[.,]\d+)?\s*(?:-\s*\d+(?:[.,]\d+)?\s*)?(?:kgs?|kilos?|lbs?|libras?)(?![\p{L}])/gu,/\d+(?:[.,]\d+)?\s*%/g,/\b(?:rir|rpe)\s*[:=]?\s*\d+(?:[.,]\d+)?(?:\s*-\s*\d+(?:[.,]\d+)?)?/g,/@\s*\d+(?:[.,]\d+)?/g,/\b(?:descansos?|descansar?|desc\.?|rest|repos|pausa|pause|recuperacion)\b\s*[:=]?\s*(?:de\s+)?\d+[\d\s:.,'"-]*(?:min\w*|seg\w*|sec\w*|s|m)?(?![\p{L}])/gu,/\btempo\b\s*[:=]?\s*[\dx][\s\dx./-]*/g])low=pgWipe(low,re);
+  return low}
+const pgName=s=>s.replace(/\(\s*\)/g,' ').replace(/^[\s\-–—•·*▪◦●○►▶✓✔☑→#|>~_.,;:)\]]+/u,'').replace(/^\(?(?:\d{1,2}|[A-Fa-f]\d?)\s*[.)\]:ºª°]\s*(?=\S)/u,'').replace(/^(?:\d{1,2}|[A-F]\d)\s*[-–]?\s+(?=\p{L})/u,'').replace(/^cardio\s*:\s*(?=\p{L})/iu,'').replace(/[\p{Extended_Pictographic}\uFE0F]/gu,' ').replace(/[\s:\-–—|,;.(\[=@+/]+$/u,'').replace(/\s+[x×]$/iu,'').replace(/\s+/g,' ').trim();
+const PG_C=new Map(),PG_EQ=[[/^(?:barra|barbell|barre|langhantel)$/,'barra'],[/^(?:mancuernas?|dumbbells?|halteres?|kurzhanteln?)$/,'mancuernas'],[/^(?:maquina|machine|maschine)$/,'maquina'],[/^(?:polea|cable|poulie|kabel|kabelzug)$/,'polea'],[/^(?:peso corporal|bodyweight|poids du corps|korpergewicht)$/,'corporal']];
+/* otros nombres corrientes que la lista no tiene como sinónimo */
+const PG_ALS=[['gemelos-de-pie','elevacion de talones|elevaciones de talones|elevacion de talones de pie|elevaciones de talones de pie|talones de pie|pantorrillas|calf raises|standing calf raises'],['gemelos-sentado','elevacion de talones sentado|elevaciones de talones sentado|talones sentado|seated calf raises|soleo'],['remo-con-barra','barbell row|barbell rows|bent over row|bent over rows|remo barra|remo inclinado con barra'],['curl-con-mancuernas','dumbbell curl|dumbbell curls|dumbbell bicep curl'],['extension-de-triceps-en-polea-con-cuerda','rope pushdown|triceps rope pushdown|rope pushdowns|extension triceps cuerda|triceps cuerda|triceps con cuerda'],['extension-de-triceps-en-polea','triceps polea|triceps en polea|extension triceps polea|extensiones triceps polea|pushdown|pushdowns'],['remo-en-polea-baja','remo bajo|remo bajo polea|remo bajo en polea|remo sentado|remo polea|remo en polea'],['remo-con-barra-t','remo en punta|remo punta'],['sentadilla','sentadillas|squats'],['extension-de-cuadriceps','extension de pierna|extension de piernas|extensiones de pierna|extensiones de piernas|extension de pierna maquina|extension de piernas en maquina|extension pierna|extensiones pierna|silla de cuadriceps|maquina de cuadriceps'],['curl-femoral-tumbado','curl de pierna|curl de piernas|curl pierna|curl femoral|maquina femoral|isquios maquina|femoral'],['fondos','dips'],['elevaciones-laterales','laterales|hombro lateral con mancuernas|elevacion lateral'],['pajaros','rear delt fly|rear delt flyes|rear delt raise|posteriores|posterior con mancuernas'],['press-inclinado-con-mancuernas','incline dumbbell press|incline db press|dumbbell incline press'],['press-banca-con-mancuernas','press banca mancuerna|press de banca mancuerna|press banca mancuernas'],['curl-femoral-sentado','seated hamstring curl'],['abductores-en-maquina','abduccion de cadera en maquina|abductor|abduccion'],['aductores-en-maquina','aduccion de cadera en maquina|aductor|aduccion']];
+const PG_AL={};for(const [k,l] of PG_ALS)for(const a of l.split('|'))PG_AL[a]=k;
+/* el ejercicio de la lista que más se parece: c de 0 a 1, x si es exactamente ese */
+function pgFind(name,mus){
+  const q=mus+'|'+name;let r=PG_C.get(q);if(r!==undefined)return r;
+  const sp=x=>x.replace(/\s+/g,' ').trim(),uq=A=>A.filter((x,i)=>x&&A.indexOf(x)===i),full=uq([sp(name),sp(name).replace(/(?:\s+(?:con|de|del|en|a|al|la|el|una?|y|o|por|with|on|in|avec|mit|am|im))+$/i,''),sp(name.replace(/[()[\],;:|·]|\s[-–—]\s/g,' ')),sp(name.replace(/\([^)]*\)?/g,' '))]);
+  const ex=n=>{const k=PG_AL[norm(n.replace(/[^\p{L}\d]+/gu,' '))]||libExact(n)||libKey(n);return k&&libE(k)?k:null};r=null;
+  if(!full.length)return null;
+  for(const n of full.slice(0,3)){const k=ex(n);if(k){r={k,c:1,x:true,o:[]};break}}
+  /* «press banca (barra)»: lo de dentro del paréntesis es el material que ya lleva ese ejercicio */
+  if(!r){const m=/^(.+?)\s*(?:\(([^)]+)\)?|\s-\s([^-]+))$/.exec(name),k=m&&ex(m[1]),q=m&&pgLow(m[2]||m[3]).trim();if(k&&PG_EQ.some(([re,e])=>re.test(q)&&libE(k)[4]===e))r={k,c:1,x:true,o:[]}}
+  if(!r){let best=null;for(const n of full){const L=libRank(n,6,mus),t=L[0];if(t&&(!best||t.c-.04>best.c))best={k:t.e[0],c:t.c,x:false,o:L.map(x=>x.e[0])}}
+    const cm=sp(name.split(/[,;(]/)[0]);if(cm!==sp(name)&&W4(cm)>2&&!ex(cm)){const L=libRank(cm,6,mus),t=L[0];if(t&&t.c*.92>(best?best.c:0))best={k:t.e[0],c:t.c*.92,x:false,o:L.map(x=>x.e[0])}}
+    r=best;if(r&&r.c>=.9);else{ /* la parte de delante más larga que sea un ejercicio: «dominadas, agarre prono un palmo» */
+      const c0=sp(name.split(/[,;(]|\s[-–—]\s/)[0]),k0=c0&&c0!==sp(name)&&!pgIsMus(pgLow(c0))&&ex(c0);
+      const W=full[full.length>1?1:0].split(' ');for(let i=W.length-1;i>=1;i--){const k=ex(W.slice(0,i).join(' '));if(k){if((i>1||W.length<=6)&&!(r&&r.c>=.8)&&!PG_MW.has(pgLow(W[0]))||i>1&&!(r&&r.c>=.8))r={k,c:Math.min(.88,.6+.28*i/W.length+(i>1?.08:0)),x:false,o:[k,...(r?r.o:[])]};break}}
+      if(k0&&!(r&&r.c>=.8))r={k:k0,c:.85,x:false,o:[k0,...(r?r.o:[])]}}}
+  if(PG_C.size>600)PG_C.clear();PG_C.set(q,r);return r}
+const PG_TAIL=/(?:^|\s)(?:con|de|del|en|a|al|la|el|los|las|y|o|por|para|una|un|with|on|in|the|to|at|avec|a la|aux?|sur|mit|am|im|an|der|dem|zur?)$/;
+const pgIsMus=low=>{const W=low.replace(/[^\p{L}\d]+/gu,' ').trim().split(' ').filter(Boolean);return W.length>0&&W.length<=9&&W.every(w=>PG_MW.has(w)||/^[a-d\d]$/.test(w))&&W.some(w=>PG_MAIN.has(w)||w==='dos'&&W.length>1)};
+const pgCase=s=>s&&s===s.toUpperCase()&&/\p{L}{4}/u.test(s)?s[0]+s.slice(1).toLowerCase():s?s[0].toUpperCase()+s.slice(1):s;
+/* varias series en la misma línea: «press banca 4x8, fondos 3x10» */
+function pgSplit(raw){
+  const low=pgClean(pgLow(raw)),cut=[];let i=0,n=0;
+  while(i<low.length){const s=pgScheme(low.slice(i));if(!s||s.b<=0)break;n++;i+=s.b;const m=/^[^\p{L}\d]*(?:\([^)]*\))?\s*(?:[,;+|•·]|\s-\s|\s(?:y|and|et|und)\s)\s*(?=\p{L}{3})/u.exec(low.slice(i));if(m){cut.push(i+m[0].length);i+=m[0].length}else break}
+  if(!cut.length)return [raw];const o=[];let a=0;for(const c of cut){o.push(raw.slice(a,c));a=c}o.push(raw.slice(a));return o}
+/* el título del día sin botones, duraciones ni columnas que no sean grupos musculares */
+const pgLab=s=>{const P=s.split(/\s{3,}|\t/).map(x=>pgName(x.replace(/\d+\s*(?:series|sets|exerc|ejerc|ubung).*$/i,'').replace(/(?:^|\s)(?:copiar|editar|copy|edit|copier|modifier|kopieren|bearbeiten|ver|start|empezar)$/i,'').replace(/\s[oeyu]$/,''))).filter(Boolean);
+  return pgCase(P.filter((x,i)=>!i||pgIsMus(pgLow(x))).join(', ').slice(0,60))};
+/* «press banca 1×5» y luego «press banca 3×8» el mismo día: un solo ejercicio con todas sus series */
+const pgJoin=A=>{const o=[];for(const p of A){if(p.q===2&&o.some(x=>x.ph!==p.ph&&norm(x.nm)===norm(p.nm)))continue;const e=p.k&&p.q<2&&o.find(x=>x.k===p.k&&x.q<2);if(e&&e.ph!==p.ph&&e.sets===p.sets&&e.min===p.min&&e.max===p.max)continue; /* dos capturas que se solapan */
+  if(e&&!e.q&&!p.q&&e.sc&&p.sc&&(e.u||'')===(p.u||'')){e.sets=Math.min(20,e.sets+p.sets);e.min=Math.min(e.min,p.min);e.max=Math.max(e.max,p.max)}else if(!e||e.q||p.q)o.push(p)}return o};
+const PG_SEP='— — —';
+function pgParse(txt){
+  const R=[];   // líneas ya clasificadas
+  for(const r0 of String(txt||'').replace(/\r/g,'').normalize('NFC').split('\n')){
+    if(!r0.trim()){R.push({t:'_'});continue}
+    if(r0.trim()===PG_SEP){R.push({t:'f'});continue}
+    let raw=r0.replace(/\*\*?|__|~~/g,m=>' '.repeat(m.length)).replace(/^\s*>+/,''),low=pgClean(pgLow(raw));
+    /* [fecha] Nombre: … de un chat exportado */
+    const ch=/^\s*\[?\d{1,2}[/.]\d{1,2}[/.]\d{2,4},?\s+\d{1,2}:\d{2}(?::\d{2})?\]?\s*(?:-\s*)?[^:]{1,40}:\s/.exec(raw);if(ch){raw=raw.slice(ch[0].length);low=low.slice(ch[0].length)}
+    const tl=low.replace(/^[\s\-•·*▪◦●○►▶✓✔☑→#|>~_.,;:)\]\p{Extended_Pictographic}\uFE0F]+/u,''),off=low.length-tl.length,d=PG_DAY.exec(tl);
+    if(d&&!/^(?:entreno|entrenamiento|rutina|routine|workout|training)\s+(?:de|del|a|i|v|un)\s/.test(tl)){
+      const key=d[1]?'n'+(PG_NUM[d[1]]||+d[1]):d[3]?'n'+d[3]:d[2];let rest=raw.slice(off+d[0].length);
+      const lab=rest.replace(/^[\s:.\-–—·|,()]+/u,''),lw=pgLow(lab),wd=new RegExp(`^(?:${PG_WD})(?![\\p{L}])[\\s:.\\-–—·|,()]*`,'u').exec(lw),L0=wd?lab.slice(wd[0].length):lab;
+      const sc=pgScheme(pgClean(pgLow(L0)));
+      if(sc&&pgFind(pgName(L0.slice(0,sc.a)),'')){R.push({t:'d',s:1,key,lab:'',w:d[2]});for(const g of pgSplit(L0))R.push({t:'l',raw:g});continue}
+      R.push({t:'d',s:1,key,w:d[2],lab:pgLab(L0)});continue}
+    if(pgIsMus(tl)&&!pgScheme(low)){R.push({t:'d',s:0,lab:pgCase(pgName(raw)).slice(0,60)});continue}
+    if(/^(?:semana|week|semaine|woche)\s*\d/.test(tl)){R.push({t:'w'});continue}
+    for(const g of pgSplit(raw))R.push({t:'l',raw:g});
+  }
+  const strong=R.some(x=>x.s===1),nS=R.filter(x=>x.t==='l'&&pgScheme(pgClean(pgLow(x.raw)))).length,days=[],seen=new Set();let D=null,P=null,sub='',gap=0,ph=0,join=false;
+  const day=(key,w,lab)=>{D={key,w,lab,ph,it:[]};days.push(D);P=null;gap=0};
+  const mus=()=>{const m=norm(sub||D&&D.lab||'');for(const [re,x] of [[/pecho|chest|poitrine|brust|pector/,'Pecho'],[/espalda|back|rucken|dorsal/,'Espalda'],[/hombro|shoulder|epaule|schulter/,'Hombro lateral'],[/bicep|bizeps/,'Bíceps'],[/tricep|trizeps/,'Tríceps']])if(re.test(m)&&m.split(/ y | and | et | und |[+,/]/).length===1)return x;return ''};
+  for(let i=0;i<R.length;i++){const x=R[i];
+    if(x.t==='_'){gap++;continue}
+    if(x.t==='f'){ph++;P=null;sub='';join=days.length>0;continue}
+    if(x.t==='w'){P=null;continue}
+    if(x.t==='d'){join=false;
+      if(x.s){sub='';P=null;const h=days.filter(y=>y.key===x.key&&y.it.length).pop();if(h&&h.ph!==ph){D=h;h.ph=ph;if(!h.lab)h.lab=x.lab||'';continue}
+        const e=days.find(y=>y.key===x.key&&!y.it.length);if(e)days.splice(days.indexOf(e),1);day(x.key,x.w,x.lab||e&&e.lab||'');continue}
+      if(strong){if(D){sub=x.lab;if(!D.auto&&!D.lab){D.auto=1;D.labs=[]}if(D.auto&&!D.labs.includes(x.lab))D.labs.push(x.lab)}P=null;continue}
+      /* sin «Día 1»: un grupo muscular con ejercicios es un día; dos títulos seguidos, uno solo */
+      const r0=ph&&days.find(y=>!y.key&&y.ph!==ph&&y.it.length&&norm(y.lab)===norm(x.lab));if(r0){D=r0;r0.ph=ph;sub='';P=null;continue}
+      if(D&&!D.it.length&&!D.key)D.lab=D.lab?D.lab+' · '+x.lab:x.lab;else day('',null,x.lab);sub='';P=null;continue}
+    const low=pgClean(pgLow(x.raw)),raw=[...low].length===low.length&&low.length===x.raw.length?x.raw.split('').map((c,j)=>low[j]===' '&&c!=='\t'?' ':c).join(''):x.raw,sc=pgScheme(low),tr=pgLow(pgName(raw));
+    if(!tr||PG_NOI.test(tr)&&!(sc&&pgFind(pgName(raw.slice(0,sc.a)),'')?.c>.8)){if(!(sc&&P&&!P.sc&&/^(?:series|sets|reps?|repeticiones)/.test(tr)))continue}
+    let nm=sc?pgName(raw.slice(0,sc.a)):pgName(raw.replace(/\s{3,}.*$|\t.*$/,''));const after=sc?pgName(raw.slice(sc.b)):'';
+    let rest='';if(!sc){const q=/(?:^|[\s:,(-])\d{1,5}(?:\s*-\s*\d{1,5})?\s*(?:min\w*|seg\w*|sec\w*|sek\w*|s|km|kilometros?|m|mts?|metros?|'|"|'')(?![\p{L}])/u.exec(low);if(q){rest=q[0];nm=pgName(raw.slice(0,q.index).replace(/\s{3,}.*$|\t.*$/,''))||pgName(raw.slice(q.index+q[0].length));if(!/\p{L}{3}/u.test(nm))continue}}
+    if(sc&&!/\p{L}{3}/u.test(nm)&&/\p{L}{3}/u.test(after)&&!P)nm=after;
+    else if(sc&&!/\p{L}{3}/u.test(nm)&&/\p{L}{3}/u.test(after)&&(P&&P.sc)&&pgFind(after.split(/\s{3,}/)[0],mus())?.c>.6)nm=after.split(/\s{3,}/)[0];
+    if(sc&&(!/\p{L}{3}/u.test(nm)||/^(?:series?|sets?|reps?|repeticiones|objetivo|target)\b/.test(pgLow(nm)))){ // solo series: son del ejercicio de antes
+      if(P){if(!P.sc)P.sc=sc;else{if(!P.sc.sets&&sc.sets)P.sc.sets=sc.sets;if(!P.sc.L.length&&sc.L.length){P.sc.L=sc.L;P.sc.u=sc.u}}}continue}
+    if(!/\p{L}{3}/u.test(nm))continue;
+    /* un trozo suelto que empieza por «con», «en»… o por un paréntesis es la segunda línea del nombre de antes */
+    if(!sc&&/^(?:con|de|del|en|a|al|o|y|e|with|on|in|avec|a la|mit|am|im|und|oder|ou|et|or|and)\s/.test(pgLow(nm))||!sc&&/^[^(]*\)/.test(nm)){if(P&&P.i>=i-3&&W4(nm)<=6&&!P.done){const jn=P.nm+' '+nm,fj=pgFind(jn,mus());if(fj&&(!P.f||fj.x||fj.c>=P.f.c-.05||PG_TAIL.test(pgLow(P.nm)))){P.nm=jn;P.f=fj;P.i=i}}continue}
+    const W=nm.split(/\s+/).length,f=pgFind(nm,mus());
+    /* nombre partido en dos líneas */
+    if(P&&P.i>=i-3&&!P.done){const jn=P.nm+' '+nm,tail=PG_TAIL.test(pgLow(P.nm)),fj=pgFind(jn,mus()),solo=f&&(f.x||f.c>=.8);
+      if(!(P.sc&&sc)&&W<=5&&(tail||!solo&&fj&&(fj.x||fj.c>=.85&&fj.c>=(P.f?P.f.c:0)-.02&&fj.k!==(P.f||{}).k))){P.nm=jn;P.f=fj;P.i=i;if(sc)P.sc=sc;if(!PG_TAIL.test(pgLow(jn)))P.done=1;continue}}
+    const nx=!sc&&pgSolo(R,i);
+    if(!sc&&!(nx&&W<=8&&!pgIsMus(pgLow(nm)))){const mw=pgLow(nm).split(/\s+/).every(w=>PG_MW.has(w));if(mw&&nS>=2||!(f&&(f.x||f.c>=.88&&W>1&&W<=7&&(nS<4||f.c>=.97)))&&!(W<=7&&PG_TAIL.test(pgLow(nm))&&f&&f.c>.5))continue}
+    else if(sc&&sc.tb&&pgIsMus(pgLow(nm)))continue;
+    else if(sc&&(!f||f.c<.62)&&W>=6||W>13&&!(f&&f.x))continue;
+    if(!D)day('',null,'');
+    /* la captura siguiente empieza a mitad de un día que ya salía en la anterior */
+    if(join){join=false;const e=[...days].reverse().find(d=>d.it.some(p=>p.ph!==ph&&(f&&p.f&&f.k===p.f.k||norm(p.nm)===norm(nm))&&JSON.stringify(p.sc&&[p.sc.sets,p.sc.L])===JSON.stringify(sc&&[sc.sets,sc.L])));if(e)D=e}
+    /* dos en uno: «press banca + aperturas 3x12» */
+    const B=nm.split(/\s+\+\s+|\s+(?:superserie|superset|biserie)\s+(?:con|with)?\s*|\s+\/\s+/i);
+    if(B.length>1&&B.length<4&&!(f&&f.x)){const F=B.map(b=>pgFind(b.trim(),mus()));if(F.every(q=>q&&(q.x||q.c>=.8))){B.forEach((b,j)=>{P={nm:b.trim(),f:F[j],sc,i,gap,ph};gap=0;D.it.push(P)});continue}}
+    P={nm,f,sc,i,gap,rest,ph};gap=0;D.it.push(P);
+  }
+  if(strong)for(const d of days)if(!d.key&&!(d.it.length>=3&&d.it.every(p=>p.sc&&p.f&&(p.f.x||p.f.c>=.8))))d.it=[];
+  /* sin títulos: los bloques separados por una línea en blanco son días si todos tienen al menos 3 ejercicios */
+  let G=days.filter(d=>d.it.length);
+  /* el mismo día dos veces (un resumen y luego el detalle, o varias semanas): vale el que más ejercicios trae */
+  {const n=d=>d.it.filter(p=>p.sc&&p.f).length;G=G.filter((d,i)=>!d.key||!G.some((e,j)=>e!==d&&e.key===d.key&&(n(e)>n(d)||n(e)===n(d)&&j<i)))}
+  if(G.length===1&&!G[0].key&&!G[0].lab){const b=[[]];for(const p of G[0].it){if(p.gap&&b[b.length-1].length)b.push([]);b[b.length-1].push(p)}if(b.length>1&&b.length<8&&b.every(q=>q.length>=3))G=b.map(it=>({key:'',lab:'',it}))}
+  const used=new Set();
+  return G.slice(0,10).map((d,i)=>{const n=/^n\d+$/.test(d.key||'')?+d.key.slice(1):0;const nn=n&&!used.has(n)?n:i+1,name=d.w?PG_ES[d.key]||pgCase(d.key):PG_D(nn);used.add(nn);
+    return {name,lab:(d.auto?d.labs.join(', '):d.lab||'').slice(0,60),it:pgJoin(d.it.slice(0,30).map(p=>pgItem(p)))}});
+}
+/* ¿la línea siguiente son solo las series? («4 series · 8-10 reps») */
+function pgSolo(R,i){for(let j=i+1;j<R.length&&j<=i+2;j++){const x=R[j];if(x.t==='_')continue;if(x.t!=='l')return false;const low=pgClean(pgLow(x.raw)),sc=pgScheme(low);if(!sc)return false;const a=low.slice(0,sc.a),b=low.slice(sc.b);return !/\p{L}{3}/u.test(a)&&!/^[^\p{L}]*\p{L}{3}/u.test(b)||/^\s*(?:series?|sets?|reps?|repeticiones|objetivo|target)\b/.test(low)}return false}
+const W4=s=>s.split(/\s+/).length;
+/* «Día 1» se guarda en español y se enseña traducido; los días de la semana, como los has escrito */
+const PG_D=n=>'Día '+n,PG_ES={miercoles:'Miércoles',sabado:'Sábado'};
+/* lo normal para cada ejercicio cuando el texto no lo dice */
+function pgDef(k){const m=EXM[k]||'';if(!m)return [3,8,12];if(m==='s')return EXMC.has(k)?[1,600,600]:[3,30,45];if(m==='k')return [3,20,40];if(EXMT.has(k))return [1,1200,1200];return m==='D'?[1,3000,3000]:k==='sprints'?[6,60,60]:k==='natacion'||k==='remo-de-cardio'||k==='esqui-en-maquina'?[1,1000,1000]:[3,20,20]}
+function pgAmt(k,sc){
+  const m=EXM[k]||'',[s0,a0,b0]=pgDef(k),o={sets:sc&&sc.sets||s0,min:a0,max:b0};if(EXMT.has(k))o.u='s';
+  const L=sc?sc.L:[],u=sc?sc.u:'';if(!L.length)return o;let lo=Math.min(...L),hi=Math.max(...L);
+  if(!m){if(!u&&hi<=100){o.min=lo;o.max=hi}return o}
+  if(m==='s'){const q=u==='n'||!u&&EXMC.has(k)&&hi<=60?60:1;if(u!=='m'&&u!=='k'&&hi*q<=36000){o.min=lo*q;o.max=hi*q}return o}
+  if(m==='k'){if(u==='m'||!u&&lo>=5){o.min=lo;o.max=hi}return o}
+  if(u==='n'||u==='s'||!u&&m==='D'&&hi<=90){const v=hi*(u==='s'?1:60);if(v>=30&&v<=36000){o.min=o.max=v;o.u='s'}}
+  else{const v=hi*(u==='k'||!u&&hi<50?1000:1);if(v>=10&&v<=300000){o.min=o.max=v;delete o.u}}
+  return o}
+function pgItem(p){
+  const f=p.f,bad=f&&!f.x&&/^[dDk]$/.test(EXM[f.k]||'')&&p.sc&&p.sc.sets>1&&!p.sc.u,k=f&&!bad&&(f.x||f.c>=.62)?f.k:'';let sc=p.sc;
+  /* «correr 20 min», «remo 2 km»: la cantidad va suelta */
+  if(k&&EXM[k]&&!(sc&&sc.L.length)){const m=PG_TM.exec(pgLow(p.nm+' '+(p.rest||'')));if(m)sc={sets:sc&&sc.sets||0,L:pgNums(m[1]),u:pgUn(m[2])}}
+  return {id:uid(),ph:p.ph||0,nm:p.nm.slice(0,80),k,q:!k?2:f.x||f.c>=.9?0:1,o:f?[...new Set([f.k,...f.o])].slice(0,5):[],...(pgAmt(k,sc)),sc:sc?{sets:sc.sets,L:sc.L,u:sc.u}:null};
+}
+/* ── fotos y capturas ──
+   Tesseract (código libre, licencia Apache 2.0) lee las letras dentro del propio móvil. Solo se descarga la primera vez que se usa. */
+let PGW=null,pgProg=null;
+const pgJs=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();no(Error('red'))};document.head.appendChild(s)});
+async function pgWorker(){
+  if(PGW)return PGW;const B=new URL('.',location.href).href;if(!window.Tesseract)await pgJs(B+'mch-leer.js');
+  const w=await Tesseract.createWorker('mch-leer-'+(['es','en','fr','de'].includes(LANG)?LANG:'es'),1,{workerPath:B+'mch-leer-w.js',workerBlobURL:false,corePath:B+'mch-leer-n.js',langPath:B.slice(0,-1),gzip:true,cacheMethod:'none',logger:m=>{if(pgProg)pgProg(m)}});
+  await w.setParameters({preserve_interword_spaces:'1'});return PGW=w}
+/* a un tamaño cómodo, en gris y siempre letra oscura sobre fondo claro */
+async function pgImg(file){
+  const u=URL.createObjectURL(file),im=new Image();try{im.src=u;await im.decode()}finally{setTimeout(()=>URL.revokeObjectURL(u),4000)}
+  const W=im.naturalWidth,H=im.naturalHeight,k=Math.min(W<1100?Math.min(2,1290/W):1,1400/Math.min(W,H),Math.sqrt(12e6/(W*H))),c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);
+  const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);
+  const I=x.getImageData(0,0,c.width,c.height),d=I.data,h=new Uint32Array(256);let s=0;const n=d.length/4;
+  for(let i=0;i<d.length;i+=4){const g=(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;d[i]=g;h[g]++;s+=g}
+  const inv=s/n<118;for(let i=0;i<d.length;i+=4){const g=inv?255-d[i]:d[i];d[i]=d[i+1]=d[i+2]=g;d[i+3]=255}
+  const ln=pgRules(d,c.width,c.height);x.putImageData(I,0,0);c.ln=ln;return c}
+/* las rayas de las tablas estorban al leer: se borran, pero se apuntan para saber qué va en cada fila */
+function pgRules(d,W,H){
+  const g=(x,y)=>d[(y*W+x)*4],hz=[],vt=[],T=7;
+  for(let y=3;y<H-3;y++){let n=0,best=0,a=0,ba=0,mi=0;for(let x=0;x<W;x+=2){const q=g(x,y),e=Math.abs(q-g(x,y-3))>=T&&Math.abs(q-g(x,y+3))>=T||Math.abs(g(x,y-1)-g(x,y+2))>=T&&Math.abs(q-g(x>6?x-6:x,y))<T;if(e){if(!n)a=x;mi=0;n=x-a+2;if(n>best){best=n;ba=a}}else if(n&&++mi>7)n=0}
+    if(best>W*.45){const l=hz[hz.length-1];if(l&&y-l.y1<=6){l.y1=y;l.x0=Math.min(l.x0,ba);l.x1=Math.max(l.x1,ba+best)}else hz.push({y0:y,y1:y,x0:ba,x1:ba+best})}}
+  /* rayas finas de arriba abajo y de lado a lado: fuera */
+  const bg=(x,y,dx,dy)=>Math.max(g(Math.max(0,Math.min(W-1,x-dx)),Math.max(0,Math.min(H-1,y-dy))),g(Math.max(0,Math.min(W-1,x+dx)),Math.max(0,Math.min(H-1,y+dy))));
+  const wipe=(vert,minL)=>{const A=vert?W:H,B=vert?H:W,P=vert?(a,b)=>g(a,b):(a,b)=>g(b,a),S=vert?(a,b,v)=>{const i=(b*W+a)*4;d[i]=d[i+1]=d[i+2]=v}:(a,b,v)=>{const i=(a*W+b)*4;d[i]=d[i+1]=d[i+2]=v},out=[];
+    for(let a=5;a<A-5;a++){let s=-1;for(let b=0;b<=B;b++){const v=b<B?P(a,b):255,dk=b<B&&v<215&&(P(a-5,b)-v>=T||P(a+5,b)-v>=T);if(dk){if(s<0)s=b}else if(s>=0){if(b-s>=minL)out.push([a,s,b]);s=-1}}}
+    for(const [a,s,e] of out)for(let b=s;b<e;b++)S(a,b,Math.max(P(a-5,b),P(a+5,b)));
+    return out};
+  const v=wipe(true,Math.max(70,H*.03));wipe(false,W*.2);
+  for(const [a,s,e] of v){const l=vt[vt.length-1];if(l&&a-l.x<=6)l.x=a;else vt.push({x:a,y0:s,y1:e})}
+  return {hz,vt}}
+/* junta las palabras que están a la misma altura: así «Press banca» y su «4 × 8» vuelven a ser una línea.
+   ln: las rayas de la imagen; lo que va entre dos rayas es una sola fila, aunque el nombre ocupe dos líneas */
+function pgOcrRows(W,ln){
+  W=W.filter(w=>w.t.trim()&&w.y1-w.y0>5&&(w.c>35||/^\d{1,3}(?:\s*[xX×-]\s*\d+)?$/.test(w.t))&&/[\p{L}\d]/u.test(w.t));if(!W.length)return {h:0,O:[]};
+  const hs=W.filter(w=>/[\p{L}\d]{2}/u.test(w.t)).map(w=>w.y1-w.y0).sort((a,b)=>a-b),h=hs[hs.length>>1]||20,mid=w=>(w.y0+w.y1)/2;
+  W=W.filter(w=>w.y1-w.y0<h*4);
+  const rows=Q=>{const L=[];for(const w of [...Q].sort((a,b)=>b.t.length-a.t.length)){const m=mid(w),l=L.reduce((a,l)=>!a||Math.abs(l.m-m)<Math.abs(a.m-m)?l:a,null);if(l&&Math.abs(l.m-m)<h*.6)l.w.push(w);else L.push({m,w:[w]})}
+    for(const l of L)l.w.sort((a,b)=>a.x0-b.x0);return L.sort((a,b)=>a.m-b.m)};
+  /* los dibujitos y las viñetas de la izquierda se leen como letras sueltas */
+  const junk=(g,nx)=>nx&&!/^\d{1,2}[.)]?$/.test(g.t)&&(g.t.replace(/[^\p{L}\d]/gu,'').length<=2||g.c<55&&g.t.length<6);
+  const str=l=>{const w=l.w;while(w.length>1&&w[1].x0-w[0].x1>h*.55&&junk(w[0],w[1]))w.shift();let s='',e=null;for(const q of w){if(e!==null)s+=q.x0-e>h*1.5?'   ':' ';s+=q.t;e=q.x1}return s};
+  const sch=t=>pgScheme(pgClean(pgLow(pgFix(t)))),out=[],hz=(ln&&ln.hz||[]).filter(l=>l.x1-l.x0>h*8),used=new Set();
+  for(let i=0;i+1<hz.length;i++){const A=hz[i],B=hz[i+1],Q=W.filter(w=>!used.has(w)&&mid(w)>A.y0&&mid(w)<B.y1&&w.x0>=Math.min(A.x0,B.x0)-h*4);if(!Q.length)continue;const L=rows(Q);
+    if(L.length<2||L.length>6)continue;const T=L.map(l=>str({w:[...l.w]}));if(T.filter(t=>sch(t)).length>1)continue;
+    /* columnas: trozos de texto que no se pisan a lo ancho */
+    const C=[];for(const w of [...Q].sort((a,b)=>a.x0-b.x0)){const c=C[C.length-1];if(c&&w.x0-c.x1<h*.9){c.x1=Math.max(c.x1,w.x1);c.w.push(w)}else C.push({x0:w.x0,x1:w.x1,w:[w]})}
+    if(C.length>1&&C[0].w.every(w=>junk(w,C[1])))C.shift();
+    if(C.length<2&&!T.some(t=>sch(t)))continue;
+    Q.forEach(w=>used.add(w));out.push({m:(A.y1+B.y0)/2,s:C.map(c=>rows(c.w).map(l=>l.w.map(q=>q.t).join(' ')).join(' ').replace(/(\d)\s*[-–—]\s+(\d)/g,'$1-$2')).join('\t'),b:1})}
+  let L=rows(W.filter(w=>!used.has(w))).map(l=>({m:l.m,s:str(l),x:l.w[0].x0}));
+  /* las series centradas entre las dos líneas del nombre */
+  for(let i=1;i+1<L.length;i++){const a=L[i-1],b=L[i],c=L[i+1],q=sch(b.s);if(q&&b.m-a.m<h*1.35&&c.m-b.m<h*1.35&&!/\p{L}{3}/u.test(pgLow(b.s).slice(0,q.a))&&!sch(a.s)&&!sch(c.s)){a.s+=' '+c.s+'   '+b.s;L.splice(i,2)}}
+  return {h,O:[...out,...L].map(l=>({...l,s:pgFix(l.s)})).sort((a,b)=>a.m-b.m)}}
+/* dos lecturas de la misma foto, una a lo ancho y otra buscando texto suelto: de cada línea queda la que mejor se entiende */
+/* una foto a una hoja casi nunca sale recta: se busca la inclinación que pone las palabras en línea y se endereza */
+function pgSkew(W){
+  const Q=W.filter(w=>w.c>50&&w.t.length>1).slice(0,260);if(Q.length<8)return 0;const hs=Q.map(w=>w.y1-w.y0).sort((a,b)=>a-b),h=hs[hs.length>>1];
+  const sc=t=>{const y=Q.map(w=>(w.y0+w.y1)/2-(w.x0+w.x1)/2*t).sort((a,b)=>a-b);let n=0;for(let i=0;i<y.length;i++)for(let j=i+1;j<y.length&&y[j]-y[i]<h*.3;j++)n+=1-(y[j]-y[i])/(h*.3);return n};
+  const z=sc(0);let b=0,v=z;for(let a=-7;a<=7;a+=.25){const t=Math.tan(a*Math.PI/180),n=sc(t);if(n>v){v=n;b=t}}return v>z*1.15?b:0}
+/* lo que una lectura se salta y la otra no (los números sueltos, sobre todo) */
+const pgUnion=(A,B)=>A.concat(B.filter(b=>(b.c>60||/^\d{1,2}$/.test(b.t)&&b.c>25)&&/[\p{L}\d]/u.test(b.t)&&!A.some(a=>Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0)>Math.min(a.x1-a.x0,b.x1-b.x0)*.2&&Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0)>Math.min(a.y1-a.y0,b.y1-b.y0)*.2)));
+function pgMix(...Z){
+  const val=s=>{const low=pgClean(pgLow(s)),t=low.replace(/^[^\p{L}\d]+/u,'');if(PG_DAY.test(t))return 4+Math.min(1,t.length/60);const q=pgScheme(low),n=pgName(q?s.slice(0,q.a):s.replace(/\s{3,}.*$|\t.*$/,'')),f=/\p{L}{3}/u.test(n)&&W4(n)<14?pgFind(n,''):null;if(!q&&pgIsMus(t))return 2.5;
+    return (q?1.5+(q.sets&&q.L.length?.5:0)+(q.tb?0:.1):0)+(f?f.x?2.2:f.c>=.62?f.c*(W4(n)>1?2:1.5):0:0)};
+  const h=Z.map(z=>z.h).find(Boolean)||0,O=Z[0].O.map(l=>({...l,v:val(l.s)}));
+  for(const l of Z.slice(1).flatMap(z=>z.O)){const v=val(l.s),c=O.filter(o=>Math.abs(o.m-l.m)<h*(o.b||l.b?1.2:.8)).sort((a,b)=>Math.abs(a.m-l.m)-Math.abs(b.m-l.m))[0];if(!c){if(v>1.4)O.push({...l,v})}else if(v>c.v+.01){c.s=l.s;c.v=v}}
+  O.sort((a,b)=>a.m-b.m);let o='',pv=null;for(const l of O){if(pv!==null&&l.m-pv>h*(l.b?6:3.4))o+='\n';pv=l.m;o+=l.s+'\n'}return o}
+/* fallos típicos al leer números: 4xB, l0, 8—1O */
+const pgFix=t=>t.replace(/(?<![\d.,])([1-8])(\d{1,2})\s*-\s*(\d{1,2})(?![\d.,])/g,(m,a,b,c)=>+(a+b)>+c&&+b<+c?a+' x '+b+'-'+c:m).replace(/(?<![\d.,-])([1-8])-(\d{1,2})-(\d{1,2})(?![\d.,-])/g,'$1 x $2-$3').replace(/([xX×]\s*\d{1,2})[:.](\d{2})(?!\d)/g,'$1-$2').replace(/(\p{Ll}{2})(\p{Lu})(?!\p{L}*\d)/gu,'$1 $2').replace(/((?:\d\s*[xX×]\s*)|\t|\s{2,})(\d{1,2})(\d{2}|(?<=\b\d)[89])(?![\d.,]|\s*(?:kg|m|s|k)\b)/g,(m,a,b,c)=>+b>=4&&+c>+b&&+c<=30&&!/\d/.test(m.slice(a.length+b.length+c.length))?a+b+'-'+c:m).replace(/(\d\s*[xX×]\s*)([\dOoIlBS|]{1,3})(?![\p{L}])/gu,(m,a,b)=>a+b.replace(/[Oo]/g,'0').replace(/[Il|]/g,'1').replace(/B/g,'8').replace(/S/g,'5')).replace(/(\d)\s*[-–—]\s*([\dOo]{1,2})(?=[^\p{L}\d]|$)/gu,(m,a,b)=>a+'-'+b.replace(/[Oo]/g,'0')).replace(/\b([Il|])(?=\d?\s*[xX×]\s*\d)/g,'1').replace(/(?<=^|\s)[«»°•·*+©®@¢eo]{1,2}\s+(?=\p{Lu})/gmu,'• ');
+async function pgOcr(files,prog){
+  const o=[];let i=0,n=0;const N=files.length*2;pgProg=m=>prog&&prog(i,m.status==='recognizing text'?(n+m.progress)/N:null);
+  const w=await pgWorker();
+  for(const f of files){let c;try{c=await pgImg(f)}catch(e){n+=2;i++;continue}
+    const R=[];for(const psm of ['11','6']){await w.setParameters({tessedit_pageseg_mode:psm});const r=await w.recognize(c,{},{blocks:true,text:false}),W=[];
+      for(const b of r.data.blocks||[])for(const p of b.paragraphs)for(const l of p.lines)for(const q of l.words)W.push({t:q.text,c:q.confidence,x0:q.bbox.x0,y0:q.bbox.y0,x1:q.bbox.x1,y1:q.bbox.y1});
+      R.push(W);n++}
+    const t=pgSkew(R[0]);if(t)for(const w of R.flat()){const k=(w.x0+w.x1)/2*t;w.y0-=k;w.y1-=k}
+    o.push(pgMix(...[R[0],R[1],pgUnion(R[0],R[1]),pgUnion(R[1],R[0])].map(W=>pgOcrRows(W,t?null:c.ln))));c.width=c.height=0;i++}
+  return o.join('\n'+PG_SEP+'\n')}
+
+/* ── pantallas ── */
+let PGR=null,pgE=null,pgRun=0,pgBye=0;
+const pgNew=()=>PGR||(PGR={txt:'',D:null,rd:null});
+const pgAll=()=>PGR&&PGR.D?PGR.D.flatMap(d=>d.it):[];
+const pgMiss=()=>pgAll().filter(p=>p.q===2);
+const pgCard=()=>`<button class="tpl" data-act="pg-open"><span class="tpl-n">${qi('paste')}</span><span class="main"><span class="t">${$t("Pegar mi rutina")}</span><span class="s">${$t("Texto, fotos o capturas")}</span></span>${icon('right','i chev')}</button>`;
+function vPegar(){
+  pgNew();const n=k=>td(libE(k)[1]),eg=[td('Pecho'),n('press-banca')+' 4x8-10',n('fondos')+' 3x12','',td('Espalda'),n('dominadas')+' 4x8','…'].join('\n');
+  return `<div class="top">${backBtn()}</div><h1 class="title">${$t("Pegar mi rutina")}</h1>
+  <div class="pg-src"><button class="btn soft" data-act="pg-paste">${qi('paste')}${$t("Pegar texto")}</button><label class="btn soft" for="pg-in">${qi('foto')}${$t("Elegir fotos")}</label></div>
+  <input type="file" id="pg-in" class="vh" accept="image/*" multiple tabindex="-1">
+  <label class="field pg-tx"><span class="vh">${$t("Tu rutina")}</span><textarea id="pg-t" placeholder="${esc(eg)}" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="20000">${esc(PGR.txt)}</textarea></label>
+  <div id="pg-b">${pgFoot()}</div>`;
+}
+const pgFoot=()=>PGR.rd?`<div class="pg-rd" role="status"><span>${esc(PGR.rd.t)}</span><i><b style="transform:scaleX(${Math.max(.03,PGR.rd.p||0).toFixed(3)})"></b></i></div>`:`<div class="form-acts"><button class="btn primary" data-act="pg-go"${PGR.txt.trim()?'':' disabled'}>${$t("Crear rutina")}</button></div>`;
+function pgPaint(){const b=$('#pg-b');if(!b||cur().v!=='pegar')return;const B=b.querySelector('.pg-rd b');if(PGR.rd&&B){B.style.transform=`scaleX(${Math.max(.03,PGR.rd.p||0).toFixed(3)})`;const t=b.querySelector('.pg-rd span');if(t.textContent!==PGR.rd.t)t.textContent=PGR.rd.t}else b.innerHTML=pgFoot()}
+/* del texto a la revisión; si no hay ejercicios, se queda el texto para arreglarlo */
+function pgGo2(t,foto){
+  PGR.txt=String(t||'').slice(0,20000);let D=[];try{D=pgParse(PGR.txt)}catch(e){console.warn(e)}
+  if(!D.length){if(cur().v==='pegar')render();return toast(foto?$t("No encuentro ejercicios en la foto."):$t("No encuentro ejercicios en el texto."))}
+  PGR.D=D;if(cur().v==='pegar')go({v:'pegar2'})}
+async function pgRead(files){
+  files=[...files].filter(f=>/^image\//.test(f.type)||!f.type).slice(0,10);if(!files.length||!PGR||PGR.rd)return;
+  /* las capturas seguidas llevan número: se leen en ese orden */
+  const nu=f=>+(/^IMG_(\d+)/i.exec(f.name||'')||[])[1];if(files.every(f=>nu(f)>0))files.sort((a,b)=>nu(a)-nu(b));
+  const run=++pgRun,n=files.length,t0=i=>n===1?$t('Leyendo la foto…'):$t('Leyendo la foto {0} de {1}…',Math.min(i+1,n),n);clearTimeout(pgBye);
+  PGR.rd={t:$t('Leyendo…'),p:0};pgPaint();
+  try{const t=await pgOcr(files,(i,p)=>{if(run!==pgRun||!PGR||!PGR.rd)return;if(p!=null){PGR.rd={t:t0(i),p};pgPaint()}});
+    if(run!==pgRun||!PGR)return;PGR.rd=null;pgGo2((PGR.txt.trim()?PGR.txt.trim()+'\n\n':'')+t,1)}
+  catch(e){console.warn(e);if(run!==pgRun||!PGR)return;PGR.rd=null;pgPaint();toast(navigator.onLine===false||/red|fetch|load|network/i.test(String(e&&e.message||e))?$t("Sin conexión. Pega el texto."):$t("Este móvil no puede leer fotos. Pega el texto."))}
+  finally{pgBye=setTimeout(()=>{if(PGW&&!(PGR&&PGR.rd)){PGW.terminate();PGW=null}},90000)}}
+const pgExO=p=>{const L=libE(p.k);return {id:'~pg',name:L[1],lib:p.k,muscle:L[2]}};
+/* los textos de cantidad de la app leen el ejercicio de S.ex: se presta un momento */
+const pgWith=(p,f)=>{const had=S.ex['~pg'];S.ex['~pg']=pgExO(p);try{return f(S.ex['~pg'],{ex:'~pg',sets:p.sets,min:p.min,max:p.max,...(p.u?{u:p.u}:{})})}finally{if(had)S.ex['~pg']=had;else delete S.ex['~pg']}};
+function vPegar2(){
+  if(!PGR||!PGR.D)return vPegar();const M=pgMiss().length,N=pgAll().length;
+  let h=`<div class="top">${backBtn()}</div><h1 class="title">${$t("Tu rutina")}</h1><p class="sub">${M?plural(M,$t("ejercicio por elegir"),$t("ejercicios por elegir")):`${plural(PGR.D.length,$t("día"),$t("días"))}, ${plural(N,$t("ejercicio"),$t("ejercicios"))}`}</p>`;
+  h+=PGR.D.map((d,i)=>d.it.length?`<section class="day-block"><div class="day-head"><div class="day-name"><span class="h">${esc(d.name)}</span>${d.lab?`<span class="muted">${esc(d.lab)}</span>`:''}</div></div><ul class="list pgr-l">${d.it.map((p,j)=>{
+    if(p.q===2)return `<li><button class="row pg-no" data-act="pg-row" data-i="${i}" data-j="${j}"><span class="pg-q" aria-hidden="true">?</span><span class="main"><span class="t" translate="no">${esc(p.nm)}</span><span class="s">${$t("Elige cuál es")}</span></span>${icon('right','i chev')}</button></li>`;
+    return `<li><button class="row" data-act="pg-row" data-i="${i}" data-j="${j}">${dib(p.k)}<span class="main"><span class="t">${esc(libE(p.k)[1])}</span>${p.q===1?`<span class="s" translate="no">«${esc(p.nm)}»</span>`:!p.sc?`<span class="s">${$t("Sin series en tu texto")}</span>`:''}</span><span class="num${p.sc?'':' df'}">${pgWith(p,(e,it)=>itTxt(it))}</span></button></li>`}).join('')}</ul></section>`:'').join('');
+  return h+`<div class="form-acts sec"><button class="btn primary" data-act="pg-save">${$t("Guardar rutina")}</button></div>`;
+}
+/* elegir qué ejercicio es: los parecidos primero, y el buscador entero */
+function pgWhich(i,j){const p=PGR.D[i]&&PGR.D[i].it[j];if(!p)return;sheetActs=[];pgE=null;
+  const L=[...new Set([...(p.o||[])])].filter(k=>k!==p.k&&libE(k)).slice(0,5);if(!L.length)return pgFindGo(i,j);
+  openSheet(`<h2 class="sh-t">${$t("¿Cuál es?")}</h2><p class="sh-p" translate="no">«${esc(p.nm)}»</p><ul class="list sw-list">${L.map(k=>`<li><button class="row" data-act="pg-is" data-i="${i}" data-j="${j}" data-k="${escA(k)}">${dib(k)}<span class="main"><span class="t">${esc(libE(k)[1])}</span><span class="s">${esc(exSub(libE(k)))}</span></span></button></li>`).join('')}</ul><div class="sh-acts"><button class="btn soft" data-act="pg-find" data-i="${i}" data-j="${j}">${$t("Buscar otro")}</button><button class="btn text danger" data-act="pg-del" data-i="${i}" data-j="${j}">${$t("Quitar")}</button></div>`)}
+function pgFindGo(i,j){if(sheetOpen)closeSheet();go({v:'pick',q:'',pg:{i,j}})}
+function pgEdit(i,j){const p=PGR.D[i].it[j];sheetActs=[];pgE={i,j,p,ex:pgExO(p)};
+  openSheet(`<form data-form="pg" novalidate><h2 class="sh-t">${esc(libE(p.k)[1])}</h2>${norm(p.nm)!==norm(libE(p.k)[1])?`<p class="sh-p" translate="no">«${esc(p.nm)}»</p>`:''}<div id="f-amt">${pgWith(p,(e,it)=>amtFields(e,it))}</div><div class="sh-acts"><button class="btn primary" type="submit">${$t("Guardar")}</button><button class="btn soft" type="button" data-act="pg-which" data-i="${i}" data-j="${j}">${qi('swap')}${$t("Es otro ejercicio")}</button><button class="btn text danger" type="button" data-act="pg-del" data-i="${i}" data-j="${j}">${$t("Quitar")}</button></div></form>`)}
+/* al decir qué es, los demás días con el mismo nombre se arreglan solos */
+function pgIs(i,j,k){const p=PGR.D[i]&&PGR.D[i].it[j];if(!p||!libE(k))return;const n=norm(p.nm);
+  for(const q of pgAll())if(q===p||q.q===2&&norm(q.nm)===n){q.k=k;q.q=0;Object.assign(q,{u:undefined},pgAmt(k,q.sc))}
+  for(const d of PGR.D)d.it=pgJoin(d.it)}
+const pgMusT=it=>{const n={};for(const p of it){const m=p.k&&libE(p.k)[2];if(m&&m!=='Otro')n[m]=(n[m]||0)+1}const L=Object.entries(n).sort((a,b)=>b[1]-a[1]);return joinES(L.filter((x,i)=>i<2||i<3&&x[1]>1).map((x,i)=>i?x[0].toLowerCase():x[0]))};
+function pgDone(rep){
+  const old=JSON.stringify(S.days),used=new Set(rep?[]:S.days.map(d=>norm(d.name))),N=[];
+  for(const d of PGR.D){if(!d.it.length)continue;let nm=d.name;if(used.has(norm(nm)))for(let i=S.days.length+N.length+1;used.has(norm(nm));i++)nm=PG_D(i);used.add(norm(nm));
+    const x={id:uid(),name:nm.slice(0,40),label:(d.lab||pgMusT(d.it)).slice(0,60),items:[]};
+    for(const p of d.it){const ex=libEx(p.k);if(!ex)continue;const it={id:uid(),ex:ex.id,sets:p.sets,min:p.min,max:p.max};if(p.u)it.u=p.u;x.items.push(it)}
+    if(x.items.length)N.push(x)}
+  if(!N.length)return toast($t("No queda ningún ejercicio."));
+  if(rep){S.days=N;delete S.plan;try{localStorage.setItem('mch.rtprev',old)}catch(e){}}else S.days=S.days.filter(d=>d.items.length).concat(N);
+  setGoal(S.days.length);S.onb=true;PGR=null;save();haptic();nav=[{v:'hoy'},{v:'routine'}];render();scrollTo(0,0);toast($t("Rutina guardada"))}
+VIEWS.pegar=vPegar;VIEWS.pegar2=vPegar2;FULL.push('pegar','pegar2');
+Object.assign(QI,{paste:'<path d="M15.5 5H17a2 2 0 0 1 2 2v11.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1.5"/><path d="M8.5 6.6V4.9a1.4 1.4 0 0 1 1.4-1.4h4.2a1.4 1.4 0 0 1 1.4 1.4v1.7z"/><path d="M8.5 11.5h7M8.5 15.5h4.5"/>',foto:'<rect x="3.5" y="5" width="17" height="14" rx="2.6"/><circle cx="8.6" cy="9.8" r="1.5"/><path d="M4 16.6l4.6-4 3.2 2.8 3.6-3.9 4.8 4.6"/>'});
+Object.assign(ACT,{
+  'pg-open':()=>{pgRun++;PGR=null;pgNew();go({v:'pegar'})},
+  'pg-paste':async()=>{const el=$('#pg-t');if(PGR.rd)return;let t='';try{t=await navigator.clipboard.readText()}catch(e){if(el)el.focus();return toast($t("Mantén pulsado en el cuadro y toca Pegar."))}
+    if(!t.trim()){return toast($t("No hay texto copiado."))}pgGo2(t)},
+  'pg-go':()=>{if(PGR.rd)return;const el=$('#pg-t');pgGo2(el?el.value:PGR.txt)},
+  'pg-row':d=>{const p=PGR.D[+d.i].it[+d.j];if(p)p.q===2?pgWhich(+d.i,+d.j):pgEdit(+d.i,+d.j)},
+  'pg-which':d=>pgWhich(+d.i,+d.j),
+  'pg-find':d=>pgFindGo(+d.i,+d.j),
+  'pg-is':d=>{closeSheet();pgIs(+d.i,+d.j,d.k);haptic();renderKeep()},
+  'pg-del':d=>{closeSheet();const D=PGR.D[+d.i];if(D)D.it.splice(+d.j,1);renderKeep();if(!pgAll().length)back()},
+  'pg-save':()=>{const M=pgMiss().length;if(M){const el=app.querySelector('.pg-no');if(el){el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}return toast($t("Elige o quita los que faltan."))}
+    if(!S.days.some(d=>d.items.length))return pgDone(true);
+    actionSheet($t("Ya tienes una rutina"),$t("Tu historial se queda."),[{label:$t("Cambiarla por esta"),kind:'primary',run:()=>pgDone(true)},{label:$t("Añadir estos días"),kind:'soft',run:()=>pgDone(false)},{label:$t("Cancelar"),kind:'text'}])}
+});
+FORMS.pg=()=>{if(!pgE||!PGR)return closeSheet();const v=amtRead(pgE.ex);if(!v)return;const p=PGR.D[pgE.i]&&PGR.D[pgE.i].it[pgE.j];if(p){Object.assign(p,{u:undefined},v);p.sc=p.sc||{sets:v.sets,L:[v.min,v.max],u:''};p.q=0}pgE=null;closeSheet();haptic();renderKeep()};
+document.addEventListener('input',e=>{if(e.target.id!=='pg-t'||!PGR)return;const a=!!PGR.txt.trim();PGR.txt=e.target.value;if(a!==!!PGR.txt.trim())pgPaint()});
+document.addEventListener('change',e=>{if(e.target.id!=='pg-in')return;const f=[...e.target.files||[]];e.target.value='';pgRead(f)});
+document.addEventListener('paste',e=>{if(cur().v!=='pegar'||!e.clipboardData)return;const f=[...e.clipboardData.files||[]].filter(x=>/^image\//.test(x.type));if(f.length){e.preventDefault();pgRead(f)}});
 /* ───────── Sin zoom, como una app ─────────
    Ni con dos dedos ni con dos toques. La figura 3D conserva el suyo: lo hace ella por su cuenta. */
 {const no=e=>{if(e.cancelable)e.preventDefault()},hard={passive:false};
@@ -8102,7 +8451,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   addEventListener('pointerdown',()=>{tocada=true},{once:true,capture:true});
   sw.addEventListener('controllerchange',()=>{if(!had){had=true;return}nueva=true;if(!tocada&&Date.now()-t0<15e3)entra()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)entra();else if(sw.getRegistration)sw.getRegistration().then(g=>g&&g.update()).catch(()=>{})});
-  addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(MX)return fetch('mch-'+LANG+'.js?v=6.0.7')}).catch(()=>{})});
+  addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(MX)return fetch('mch-'+LANG+'.js?v=6.0.8')}).catch(()=>{})});
 }
 }
 </script>

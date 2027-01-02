@@ -1,8 +1,8 @@
 /* MCH Strong: guarda la app en el móvil para que abra al instante y sin conexión.
    Al cambiar cualquier archivo, sube la versión para que se actualice. */
-const VERSION = 'mch-1.29.0';
+const VERSION = 'mch-1.30.0';
 const ASSETS = 'mch-assets-4'; // el cuerpo 3D, su piel y los dibujos: no se borran al actualizar la app
-const LV = '6.0.7'; // versión de los idiomas: la misma que en index.html (?v=)
+const LV = '6.0.8'; // versión de los idiomas: la misma que en index.html (?v=)
 const FILES = [
   './',
   './index.html',
@@ -79,7 +79,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  const store = /\/mch-(cuerpo|piel|cara|ejercicios)/.test(url.pathname) ? ASSETS : VERSION;
+  const store = /\/mch-(cuerpo|piel|cara|ejercicios|leer)/.test(url.pathname) ? ASSETS : VERSION;
   event.respondWith(
     caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       if (res && res.ok) { const copy = res.clone(); caches.open(store).then((c) => c.put(req, copy)); }
