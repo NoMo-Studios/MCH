@@ -466,11 +466,11 @@ html[data-vt=pop]::view-transition-new(root){animation-name:vt-in-l}
 @keyframes vt-out-r{to{transform:translateX(100%)}}
 @keyframes vt-in-l{from{transform:translateX(-28%);opacity:.7}}
 .nb{position:fixed;left:0;right:0;top:0;z-index:25;padding-top:var(--st);opacity:0;pointer-events:none;transition:opacity 180ms ease}
-.nb::before{content:'';position:absolute;inset:0;background:var(--bg);background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 1px 0 var(--line)}
+.nb::before{content:'';position:absolute;inset:0;background:var(--bg);box-shadow:0 1px 0 var(--line)}
 .nb.on{opacity:1;pointer-events:auto}
-.nb-in{position:relative;display:grid;column-gap:10px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:44px;max-width:560px;margin:0 auto;padding:0 10px}
-.nb-l{justify-self:start;min-width:0;display:flex}
-.nb-l .back{font-weight:400;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.nb-in{position:relative;display:grid;column-gap:10px;grid-template-columns:minmax(40px,1fr) minmax(0,auto) minmax(max-content,1fr);align-items:center;height:44px;max-width:560px;margin:0 auto;padding:0 10px}
+.nb-l{min-width:0;display:flex;overflow:hidden}
+.nb-l .back{flex:none;font-weight:400;white-space:nowrap}
 .nb-t{font:600 17px/1.2 var(--text);color:var(--ink);max-width:min(56vw,300px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:6px 4px}
 .nb-r{justify-self:end;display:flex;gap:2px}
 html.nb-on .wprog{top:calc(var(--st) + 44px)}
@@ -1576,6 +1576,10 @@ button.dk:active{transform:scale(.975)}
 .fst-in{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:12px 16px;border-radius:16px;background:var(--fire);color:var(--on-fire);font-weight:600}.fst-in svg{width:28px;height:28px;flex:none}
 .fr-rt{margin-top:14px}
 @media (prefers-reduced-motion:reduce){.fst.on svg{animation:none}}
+
+/* solicitudes, lo primero en Hoy */
+.sol-h{margin-top:18px;padding:2px 14px;border-radius:18px;background:var(--raised)}
+.sol-h .list>li{border:0}.sol-h .list>li+li{border-top:1px solid var(--line)}
 /* figura */
 .f3-stage{aspect-ratio:400/505}
 .f3-c{left:-20px;width:calc(100% + 40px)}
@@ -1779,7 +1783,7 @@ button.ex-note.on{white-space:normal}
 (function(){var l=null,k='mch.lang';try{l=localStorage.getItem(k)}catch(e){}
 if(!/^(es|en|fr|de)$/.test(l)){var n=(navigator.language||'es').slice(0,2).toLowerCase(),old=false;try{old=!!localStorage.getItem('mch.v1')}catch(e){}
 l=n==='es'||n==='ca'||n==='gl'||n==='eu'?'es':/^(en|fr|de)$/.test(n)?n:old?'es':'en';if(n!==l)try{localStorage.setItem(k,l)}catch(e){}}
-window.MCH_LANG=l;if(l!=='es')document.write('<script src="mch-'+l+'.js?v=6.0.6"><\/script>')})();
+window.MCH_LANG=l;if(l!=='es')document.write('<script src="mch-'+l+'.js?v=6.0.7"><\/script>')})();
 </script>
 <script>
 {
@@ -2579,6 +2583,8 @@ function nbSetup(){
   if(nbH1){T.textContent=nbH1.textContent;const top=app.querySelector('.top');
     if(top){const b=top.querySelector('.back');if(b)L.appendChild(b.cloneNode(true));for(const x of top.querySelectorAll('.ibtn'))R.appendChild(x.cloneNode(true))}
     for(const el of nbEl.querySelectorAll('[id]'))el.removeAttribute('id')}
+  /* si el nombre de la pantalla de antes no cabe junto al título, se queda solo la flecha, como en iOS */
+  const bk=L.querySelector('.back');if(bk&&bk.offsetWidth>L.clientWidth){bk.setAttribute('aria-label',bk.textContent.trim());for(const n of [...bk.childNodes])if(n.nodeType===3)n.remove()}
   nbEl.inert=!nbOn;nbCheck();
 }
 function nbCheck(){const on=!!nbH1&&nbH1.isConnected&&nbH1.getBoundingClientRect().bottom<nbEl.offsetHeight-6;if(on!==nbOn){nbOn=on;nbEl.classList.toggle('on',on);nbEl.setAttribute('aria-hidden',String(!on));nbEl.inert=!on;document.documentElement.classList.toggle('nb-on',on)}}
@@ -2614,7 +2620,7 @@ const backBtn=label=>`<button class="back" data-act="back">${icon('left')}${esc(
 function vHoy(){
   const now=Date.now(),any=S.days.length||S.sessions.length;
   let h=`<div class="top hoy-top"><span class="sp"></span>${any?flChip():''}<button class="ibtn" data-act="settings" aria-label="${$t("Ajustes")}">${icon('cog')}</button></div>
-  <h1 class="title">${S.name?`${$t("Hola, {0}",esc(S.name))}`:$t("Hoy")}</h1><p class="sub">${esc(cap(F.long.format(now)))}</p>${whoCard()}`;
+  <h1 class="title">${S.name?`${$t("Hola, {0}",esc(S.name))}`:$t("Hoy")}</h1><p class="sub">${esc(cap(F.long.format(now)))}</p>${solHoy()}${whoCard()}`;
   if(S.sample)h+=`<div class="banner"><p>${$t("Estás viendo datos de ejemplo.")}</p><button class="link" data-act="clear-sample">${$t("Borrar y empezar")}</button></div>`;
   const deck=any?cardsHtml(now):'';let hero='';
   if(S.draft){
@@ -5636,7 +5642,7 @@ function socSync(o){
       if(send){A.h=h;save()}
       let rg=null;try{rg=await sbCall('mch_groups',{p_key:A.k,p_since:since})}catch(e){if(e.code==='red')throw e}
       if(S.social!==A)return;
-      socApply(r,since,rg);socNet=true;alertScan();fistSync().then(()=>{if(cur().v==='hoy'&&nav.length===1&&fistNew().length&&!sheetOpen)renderKeep()});
+      socApply(r,since,rg);socNet=true;solTick();alertScan();fistSync().then(()=>{if(cur().v==='hoy'&&nav.length===1&&fistNew().length&&!sheetOpen)renderKeep()});
       if(!!(SOC.f.length||SOC.out.length||SOC.inc.length||SOC.g.length||SOC.gi.length)!==!!share)setTimeout(()=>socSync({lazy:true}),0);
     }catch(e){if(e.code==='red')socNet=false;else if(e.code==='nokey'&&S.social===A)socGone()}
     finally{
@@ -5700,7 +5706,7 @@ function vAmigos(){
   if(!C.at)return h+`<div class="soc-load"><p class="lead">${socNet===false?$t("Sin conexión."):$t("Cargando…")}</p>${socNet===false?`<button class="btn soft sm" data-act="soc-retry">${$t("Reintentar")}</button>`:''}</div>`;
   if(socNet===false)h+=`<p class="soc-off">${icon('info')}${$t("Sin conexión")}</p>`;
   let first=true;const cls=()=>{const c=first?'sec first':'sec';first=false;return c};
-  if(C.inc.length||C.gi.length)h+=`<section class="${cls()}"><h2 class="h">${$t("Solicitudes")}</h2><ul class="list">${C.gi.map(x=>`<li class="soc-r"><span class="av gr" aria-hidden="true">${icon('people')}</span><span class="grow"><span>${x.by?`<b>${esc(socName(x.by))}</b> ${$t("te invita a")} `:($t("Te invitan a")+" ")}«${esc(x.name)}»</span><span class="soc-s">${$t("{0} dentro",plural(x.n,$t("persona"),$t("personas")))}</span></span><button class="btn sm primary" data-act="grp-yes" data-id="${x.id}">${$t("Unirme")}</button><button class="ibtn" data-act="grp-no" data-id="${x.id}" aria-label="${$t("Rechazar")}">${icon('close')}</button></li>`).join('')}${C.inc.map(u=>`<li class="soc-r">${socAv(u)}<span class="grow"><span><b>${esc(socName(u))}</b> ${$t("quiere ser tu amigo")}</span></span><button class="btn sm primary" data-act="soc-accept" data-u="${escA(u)}">${$t("Aceptar")}</button><button class="ibtn" data-act="soc-deny" data-u="${escA(u)}" aria-label="${$t("Rechazar a {0}",esc(socName(u)))}">${icon('close')}</button></li>`).join('')}</ul></section>`;
+  if(C.inc.length||C.gi.length)h+=`<section class="${cls()}"><h2 class="h">${$t("Solicitudes")}</h2><ul class="list">${solRows()}</ul></section>`;
   if(!C.f.length){
     h+=`<section class="${cls()} soc-none">${socIll()}<h2 class="h">${$t("Añade a tus amigos")}</h2><p class="lead">${$t("Busca su usuario o mándales el tuyo.")}</p><div class="form-acts tight"><button class="btn primary" data-act="soc-find">${$t("Buscar amigos")}</button><button class="btn soft" data-act="soc-share">${icon('share')}${$t("Compartir mi usuario")}</button></div></section>`;
   }else{
@@ -5711,7 +5717,7 @@ function vAmigos(){
   if(C.out.length)h+=`<section class="sec"><h2 class="h">${$t("Pendientes")}</h2><ul class="list">${C.out.map(u=>`<li class="soc-r">${socAv(u)}<span class="grow"><b>${esc(socName(u))}</b><span class="soc-s">${$t("Esperando a que acepte")}</span></span><button class="btn sm soft" data-act="soc-cancel" data-u="${escA(u)}">${$t("Cancelar")}</button></li>`).join('')}</ul></section>`;
   h+=`<section class="sec"><h2 class="h">${$t("Tu cuenta")}</h2><ul class="list">
     <li><button class="row" data-act="soc-share"><span class="main"><span class="t">${$t("Compartir mi usuario")}</span></span>${icon('share','i chev')}</button></li>
-    <li class="soc-r al-row"><span class="grow"><b>${$t("Mis amigos ven mi rutina")}</b></span><button class="sq-sw" data-act="rt-hide" role="switch" aria-checked="${!S.noRt}" aria-label="${$t("Mis amigos ven mi rutina")}"><i></i></button></li>
+    <li class="soc-r al-row"><span class="grow"><b>${$t("Mis amigos ven mi rutina")}</b></span><button class="sq-sw" data-act="rt-hide" role="switch" aria-checked="${!S.noRt}" aria-label="${$t("Mis amigos ven mi rutina")}"><i></i></button></li>${solSw()}
 </ul></section>`;
   return h;
 }
@@ -7052,7 +7058,7 @@ const ACT={
   'soc-rename':()=>{if(!socOn())return;sheetActs=[];openSheet(`<form data-form="socname" novalidate><h2 class="sh-t">${$t("Nombre de usuario")}</h2><label class="field at"><span class="vh">${$t("Nombre de usuario")}</span><span class="at-w"><b aria-hidden="true">@</b><input id="soc-n" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" value="${esc(S.social.u)}"></span></label><p class="soc-err" id="soc-nerr" role="alert" hidden></p><div class="sh-acts"><button class="btn primary" type="submit">${$t("Guardar")}</button><button class="btn text" type="button" data-act="sheet-close">${$t("Cancelar")}</button></div></form>`);setTimeout(()=>{const el=$('#soc-n');if(el)el.focus()},300)},
   'soc-bye':()=>confirmDel($t("¿Salir de Amigos?"),$t("Se borran tu cuenta y lo que habías compartido. Tus entrenos siguen en este móvil."),$t("Salir de Amigos"),async()=>{
     try{await sbCall('mch_bye',{p_key:S.social.k})}catch(e){if(e.code!=='nokey'){toast(socMsg(e));return}}
-    delete S.social;socReset();save();renderKeep();toast($t("Has salido de Amigos"))}),
+    delete S.pnh;delete S.social;socReset();save();renderKeep();toast($t("Has salido de Amigos"))}),
   settings:()=>go({v:'settings'}),
   routine:()=>{closeSheet();go({v:'routine'})},
   exercises:()=>go({v:'exercises'}),
@@ -7973,7 +7979,7 @@ function restPushOff(){RSP.on=false;pushQ(async()=>{if(RSP.on||!RSU||!RSP.k)retu
 async function pushAsk(){
   if(Notification.permission==='denied'){toast($t("Permítelas en los ajustes del móvil: Notificaciones, MCH Strong."));return false}
   let p='';try{p=await Notification.requestPermission()}catch(e){}if(p!=='granted')return false;
-  try{await pushSub();return true}catch(e){toast($t("Ahora mismo no se pueden activar. Prueba con conexión."));return false}
+  try{await pushSub();solReg();return true}catch(e){toast($t("Ahora mismo no se pueden activar. Prueba con conexión."));return false}
 }
 document.addEventListener('visibilitychange',()=>{
   const r=restR();if(!r)return;
@@ -8015,6 +8021,59 @@ Object.assign(ACT,{
   'rest-open':()=>{if(cur().v!=='workout'){nav=[{v:'hoy'},{v:'workout'}];render();scrollTo(0,S.draft.y||0);return}restMax()},'rest-min':()=>restMin(),
   'rest-add':d=>restAdd(+d.s),'rest-skip':()=>{haptic();restEnd()}
 });
+/* ───────── Solicitudes ─────────
+   Que nadie se pierda una: notificación en el móvil si das permiso, y lo primero al abrir la app.
+   S.pn: 0 = no quiero avisos · S.pnAsk: ya se preguntó · S.solSeen: las que ya saltaron */
+function solRows(){
+  const C=socC();
+  return C.gi.map(x=>`<li class="soc-r"><span class="av gr" aria-hidden="true">${icon('people')}</span><span class="grow"><span>${x.by?`<b>${esc(socName(x.by))}</b> ${$t("te invita a")} `:($t("Te invitan a")+" ")}«${esc(x.name)}»</span><span class="soc-s">${$t("{0} dentro",plural(x.n,$t("persona"),$t("personas")))}</span></span><button class="btn sm primary" data-act="grp-yes" data-id="${x.id}">${$t("Unirme")}</button><button class="ibtn" data-act="grp-no" data-id="${x.id}" aria-label="${$t("Rechazar")}">${icon('close')}</button></li>`).join('')+C.inc.map(u=>`<li class="soc-r">${socAv(u)}<span class="grow"><span><b>${esc(socName(u))}</b> ${$t("quiere ser tu amigo")}</span></span><button class="btn sm primary" data-act="soc-accept" data-u="${escA(u)}">${$t("Aceptar")}</button><button class="ibtn" data-act="soc-deny" data-u="${escA(u)}" aria-label="${$t("Rechazar a {0}",esc(socName(u)))}">${icon('close')}</button></li>`).join('');
+}
+const solKeys=()=>{if(!socOn()||S.sample)return [];const C=socC();return [...C.inc.map(u=>'u:'+u),...C.gi.map(x=>'g:'+x.id)]};
+const solHoy=()=>solKeys().length?`<section class="sol-h" aria-label="${$t("Solicitudes")}"><ul class="list">${solRows()}</ul></section>`:'';
+const solFree=()=>cur().v==='hoy'&&nav.length===1&&!sheetOpen&&!S.draft&&!document.hidden&&!document.querySelector('.hold-v,.dv');
+/* salta una vez por solicitud; después se queda arriba en Hoy hasta que contestes */
+function solPop(){
+  const K=solKeys(),seen=new Set(S.solSeen||[]),nw=K.filter(k=>!seen.has(k));if(!nw.length||!solFree())return false;
+  S.solSeen=K;save();sheetActs=[];
+  openSheet(`<h2 class="sh-t">${K.length>1?$t("Solicitudes"):K[0][0]==='u'?$t("Solicitud de amistad"):$t("Invitación a un grupo")}</h2><ul class="list" id="sol-l">${solRows()}</ul><div class="sh-acts"><button class="btn text" data-act="sheet-close">${$t("Ahora no")}</button></div>`);
+  return true;
+}
+/* al contestar desde la hoja se quita esa, y sin ninguna se cierra */
+function solSheet(){const l=sheetOpen&&sheet.querySelector('#sol-l');if(!l)return;if(solKeys().length)l.innerHTML=solRows();else closeSheet()}
+for(const a of ['soc-accept','soc-deny','grp-yes','grp-no']){const f=ACT[a];ACT[a]=async(d,b)=>{await f(d,b);solSheet();solBadge()}}
+function solBadge(){if(!isApp()||!navigator.setAppBadge)return;const n=solKeys().length;try{(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
+/* ── notificación ── */
+const solOn=()=>pushCan()&&Notification.permission==='granted'&&S.pn!==0;
+let solQ=null;
+const solReg=()=>solQ||(solQ=solReg0().finally(()=>{solQ=null}));
+async function solReg0(){
+  if(!solOn()||!socOn()||S.sample)return;const k=S.social.k;
+  try{const s=RSU||await pushSub(),j=s.toJSON(),url=location.origin+location.pathname,h=hashStr([j.endpoint,url,LANG,k].join('|'));
+    if(S.pnh===h&&Date.now()-(S.pnt||0)<7*DAY)return;
+    await sbCall('mch_push',{p_key:k,p_sub:{endpoint:j.endpoint,keys:j.keys},p_url:url,p_lg:LANG});if(S.social&&S.social.k===k){S.pnh=h;S.pnt=Date.now();save()}}catch(e){}
+}
+async function solOff(k){delete S.pnh;try{const s=RSU||await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(s)await sbCall('mch_push_off',{p_key:k,p_ep:s.endpoint})}catch(e){}}
+/* se pregunta una sola vez, cuando ya entrenas con la app y no estás tocando nada */
+let solT=0;addEventListener('pointerdown',()=>{solT=Date.now()},{capture:true,passive:true});
+function solAsk(){
+  if(S.pnAsk||S.pn===0||!pushCan()||Notification.permission!=='default'||!socOn()||S.sample||!S.sessions.length||!solFree()||Date.now()-solT<4000)return;
+  S.pnAsk=1;save();sheetActs=[];
+  openSheet(`<div class="rs-in">${icon('people')}</div><h2 class="sh-t">${$t("¿Te avisamos?")}</h2><p class="sh-p">${$t("Te llegará una notificación cuando alguien te envíe una solicitud.")}</p><div class="sh-acts"><button class="btn primary" data-act="sol-on">${$t("Activar")}</button><button class="btn text" data-act="sheet-close">${$t("Ahora no")}</button></div>`);
+}
+function solTick(){
+  solBadge();if(!solPop())setTimeout(()=>{if(!solPop())solAsk()},900);solReg();
+  if(pushCan()&&!document.hidden)navigator.serviceWorker.ready.then(g=>g.getNotifications()).then(L=>L.forEach(n=>{if(/^mch-sol/.test(n.tag))n.close()})).catch(()=>{});
+}
+const solSw=()=>pushCan()?restSw('sol-sw',$t("Avisarme de solicitudes"),solOn()):'';
+/* al tocar la notificación se abre Amigos */
+function solGo(){if(!accOk()||['gate','install','closed'].includes(cur().v))return;if(sheetOpen)closeSheet();nav=[{v:'amigos'}];render();scrollTo(0,0);socSync({force:true})}
+function solHash(){if(location.hash!=='#amigos')return;try{window.history.replaceState(window.history.state,'',location.pathname+location.search)}catch(e){}solGo()}
+addEventListener('hashchange',solHash);
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.mch==='amigos')solGo()});
+Object.assign(ACT,{
+  'sol-on':async()=>{const a=pushAsk();closeSheet();if(await a){delete S.pn;save();solReg();toast($t("Avisos activados"));renderKeep()}},
+  'sol-sw':async(d,b)=>{if(solOn()){S.pn=0;save();b.setAttribute('aria-checked','false');haptic();solOff(S.social.k)}else if(await pushAsk()){delete S.pn;save();b.setAttribute('aria-checked','true');haptic();solReg()}}
+});
 /* ───────── Sin zoom, como una app ─────────
    Ni con dos dedos ni con dos toques. La figura 3D conserva el suyo: lo hace ella por su cuenta. */
 {const no=e=>{if(e.cancelable)e.preventDefault()},hard={passive:false};
@@ -8032,12 +8091,18 @@ if(!S.onb&&!S.days.length&&!S.sessions.length&&!S.body.length&&!S.sample)nav=[{v
 if(draftOn())nav=[{v:'hoy'},{v:'workout'}];
 gateCheck();backInit();gateInit();splashInit();
 if(MX){const TB={hoy:$t('Hoy'),historial:$t('Historial'),progreso:$t('Progreso'),cuerpo:$t('Cuerpo'),amigos:$t('Amigos')};for(const b of document.querySelectorAll('#tabs .tab')){const e=b.querySelector('span');if(e&&TB[b.dataset.tab])e.textContent=TB[b.dataset.tab]}tabsEl.setAttribute('aria-label',$t('Secciones'))}
-render();dibLoad();
+render();dibLoad();solHash();
 if(cur().v==='workout')scrollTo(0,S.draft.y||0);
 else if(cur().v==='hoy'&&nav.length===1)storyCheck();
 if(isApp()){setTimeout(()=>{socByeRetry();socSync();accBoot()},700);addEventListener('online',()=>socSync({force:true}))}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
-  addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(MX)return fetch('mch-'+LANG+'.js?v=6.0.6')}).catch(()=>{})});
+  /* cuando llega una versión nueva, entra sola: al momento si acabas de abrir la app y no la has tocado, o al dejarla; nunca con un entreno a medias */
+  const sw=navigator.serviceWorker,t0=Date.now();let had=!!sw.controller,nueva=false,tocada=false;
+  const entra=()=>{if(nueva&&!S.draft&&nav.length===1&&!document.querySelector('.sheet.on,.dv')){nueva=false;location.reload()}};
+  addEventListener('pointerdown',()=>{tocada=true},{once:true,capture:true});
+  sw.addEventListener('controllerchange',()=>{if(!had){had=true;return}nueva=true;if(!tocada&&Date.now()-t0<15e3)entra()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)entra();else if(sw.getRegistration)sw.getRegistration().then(g=>g&&g.update()).catch(()=>{})});
+  addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(MX)return fetch('mch-'+LANG+'.js?v=6.0.7')}).catch(()=>{})});
 }
 }
 </script>

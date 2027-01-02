@@ -1,8 +1,8 @@
 /* MCH Strong: guarda la app en el móvil para que abra al instante y sin conexión.
    Al cambiar cualquier archivo, sube la versión para que se actualice. */
-const VERSION = 'mch-1.28.0';
+const VERSION = 'mch-1.29.0';
 const ASSETS = 'mch-assets-4'; // el cuerpo 3D, su piel y los dibujos: no se borran al actualizar la app
-const LV = '6.0.6'; // versión de los idiomas: la misma que en index.html (?v=)
+const LV = '6.0.7'; // versión de los idiomas: la misma que en index.html (?v=)
 const FILES = [
   './',
   './index.html',
@@ -100,6 +100,8 @@ self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((l) => {
     const c = l.find((x) => x.url.startsWith(self.registration.scope));
-    return c ? c.focus() : self.clients.openWindow((event.notification.data || {}).url || './');
+    const url = (event.notification.data || {}).url || './';
+    if (c && /#amigos$/.test(url)) c.postMessage({ mch: 'amigos' });
+    return c ? c.focus() : self.clients.openWindow(url);
   }));
 });
